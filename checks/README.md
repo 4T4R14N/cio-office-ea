@@ -14,14 +14,18 @@ It needs Python 3.9 or later and no extra packages.
 
 | Area | Rule | Why |
 |---|---|---|
+| **Principles** | Numbered P1, P2, ... in order; each has a Statement, Rationale and Implications | TOGAF principle format |
 | **ADRs** (`decisions/`) | File name `ADR-NNNN-title.md`; numbers run from 0001 without gaps or duplicates; the first line is `# ADR-NNNN: title` | Decisions can be found and referred to by number |
 | | `Status` is Proposed, Accepted, Deprecated or *Superseded by ADR-NNNN*, and the superseding ADR exists | The status of every decision is clear |
 | | `Date` is YYYY-MM-DD | |
+| | `Architecture domain` is one or more of Business, Data, Application, Technology, Security | Each decision belongs to a TOGAF architecture domain |
 | | It has the sections Context, Decision, Options considered, Consequences and Principles | Same structure as [templates/adr.md](../templates/adr.md) |
 | | **The Principles section links to the [principles](../principles/architecture-principles.md) and cites at least one principle (P1, P2, ...) that exists** | P10: every decision traces back to our principles |
 | **ARB reviews** (`reviews/`) | File name `YYYY-MM-DD-title.md`, and the `Date` field matches it | |
 | | `Verdict` starts with Endorse, Endorse with conditions or Do not endorse | One clear board verdict |
 | | **`Back at the ARB` is a date (YYYY-MM-DD) after the review date, with the reason** | No review ends without a moment when the board checks the follow-up |
+| | **`ADM phase` names a TOGAF phase** (Preliminary phase, Phase A–H, Requirements Management) | Every review is placed in the ADM |
+| | **`Compliance level` gives a TOGAF level as submitted and with the conditions met**; a principle marked ❌ means *Non-conformant* as submitted; an endorsed initiative cannot stay *Non-conformant* | TOGAF Architecture Compliance Review |
 | | `Requested by` links to the proposal in `proposals/` | Every review traces to what was reviewed |
 | | It has the sections Summary, Conditions and Principle compliance | Same structure as [templates/arb-review.md](../templates/arb-review.md) |
 | **Links** | Every relative link in a markdown file points to a file that exists (templates excepted) | No dead links after a rename |

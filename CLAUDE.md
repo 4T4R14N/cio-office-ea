@@ -14,6 +14,9 @@ Before answering, read the context that's relevant to the question:
 - `landscape/application-landscape.md`: applications (with TIME), integration, technology
 - `roadmaps/strategic-it-roadmap-2027-2029.md`: roadmap and hard deadlines
 - `proposals/`: proposals waiting for the ARB
+- `landscape/stakeholder-map.md`: stakeholders, concerns and the views that answer them
+- `standards/standards-information-base.md`: technology standards (Standard, Trial, Contain, Retire)
+- `framework/tailored-architecture-framework.md`: how we apply TOGAF
 - `archimate/`: the ArchiMate model as code (`model.py`) and its generated views
 
 ## The team
@@ -41,13 +44,17 @@ Before answering, read the context that's relevant to the question:
 - **Record decisions.** Significant decisions become an ADR in `decisions/` using `templates/adr.md`.
 - **Check before committing.** Run `python checks/check_repo.py`; the same checks run on GitHub
   for every push and pull request (rules in `checks/README.md`).
-- **Frameworks are tools, not goals.** We use TOGAF (ADM), ArchiMate concepts, and capability-based
-  planning pragmatically; name them only when it helps the reader.
+- **TOGAF, tailored.** We follow the TOGAF Standard (10th Edition) as tailored in
+  `framework/tailored-architecture-framework.md`: ADM phases, the ARB as Architecture Board, compliance
+  levels, dispensations and Architecture Contracts. Use those terms in reviews and ADRs; in answers to
+  the CIO, lead with the business message, not the framework.
 - **Assumptions are labelled.** When organisational facts are unknown, state the assumption and ask.
 
 ## Repository layout
 
-- `principles/` — architecture principles (the team's baseline)
+- `framework/` — the tailored TOGAF framework and the TOGAF alignment review
+- `principles/` — architecture principles in TOGAF format (the team's baseline)
+- `standards/` — the Standards Information Base
 - `decisions/` — Architecture Decision Records (ADR-NNNN-title.md)
 - `landscape/` — current/target state descriptions, capability maps, application inventory
 - `roadmaps/` — transition plans and roadmaps
@@ -56,7 +63,7 @@ Before answering, read the context that's relevant to the question:
   update the model and its target view in the same change.
 - `proposals/` — proposals submitted to the ARB
 - `reviews/` — Architecture Review Board (ARB) outcomes
-- `templates/` — ADR, ARB review and architecture brief templates
+- `templates/` — ADR, ARB review, Architecture Contract, Request for Architecture Work and architecture brief templates
 - `checks/` — repository checks, run by `.github/workflows/architecture-checks.yml`
 
 ## Commands

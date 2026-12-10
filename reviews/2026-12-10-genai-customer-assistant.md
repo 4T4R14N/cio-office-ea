@@ -6,6 +6,8 @@
 - **Chair:** Architecture Governance Lead
 - **Verdict:** **Endorse with conditions.** The board endorses the *use case* and a phased approach. It does **not yet endorse the vendor choice**. No contract is signed until the options analysis (A6) is done. Build starts once conditions A1–A10 are met.
 - **Back at the ARB:** 2027-01-21 (contract checkpoint, after the options analysis in A6)
+- **ADM phase:** Phase E, Opportunities and Solutions (the return checkpoint is Phase G, Implementation Governance)
+- **Compliance level:** Non-conformant as submitted; Conformant with the conditions met
 
 ## Summary
 The board backs the business problem and the use case. 24,000 simple contacts a month, a 9-minute wait and falling CSAT justify investment, and RAG with tool use is a good fit. **The design as the vendor proposes it is not acceptable.** All five reviewers independently raised the same central flaw: the vendor platform connects directly to SAP and Salesforce through **one service account with broad read/write rights**. Combined with prompt injection, that would let a customer read another customer's data or write unwanted changes to the ERP. On top of that:
@@ -23,6 +25,8 @@ The board endorses a **phased** approach. Phase 1 covers read-only Q&A, order an
 **Target architecture.** The model deployment (Azure OpenAI), the RAG index and the logs run **in our Azure tenant (EU Data Zone)**. The front end and orchestration are **stateless and replaceable**, and connect only through our API management. Whichever option wins the options analysis must fit this target.
 
 ## Conditions
+These conditions are the architecture requirements for this initiative. Once the A-conditions are met, they become its Architecture Contract (TOGAF Phase G; see the [tailored framework](../framework/tailored-architecture-framework.md#6-architecture-contracts)).
+
 
 ### A. Before the contract / build starts
 | # | Condition | Raised by | Owner | Due |
@@ -70,7 +74,7 @@ The board endorses a **phased** approach. Phase 1 covers read-only Q&A, order an
 - **Shorter log retention vs. vendor optimisation.** All reviewers accepted the 90-day limit. Quality analysis uses pseudonymised samples instead.
 - **Payback.** Business notes that 2.5 years needs about €360k a year in gross savings from day one, which is unrealistic with a ramp-up. The board expects a longer payback. That does not block approval, but B5 must make the real figure visible.
 
-## Principle compliance
+## Principle compliance and dispensations
 | Principle | Status |
 |---|---|
 | P1 Business value first | ✅ Driver is clear; business case to be firmed up (B5) |
@@ -84,7 +88,7 @@ The board endorses a **phased** approach. Phase 1 covers read-only Q&A, order an
 | P9 Design for operations | ❌ → resolved by B3, B7–B9, A8 |
 | P10 Decisions are recorded | → [ADR-0001](../decisions/ADR-0001-ai-access-to-core-systems-via-managed-apis.md); a future ADR (platform choice) follows from A6 |
 
-No waivers granted.
+No dispensations granted.
 
 ## Review coverage
 Complete: all seven relevant disciplines reviewed the proposal. The Solution architect joins once the options analysis (A6) is done, to turn the winning option into a solution design.

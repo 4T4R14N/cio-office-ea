@@ -16,6 +16,10 @@ PRINCIPLES_FILE = "principles/architecture-principles.md"
 VERDICTS = ("Endorse with conditions", "Do not endorse", "Endorse")
 ADR_SECTIONS = ("Context", "Decision", "Options considered", "Consequences", "Principles")
 REVIEW_SECTIONS = ("Summary", "Conditions", "Principle compliance")
+DOMAINS = {"Business", "Data", "Application", "Technology", "Security"}
+# TOGAF compliance levels, longest first so "Fully conformant" is not read as "Conformant".
+LEVELS = ("Fully conformant", "Non-conformant", "Irrelevant", "Consistent", "Compliant", "Conformant")
+PHASE = re.compile(r"^(Preliminary phase|Requirements Management|Phase [A-H])\b")
 
 problems = []  # (file, line, message)
 
@@ -63,8 +67,24 @@ def iso_date(value):
 
 # ------------------------------------------------------------------ checks
 def principle_count():
+    return len(re.findall(r"^### P\d+\. ", read(PRINCIPLES_FILE), re.M))
+
+
+def check_principles():
+    """TOGAF principle format: every principle has a name, statement, rationale and implications."""
     text = read(PRINCIPLES_FILE)
-    return len(re.findall(r"^\d+\. \*\*", text, re.M))
+    blocks = re.split(r"^(?=### P\d+\. )", text, flags=re.M)[1:]
+    if not blocks:
+        fail(PRINCIPLES_FILE, "no principles found; use '### P1. Name' headings")
+    for i, block in enumerate(blocks, 1):
+        head = block.splitlines()[0]
+        line = line_of(text, head)
+        if not head.startswith(f"### P{i}. "):
+            fail(PRINCIPLES_FILE, f"principles must be numbered in order; expected P{i}", line)
+        for part in ("Statement", "Rationale", "Implications"):
+            if f"**{part}:**" not in block:
+                fail(PRINCIPLES_FILE, f"{head[4:]} has no {part} (TOGAF format: name, statement, rationale, implications)",
+                     line)
 
 
 def check_adrs():
@@ -97,6 +117,12 @@ def check_adrs():
                      line_of(text, "**Status:**"))
         if not iso_date(field(text, "Date")):
             fail(path, "'- **Date:**' must be a date as YYYY-MM-DD", line_of(text, "**Date:**"))
+        domains = field(text, "Architecture domain")
+        if not domains:
+            fail(path, "missing '- **Architecture domain:**' (Business, Data, Application, Technology, Security)")
+        elif not set(d.strip() for d in domains.split(",")) <= DOMAINS:
+            fail(path, f"architecture domain '{domains}' must be from {', '.join(sorted(DOMAINS))}",
+                 line_of(text, "**Architecture domain:**"))
 
         for s in ADR_SECTIONS:
             if section(text, s) is None:
@@ -148,6 +174,25 @@ def check_reviews():
         elif date and back_date <= date:
             fail(path, f"'Back at the ARB' ({back_date}) must be after the review date ({date})",
                  line_of(text, "**Back at the ARB:**"))
+
+        phase = field(text, "ADM phase")
+        if not phase or not PHASE.match(phase):
+            fail(path, "'- **ADM phase:**' must start with Preliminary phase, Requirements Management or Phase A..H",
+                 line_of(text, "**ADM phase:**"))
+
+        level = field(text, "Compliance level")
+        found = re.findall("|".join(LEVELS), level or "")
+        if len(found) != 2 or "as submitted" not in level or "with the conditions met" not in level:
+            fail(path, "'- **Compliance level:**' must read '<level> as submitted; <level> with the conditions met', "
+                       "using the TOGAF levels: " + ", ".join(LEVELS), line_of(text, "**Compliance level:**"))
+        else:
+            compliance = section(text, "Principle compliance") or ""
+            if "\u274c" in compliance and found[0] != "Non-conformant":
+                fail(path, f"a principle is marked as not met (cross mark), so the level as submitted must be Non-conformant, "
+                           f"not {found[0]}", line_of(text, "**Compliance level:**"))
+            if found[1] == "Non-conformant":
+                fail(path, "the board cannot endorse an initiative that stays Non-conformant with its conditions met",
+                     line_of(text, "**Compliance level:**"))
 
         requested = field(text, "Requested by") or ""
         if not re.search(r"\]\(\.\./proposals/[^)]+\.md\)", requested):
@@ -215,7 +260,8 @@ def check_archimate():
 
 
 def main():
-    for check in (check_adrs, check_reviews, check_links, check_readme, check_archimate):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    for check in (check_principles, check_adrs, check_reviews, check_links, check_readme, check_archimate):
         check()
     if not problems:
         print("All architecture checks passed.")

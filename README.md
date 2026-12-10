@@ -59,6 +59,14 @@ The [`/arb` skill](.claude/skills/arb/SKILL.md) runs these steps:
 
 Each review also has a check against every principle and a date when the proposal comes back to the board.
 
+## Architecture framework: TOGAF
+
+The team follows the TOGAF Standard, 10th Edition, as [tailored for Kestrel](framework/tailored-architecture-framework.md): how each ADM phase maps to this repository, the ARB as the TOGAF Architecture Board, compliance levels, dispensations and Architecture Contracts. The [TOGAF alignment review](framework/togaf-alignment-review.md) lists what was checked and changed.
+
+- [Architecture principles](principles/architecture-principles.md) in TOGAF format (name, statement, rationale, implications)
+- [Standards Information Base](standards/standards-information-base.md): which technologies to use, contain or retire
+- [Stakeholder map](landscape/stakeholder-map.md): concerns and the views that answer them
+
 ## Demo organisation: Kestrel Home & Living
 
 Kestrel is a fictional omnichannel home-furnishings retailer in the Netherlands, Belgium and Germany: 68 stores, two distribution centres, €1.1bn revenue. Its strategy for 2027–2029 is called *One Kestrel*.
@@ -115,7 +123,9 @@ The team's baseline is ten [architecture principles](principles/architecture-pri
 CLAUDE.md                 Team charter: roles, routing, way of working
 .claude/agents/           The nine architect subagents
 .claude/skills/arb/       The /arb review skill
-principles/               Architecture principles
+framework/                Tailored TOGAF framework and alignment review
+principles/               Architecture principles (TOGAF format)
+standards/                Standards Information Base
 landscape/                Kestrel: organisation, capabilities, applications
 roadmaps/                 Strategic IT roadmap
 archimate/                ArchiMate model as code: model.py, generated views and Archi file
@@ -128,7 +138,7 @@ checks/                   Repository checks, run by GitHub Actions on every chan
 
 ## Extending the demo
 
-- **New proposal:** add a markdown file to [`proposals/`](proposals/). Use [templates/architecture-brief.md](templates/architecture-brief.md) as a starting point, then run `/arb` on it.
+- **New proposal:** copy [templates/request-for-architecture-work.md](templates/request-for-architecture-work.md) to [`proposals/`](proposals/), fill it in, then run `/arb` on it.
 - **Change the architecture model:** edit [archimate/model.py](archimate/model.py) and run `python archimate/generate.py` (see [archimate/README.md](archimate/README.md)).
 - **New decision:** copy [templates/adr.md](templates/adr.md) to `decisions/ADR-NNNN-title.md` with the next number.
 - **Before you commit:** run `python checks/check_repo.py`. GitHub runs the same [checks](checks/README.md) on every push and pull request: every ADR must cite and link the principles, every review needs a date when the proposal comes back to the board, and links, the README and the ArchiMate views must be up to date.

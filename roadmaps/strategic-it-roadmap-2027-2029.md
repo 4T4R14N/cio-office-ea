@@ -1,5 +1,7 @@
 # Kestrel: strategic IT roadmap 2027–2029 (draft)
 
+> **TOGAF:** this is the Architecture Roadmap (Phases E and F). The baseline is the [landscape](../landscape/) of 2026; 2027 and 2028 are **Transition Architectures**; 2029 is the **Target Architecture**. Each cell is a work package. The same roadmap is modelled as plateaus in [ArchiMate view 7](../archimate/views/07-roadmap-plateaus.md).
+
 > Fictional demo organisation. ⛔ = change freeze, 1 November to 6 January.
 
 | Theme | 2027 | 2028 | 2029 |

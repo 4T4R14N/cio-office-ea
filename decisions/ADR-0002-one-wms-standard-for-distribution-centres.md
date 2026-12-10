@@ -2,6 +2,7 @@
 
 - **Status:** Proposed
 - **Date:** 2026-12-10
+- **Architecture domain:** Application, Technology
 - **Deciders:** Architecture Review Board
 - **Consulted architects:** Business, Application, Integration, Technology & Cloud, Solution
 
@@ -10,7 +11,7 @@ WMS v9 at the Tilburg DC loses vendor support in December 2027 and runs in the d
 
 ## Decision
 1. The **Duisburg SaaS WMS is the default WMS for all Kestrel distribution centres**.
-2. A **deviation** needs a documented, time-boxed **fit-gap** that shows a **business-blocking gap** in the standard WMS (one that cannot be closed by configuration, a roadmap item with a committed date, or a bounded extension), plus a 5-year TCO comparison. The ARB decides on it, and a deviation comes with a plan to converge on one WMS.
+2. A **deviation** needs a documented, time-boxed **fit-gap** that shows a **business-blocking gap** in the standard WMS (one that cannot be closed by configuration, a roadmap item with a committed date, or a bounded extension), plus a 5-year TCO comparison. The ARB decides on it as a **dispensation** (TOGAF), and a deviation comes with a plan to converge on one WMS.
 3. **All WMS integrations go through Azure Integration Services** (API Management, Service Bus): contract-first, versioned interfaces; no direct RFC or point-to-point files; intraday messages on canonical contracts; carrier status through the integration platform. This follows the same pattern as [ADR-0001](ADR-0001-ai-access-to-core-systems-via-managed-apis.md): consumers use our contracts, so the systems behind them can be replaced.
 
 For Tilburg, the fit-gap is condition A1 of the ARB review, time-boxed to 29 January 2027. This ADR is accepted, or amended with a recorded deviation, on that outcome.

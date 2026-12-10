@@ -2,6 +2,7 @@
 
 - **Status:** Proposed | Accepted | Superseded by ADR-XXXX | Deprecated
 - **Date:** YYYY-MM-DD
+- **Architecture domain:** Business | Data | Application | Technology | Security (one or more)
 - **Deciders:** <roles>
 - **Consulted architects:** <agents>
 

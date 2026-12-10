@@ -2,6 +2,7 @@
 
 - **Status:** Proposed
 - **Date:** 2026-12-10
+- **Architecture domain:** Application, Security
 - **Deciders:** Architecture Review Board
 - **Consulted architects:** Business, AI & Innovation, Security, Information & Data, Integration
 

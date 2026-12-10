@@ -6,6 +6,8 @@
 - **Chair:** Architecture Governance Lead
 - **Verdict:** **Endorse with conditions.** The board endorses the **capability**: a single customer view and personalisation, delivered in phases. It does **not endorse a marketing-run CDP as the golden customer record**, and it does **not endorse a product yet**. The customer master, identity resolution and consent are **enterprise capabilities with a business owner** ([ADR-0003](../decisions/ADR-0003-enterprise-customer-master-and-consent.md), proposed). Any CDP is an **activation layer** on top of them. No contract is signed until conditions A1–A11 are met; the proposal returns to the ARB on **12 March 2027** for the contract checkpoint.
 - **Back at the ARB:** 2027-03-12 (contract checkpoint)
+- **ADM phase:** Phase E, Opportunities and Solutions (the return checkpoint is Phase G, Implementation Governance)
+- **Compliance level:** Non-conformant as submitted; Conformant with the conditions met
 
 ## Summary
 The need is real. Customer data management and personalisation are both red capabilities. Customer profiles sit in four stores with an estimated 18% duplicates, and Strategy 2 (Kestrel Club revenue from 45% to 60%) depends on fixing this. All five reviewers endorsed with conditions, and all five raised the same central flaw.
@@ -27,6 +29,8 @@ The need is real. Customer data management and personalisation are both red capa
 - **Phase 2 (2028, after a gate):** paid-media audiences, AI next-best-offer, and opt-in non-sensitive life events.
 
 ## Conditions
+These conditions are the architecture requirements for this initiative. Once the A-conditions are met, they become its Architecture Contract (TOGAF Phase G; see the [tailored framework](../framework/tailored-architecture-framework.md#6-architecture-contracts)).
+
 
 ### A. Before the contract
 | # | Condition | Raised by | Owner | Due |
@@ -74,7 +78,7 @@ The need is real. Customer data management and personalisation are both red capa
 - **(f) Paid-media trade-off.** *Ruling:* **compliance first; accept the lower reach.** Paid media is phase 2, sent server-side with consented hashed identifiers only and under joint-controller agreements (C2). The 10% paid-media saving is **removed from the phase-1 payback** (A4) and treated as phase-2 upside. The DPIA and joint-controller work (2–3 months) runs in parallel with phase 1, so it does not delay it. The customer data owner accepts the residual risk on DPO advice.
 - **Consent location.** Data, Business and Security agree. *Ruling:* consent moves out of marketing automation into one central service **before** phase 1 go-live (B1). Without it there is no activation.
 
-## Principle compliance
+## Principle compliance and dispensations
 | Principle | Status |
 |---|---|
 | P1 Business value first | ⚠️ Strong strategic link; benefits not in euros → resolved by A4, B6, C1 |
@@ -88,7 +92,7 @@ The need is real. Customer data management and personalisation are both red capa
 | P9 Design for operations | ⚠️ Marketing-run platform → resolved by A10, B4 |
 | P10 Decisions are recorded | → [ADR-0003](../decisions/ADR-0003-enterprise-customer-master-and-consent.md) (Proposed), finalised with the A1 outcome |
 
-No waivers granted. The Art. 9 exclusion cannot be waived.
+No dispensations granted. The Art. 9 exclusion cannot be dispensed.
 
 ## Review coverage
 The Information & Data, Business, Application, Security and AI & Innovation architects reviewed the proposal. Three architects were not asked:
