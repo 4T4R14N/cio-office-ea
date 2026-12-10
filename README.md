@@ -179,3 +179,12 @@ governance/               Condition register: status of every ARB condition
 - **Track conditions:** the [condition register](governance/condition-register.csv) holds the status of every ARB condition. A weekly workflow reports what is overdue and keeps a GitHub issue up to date ([how it works](governance/README.md)).
 - **Before you commit:** run `python checks/check_repo.py`. GitHub runs the same [checks](checks/README.md) on every push and pull request: every ADR must cite and link the principles, every review needs a date when the proposal comes back to the board, and links, the README, the ArchiMate views, the CIO dashboard and the board pack must be up to date, and every abbreviation must be in the [glossary](GLOSSARY.md).
 - **Another organisation:** replace the files in `landscape/` and `roadmaps/`, and update the organisation section in [CLAUDE.md](CLAUDE.md). The architects and the ARB process don't depend on Kestrel. Keep it fictional.
+
+## Licence
+
+You are welcome to reuse this work; click **Use this template** at the top of the repository to start your own version.
+
+- **Documents and content** (principles, reviews, ADRs, the architects' instructions, the glossary and the rest of the Markdown): Creative Commons Attribution 4.0, see [`LICENSE-docs`](LICENSE-docs). Share and adapt them freely, with credit.
+- **Code** (the Python scripts, HTML templates and GitHub workflows): MIT, see [`LICENSE`](LICENSE).
+
+Keep it fictional: do not add real company data to a copy either.

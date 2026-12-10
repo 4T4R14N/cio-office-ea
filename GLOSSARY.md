@@ -37,6 +37,7 @@ Kestrel Home & Living is a fictional company; the Kestrel-specific names are dem
 | **BIA** | Business impact analysis | Assessing what an outage or breach of a system would cost the business. |
 | **BIO** | Baseline Informatiebeveiliging Overheid | The Dutch government's information-security baseline, based on ISO 27001. Listed as a reference framework. |
 | **C&C** | Customer & Commerce | Kestrel's business domain for webshop, app, customer service, loyalty and marketing. |
+| **CC** | Creative Commons | A set of standard licences for sharing content. This repository's documents use CC BY 4.0 (attribution). |
 | **CCaaS** | Contact centre as a service | The cloud contact-centre platform (telephony and chat routing). |
 | **CDC** | Change data capture | Integration pattern that streams changes from a database as they happen. |
 | **CDP** | Customer data platform | Marketing software that combines customer data for personalisation. Reviewed by the ARB; see ADR-0003. |
@@ -69,6 +70,7 @@ Kestrel Home & Living is a fictional company; the Kestrel-specific names are dem
 | **IT** | Information technology | |
 | **KPI** | Key performance indicator | A measurable target, such as CSAT or contact-centre cost. |
 | **LLM** | Large language model | The model behind a GenAI assistant, here Azure OpenAI. |
+| **MIT** | Massachusetts Institute of Technology | As in the MIT License, the short open-source licence for this repository's code. |
 | **MCP** | Model Context Protocol | An open protocol for connecting AI assistants to tools and data. |
 | **MFA** | Multi-factor authentication | Login with a second factor beyond a password. Required for all partner accounts. |
 | **MVP** | Minimum viable product | The smallest version worth putting in front of users. |

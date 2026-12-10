@@ -1,0 +1,18 @@
+Documentation and content licence
+
+Copyright (c) 2026 4T4R14N
+
+The documents and other content in this repository (everything except the code
+described below) are licensed under the Creative Commons Attribution 4.0
+International licence (CC BY 4.0):
+
+    https://creativecommons.org/licenses/by/4.0/
+
+You may share and adapt them for any purpose, including commercially, as long as
+you give appropriate credit, link to the licence and indicate if changes were made.
+
+Code (the Python scripts in archimate/, checks/ and dashboard/, the HTML templates,
+and the GitHub workflows) is licensed under the MIT License; see LICENSE.
+
+Kestrel Home & Living and everything about it are fictional. Any resemblance to a
+real company is incidental.
