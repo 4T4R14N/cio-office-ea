@@ -6,7 +6,8 @@ I created this to see how GenAI could support me in my work as an Enterprise Arc
 
 > **Demo only.** Everything in this repository is fictional and any resemblance with a real company is incidental. The team works for *Kestrel Home & Living*, a made-up retailer; its people, figures, systems and proposals are all invented. Do not add real company data to this repository.
 
-## Start here: a ten-minute tour
+<details>
+<summary><h2>Start here: a ten-minute tour</h2></summary>
 
 **Never used GitHub?** No problem, and you don't need an account. GitHub is a website where people keep files and every change to them. This page is the front page of one such collection, a *repository*. Click a link below to open a document; it opens as a formatted page you can read like any web page. Use your browser's **Back** button to return here. The list of folders and files above this text is the whole repository; you can ignore it for the tour.
 
@@ -25,6 +26,8 @@ Every document in this tour was written by AI agents in Claude Code, each in the
 - **Who are the architects?** Each one is a short instruction file in [`.claude/agents`](.claude/agents/), such as the [Security Architect](.claude/agents/security-architect.md).
 - **What are they judged against?** Ten [architecture principles](principles/architecture-principles.md), [technology standards](standards/standards-information-base.md) and the [TOGAF framework, tailored](framework/tailored-architecture-framework.md).
 - **How does it stay consistent?** Every change is checked automatically: decisions must cite principles, every review needs a return date, the dashboard must be current. The green tick next to the latest change, at the top of the file list, means all [checks](checks/README.md) passed.
+
+</details>
 
 ## Quick start
 
