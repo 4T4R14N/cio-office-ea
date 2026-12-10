@@ -88,20 +88,20 @@ The architecture is also an [ArchiMate model as code](archimate/). One Python fi
 
 | Proposal | Verdict | Decision | Back at the ARB |
 |---|---|---|---|
-| [GenAI customer assistant](proposals/genai-customer-assistant.md) | [Endorse with conditions](reviews/2026-12-10-genai-customer-assistant.md): the use case, not yet the vendor. [Checkpoint 21 Jan 2027](reviews/2027-01-21-genai-customer-assistant-checkpoint.md): own assistant on Azure AI Foundry endorsed; [contract](contracts/2027-01-21-genai-customer-assistant.md) to be signed 29 Jan once six A-conditions close | [ADR-0001](decisions/ADR-0001-ai-access-to-core-systems-via-managed-apis.md) (Accepted), [ADR-0004](decisions/ADR-0004-azure-ai-foundry-for-customer-facing-genai-assistants.md) | 8 Apr 2027 (pilot gate) |
+| [GenAI customer assistant](proposals/genai-customer-assistant.md) | [Endorse with conditions](reviews/2026-12-10-genai-customer-assistant.md): the use case, not yet the vendor. [Checkpoint 21 Jan 2027](reviews/2027-01-21-genai-customer-assistant-checkpoint.md): own assistant on Azure AI Foundry endorsed. [Written procedure 29 Jan 2027](reviews/2027-01-29-genai-customer-assistant-written-procedure.md): all A-conditions met, [Architecture Contract](contracts/2027-01-21-genai-customer-assistant.md) **signed**; build from 1 Feb | [ADR-0001](decisions/ADR-0001-ai-access-to-core-systems-via-managed-apis.md), [ADR-0004](decisions/ADR-0004-azure-ai-foundry-for-customer-facing-genai-assistants.md) (both Accepted) | 8 Apr 2027 (pilot gate) |
 | [Replace the WMS at the Tilburg DC](proposals/wms-tilburg-replacement.md) | [Endorse with conditions](reviews/2026-12-10-wms-tilburg-replacement.md): the replacement, not the proposed product | [ADR-0002](decisions/ADR-0002-one-wms-standard-for-distribution-centres.md) | 26 Feb 2027 |
 | [Customer Data Platform](proposals/customer-data-platform.md) | [Endorse with conditions](reviews/2026-12-10-customer-data-platform.md): the capability, not a CDP as master record | [ADR-0003](decisions/ADR-0003-enterprise-customer-master-and-consent.md) | 12 Mar 2027 |
 
 ## Decisions
 
-ADR-0001 was accepted at the GenAI checkpoint on 21 January 2027; the others are *Proposed*. Together they set one line: reach core systems only through managed interfaces, use one standard platform per capability, and give core data one owner for the whole company.
+ADR-0001 (21 January 2027) and ADR-0004 (29 January 2027) are *Accepted*; ADR-0002 and ADR-0003 are *Proposed*. Together they set one line: reach core systems only through managed interfaces, use one standard platform per capability, and give core data one owner for the whole company.
 
 | ADR | Decision |
 |---|---|
 | [ADR-0001](decisions/ADR-0001-ai-access-to-core-systems-via-managed-apis.md) | AI assistants reach core systems only through managed, customer-scoped APIs |
 | [ADR-0002](decisions/ADR-0002-one-wms-standard-for-distribution-centres.md) | One WMS standard for all distribution centres, integrated through Azure Integration Services |
 | [ADR-0003](decisions/ADR-0003-enterprise-customer-master-and-consent.md) | Customer master, identity resolution and consent are enterprise capabilities; any CDP is only an activation layer |
-| [ADR-0004](decisions/ADR-0004-azure-ai-foundry-for-customer-facing-genai-assistants.md) | Customer-facing GenAI assistants run on Azure AI Foundry in Kestrel's tenant (Proposed; accepted when A6 of the GenAI checkpoint closes) |
+| [ADR-0004](decisions/ADR-0004-azure-ai-foundry-for-customer-facing-genai-assistants.md) | Customer-facing GenAI assistants run on Azure AI Foundry in Kestrel's tenant; Copilot Studio stays for internal low-code use |
 
 ## Principles
 

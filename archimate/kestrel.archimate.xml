@@ -910,7 +910,7 @@
           <value xml:lang="en">target</value>
         </property>
         <property propertyDefinitionRef="pd-note">
-          <value xml:lang="en">ADR-0001 (Accepted), ADR-0004 (Proposed): own front end, stateless orchestration</value>
+          <value xml:lang="en">ADR-0001 and ADR-0004 (Accepted); Architecture Contract signed 29 Jan 2027</value>
         </property>
       </properties>
     </element>

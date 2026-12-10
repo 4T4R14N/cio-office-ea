@@ -38,7 +38,7 @@ review,id,group,title,owner,due_text,due_date,status,status_date,evidence
 2026-12-10-genai-customer-assistant,B2,B,Pen test and red-team test,CISO,Before go-live of Phase 1,,Superseded,2027-01-21,Restated as B2 in reviews/2027-01-21-genai-customer-assistant-checkpoint.md
 2026-12-10-genai-customer-assistant,B3,B,Observability,Platform team,Before go-live of Phase 1,,Open,,
 2026-12-10-genai-customer-assistant,B4,B,Handover to a human agent,Integration lead,Before go-live of Phase 1,,Superseded,2027-01-21,Restated as B4 in reviews/2027-01-21-genai-customer-assistant-checkpoint.md
-2026-12-10-genai-customer-assistant,B5,B,Rebuilt business case,Business owner,Before go-live of Phase 1,,Open,,
+2026-12-10-genai-customer-assistant,B5,B,Rebuilt business case,Business owner,Before go-live of Phase 1,,Superseded,2027-01-29,Restated as B5 in reviews/2027-01-29-genai-customer-assistant-written-procedure.md
 2026-12-10-genai-customer-assistant,B6,B,Target operating model and change plan,Head of Customer Service,Before go-live of Phase 1,,Open,,
 2026-12-10-genai-customer-assistant,B7,B,"SLA of at least 99.5%, RTO 4h, RPO 24h",Platform team,Before go-live of Phase 1,,Superseded,2027-01-21,Restated as B7 in reviews/2027-01-21-genai-customer-assistant-checkpoint.md
 2026-12-10-genai-customer-assistant,B8,B,Capacity plan,Platform team,Before go-live of Phase 1,,Superseded,2027-01-21,Restated as B8 in reviews/2027-01-21-genai-customer-assistant-checkpoint.md
@@ -69,13 +69,13 @@ review,id,group,title,owner,due_text,due_date,status,status_date,evidence
 2026-12-10-wms-tilburg-replacement,C2,C,Stock and shipment events on the event backbone,Integration lead,With the event backbone / new OMS NL (2028),,Open,,
 2026-12-10-wms-tilburg-replacement,C3,C,Plan to converge both DCs on one WMS,Application architect,Q2 2028,2028-06-30,Open,,
 2026-12-10-wms-tilburg-replacement,C4,C,Benefits review,Supply Chain Director,Q1–Q2 2028,2028-06-30,Open,,
-2027-01-21-genai-customer-assistant-checkpoint,A2,A,AI Act record,"DPO, with the AI architect",27 Jan 2027,2027-01-27,Open,,
-2027-01-21-genai-customer-assistant-checkpoint,A3,A,Data protection terms,Procurement + DPO,27 Jan 2027,2027-01-27,Open,,
-2027-01-21-genai-customer-assistant-checkpoint,A4,A,Implementation partner assessment and access,CISO,27 Jan 2027,2027-01-27,Open,,
-2027-01-21-genai-customer-assistant-checkpoint,A6,A,Options analysis completed as ADR-0004,Application architect,27 Jan 2027,2027-01-27,Open,,
-2027-01-21-genai-customer-assistant-checkpoint,A8,A,Cost breakdown,FinOps lead,27 Jan 2027,2027-01-27,Open,,
-2027-01-21-genai-customer-assistant-checkpoint,A10,A,Technical exit plan,Application architect,27 Jan 2027,2027-01-27,Open,,
-2027-01-21-genai-customer-assistant-checkpoint,B1,B,Evaluation framework,Product owner,12 Apr 2027 (before pilot),2027-04-12,Open,,
+2027-01-21-genai-customer-assistant-checkpoint,A2,A,AI Act record,"DPO, with the AI architect",27 Jan 2027,2027-01-27,Met,2027-01-29,Written procedure reviews/2027-01-29-genai-customer-assistant-written-procedure.md; closure evidence proposals/checkpoints/genai-customer-assistant-2027-01-29-closure.md
+2027-01-21-genai-customer-assistant-checkpoint,A3,A,Data protection terms,Procurement + DPO,27 Jan 2027,2027-01-27,Met,2027-01-29,Written procedure reviews/2027-01-29-genai-customer-assistant-written-procedure.md; closure evidence proposals/checkpoints/genai-customer-assistant-2027-01-29-closure.md
+2027-01-21-genai-customer-assistant-checkpoint,A4,A,Implementation partner assessment and access,CISO,27 Jan 2027,2027-01-27,Met,2027-01-29,Written procedure reviews/2027-01-29-genai-customer-assistant-written-procedure.md; closure evidence proposals/checkpoints/genai-customer-assistant-2027-01-29-closure.md
+2027-01-21-genai-customer-assistant-checkpoint,A6,A,Options analysis completed as ADR-0004,Application architect,27 Jan 2027,2027-01-27,Met,2027-01-29,Written procedure reviews/2027-01-29-genai-customer-assistant-written-procedure.md; closure evidence proposals/checkpoints/genai-customer-assistant-2027-01-29-closure.md
+2027-01-21-genai-customer-assistant-checkpoint,A8,A,Cost breakdown,FinOps lead,27 Jan 2027,2027-01-27,Met,2027-01-29,Written procedure reviews/2027-01-29-genai-customer-assistant-written-procedure.md; closure evidence proposals/checkpoints/genai-customer-assistant-2027-01-29-closure.md
+2027-01-21-genai-customer-assistant-checkpoint,A10,A,Technical exit plan,Application architect,27 Jan 2027,2027-01-27,Met,2027-01-29,Written procedure reviews/2027-01-29-genai-customer-assistant-written-procedure.md; closure evidence proposals/checkpoints/genai-customer-assistant-2027-01-29-closure.md
+2027-01-21-genai-customer-assistant-checkpoint,B1,B,Evaluation framework,Product owner,12 Apr 2027 (before pilot),2027-04-12,Superseded,2027-01-29,Restated as B1 in reviews/2027-01-29-genai-customer-assistant-written-procedure.md
 2027-01-21-genai-customer-assistant-checkpoint,B2,B,Pen test and red-team test,CISO,12 Apr 2027 (before pilot),2027-04-12,Open,,
 2027-01-21-genai-customer-assistant-checkpoint,B4,B,Human handover,Integration lead,12 Apr 2027 (before pilot),2027-04-12,Open,,
 2027-01-21-genai-customer-assistant-checkpoint,B7,B,Resilience,Platform team,12 Apr 2027 (before pilot),2027-04-12,Open,,
@@ -84,11 +84,11 @@ review,id,group,title,owner,due_text,due_date,status,status_date,evidence
 2027-01-21-genai-customer-assistant-checkpoint,B10,B,Portfolio registration,Application architect,15 Jun 2027 (before go-live),2027-06-15,Open,,
 2027-01-21-genai-customer-assistant-checkpoint,B11,B,One customer chat entry point,Head of Customer Service,1 Apr 2027 (before pilot),2027-04-01,Open,,
 2027-01-21-genai-customer-assistant-checkpoint,B12,B,Least privilege behind API Management,Integration lead,1 Mar 2027,2027-03-01,Open,,
-2027-01-21-genai-customer-assistant-checkpoint,B13,B,Pilot gate,Head of Customer Service,8 Apr 2027 (pilot-gate review),2027-04-08,Open,,
+2027-01-21-genai-customer-assistant-checkpoint,B13,B,Pilot gate,Head of Customer Service,8 Apr 2027 (pilot-gate review),2027-04-08,Superseded,2027-01-29,Restated as B13 in reviews/2027-01-29-genai-customer-assistant-written-procedure.md
 2027-01-21-genai-customer-assistant-checkpoint,B14,B,DPO recommendations,DPO + Product owner,12 Apr 2027 (before pilot),2027-04-12,Open,,
 2027-01-21-genai-customer-assistant-checkpoint,B15,B,Data residency enforced,Platform team + DPO,12 Apr 2027 (before pilot),2027-04-12,Open,,
 2027-01-21-genai-customer-assistant-checkpoint,B16,B,AI literacy (AI Act Art. 4),Head of Customer Service,12 Apr 2027 (before pilot),2027-04-12,Open,,
-2027-01-21-genai-customer-assistant-checkpoint,B17,B,Own the skills and the run,Customer & Commerce product lead (engineers); Head of Customer Service (run decision),12 Apr 2027 (engineers); 15 Jun 2027 (run decision),2027-04-12,Open,,
+2027-01-21-genai-customer-assistant-checkpoint,B17,B,Own the skills and the run,Customer & Commerce product lead (engineers); Head of Customer Service (run decision),12 Apr 2027 (engineers); 15 Jun 2027 (run decision),2027-04-12,Superseded,2027-01-29,Restated as B17 in reviews/2027-01-29-genai-customer-assistant-written-procedure.md
 2027-01-21-genai-customer-assistant-checkpoint,B18,B,B2C dispensation exit design,Integration lead + Identity programme lead,12 Apr 2027,2027-04-12,Open,,
 2027-01-21-genai-customer-assistant-checkpoint,B19,B,Standards update (Phase H),Architecture Governance Lead,31 Mar 2027,2027-03-31,Open,,
 2027-01-21-genai-customer-assistant-checkpoint,C3,C,Reference architecture for the enterprise AI-assistant capability,AI architect,12 Apr 2027 (draft); 30 Nov 2027 (final),2027-04-12,Open,,
@@ -96,3 +96,10 @@ review,id,group,title,owner,due_text,due_date,status,status_date,evidence
 2027-01-21-genai-customer-assistant-checkpoint,C5,C,createReturn contract,Integration lead,14 Jan 2028 (before Phase 2 build),2028-01-14,Open,,
 2027-01-21-genai-customer-assistant-checkpoint,C6,C,Partner offboarding,CISO + Platform team,"29 Feb 2028 (or partner exit, if earlier)",2028-02-29,Open,,
 2027-01-21-genai-customer-assistant-checkpoint,C7,C,B2C dispensation closed,Integration lead + Identity programme lead,31 Dec 2027,2027-12-31,Open,,
+2027-01-29-genai-customer-assistant-written-procedure,B1,B,Evaluation framework,"Product owner, with the AI architect",8 Apr 2027 (pilot-gate review),2027-04-08,Open,,
+2027-01-29-genai-customer-assistant-written-procedure,B5,B,Business case at the pilot gate,Business owner (Head of Customer Service) with Finance (controller),8 Apr 2027 (pilot-gate review); 15 Jun 2027 (pilot deflection confirmed),2027-04-08,Open,,
+2027-01-29-genai-customer-assistant-written-procedure,B13,B,Pilot gate,Head of Customer Service (DPO for the abuse-monitoring item),8 Apr 2027 (pilot-gate review),2027-04-08,Open,,
+2027-01-29-genai-customer-assistant-written-procedure,B17,B,Own the skills and the run,Customer & Commerce product lead (engineers); Head of Customer Service (extension and run decision),1 Mar 2027 (first engineer); 1 May 2027 (second engineer or extension); 15 Jun 2027 (run decision),2027-03-01,Open,,
+2027-01-29-genai-customer-assistant-written-procedure,B20,B,Run cost corrected,FinOps lead,26 Feb 2027,2027-02-26,Open,,
+2027-01-29-genai-customer-assistant-written-procedure,B21,B,Partner access enforced and looked back on,CISO,"12 Feb 2027, and before any production role is activated for the partner",2027-02-12,Open,,
+2027-01-29-genai-customer-assistant-written-procedure,B22,B,Procurement fix for SEC-2027-004,"Procurement lead, with the CISO",31 Mar 2027,2027-03-31,Open,,

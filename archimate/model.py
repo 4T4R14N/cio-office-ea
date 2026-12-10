@@ -117,7 +117,7 @@ rel("Realization", "do-customer", "bo-customer")
 
 # --- Applications (target, from the ADRs) -----------------------------------
 el("app-genai", "ApplicationComponent", "Kestrel customer assistant (Azure AI Foundry orchestration)",
-   State="target", Note="ADR-0001 (Accepted), ADR-0004 (Proposed): own front end, stateless orchestration")
+   State="target", Note="ADR-0001 and ADR-0004 (Accepted); Architecture Contract signed 29 Jan 2027")
 el("app-llm", "ApplicationComponent", "LLM + RAG index (Kestrel Azure tenant)", Hosting="Azure",
    State="target", Note="Azure OpenAI and AI Search, EU Data Zone")
 el("as-customer-apis", "ApplicationService", "Customer-scoped APIs", State="target",
