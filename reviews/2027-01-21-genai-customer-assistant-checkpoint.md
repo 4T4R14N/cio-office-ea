@@ -93,6 +93,9 @@ A6 and A10 not met; P2 met only if ADR-0004 records why Copilot Studio, Agentfor
 A7 and A9 met. A8 not met: no breakdown, unit cost does not reconcile. A10 not met. Partner's 9 months end around November 2027, inside peak and freeze (B17). Compliant as submitted.
 
 ## Dissent and trade-offs
+
+The five architects' own reviews, before the chair combined them, are kept as [working papers](working-papers/2027-01-21-genai-checkpoint/README.md).
+
 - **Compliance level as submitted: Compliant (AI, Application, Technology) or Non-conformant (Security, Integration without dispensation).** *Ruling: Non-conformant.* Under TOGAF, *Compliant* means what is implemented is in line, even if not everything is implemented; *Non-conformant* means something implemented is **not** in line. Partner accounts in our tenant without a supplier assessment are already implemented and breach P4. With A4 met and the B2C dispensation recorded, the level becomes Compliant at signature and Conformant with all conditions met.
 - **Sign the contract today?** Security, Application and Technology said no; AI said by 31 January. *Ruling:* not today. The chair signs by **written procedure on 29 January 2027** once the CISO confirms A4, the DPO confirms A2 and A3, the Application architect A6 and A10, and the FinOps lead A8 (all due 27 January). **Until signature the partner works only in non-production with synthetic data**, with MFA and no standing rights to the production subscription; build preparation (environments, pipelines, front-end scaffolding) may continue. If an A-condition is not closed by 29 January, the build start moves day for day; if not closed by 12 February 2027, the initiative returns to the board.
 - **A10: met (Integration) or not met (Application, Technology).** *Ruling:* not met. The integration layer is portable, but the exit plan as a whole has no steps, cost or duration. One restated A10 merges both architects' asks, including partner-to-staff.

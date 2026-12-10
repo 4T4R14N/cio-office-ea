@@ -22,6 +22,10 @@ Input: `$ARGUMENTS` — a proposal in text, or a path to a file describing it.
    Every review needs a `Back at the ARB` date (YYYY-MM-DD, after the review date) with the reason.
    If the board made a significant architecture decision, also draft an ADR in `decisions/`; its
    Principles section links to the principles and cites them as P1, P2, ...
+   Keep each architect's review unedited as a working paper in
+   `reviews/working-papers/YYYY-MM-DD-<short-title>/<discipline>.md`, with a `README.md` there that lists
+   each architect's bottom line and maps where they disagreed and how the chair ruled. Remove local file
+   paths; link the files they read relatively. Link the folder from the review's Dissent section.
    Add every new condition to `governance/condition-register.csv` (status Open).
    Add any new abbreviation to `GLOSSARY.md`.
    Add the proposal to the README table with the same return date, then run
@@ -44,5 +48,6 @@ When the input is a checkpoint submission (`proposals/checkpoints/...`) for a re
    - the status, date and evidence of each assessed condition in the register, plus the new conditions;
    - if signed, the contract in `contracts/YYYY-MM-DD-<title>.md` from `templates/architecture-contract.md`;
    - any ADR the checkpoint decides, and status changes of existing ADRs;
+   - the architects' reviews as working papers, as in step 5 above;
    - the README row: link the checkpoint review and show the next return date.
 5. Run `python checks/check_repo.py`, fix what it reports, and report in chat as above.

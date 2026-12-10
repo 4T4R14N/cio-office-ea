@@ -36,6 +36,7 @@ Kestrel Home & Living is a fictional company; the Kestrel-specific names are dem
 | **BI** | Business intelligence | Reporting and analysis, today Power BI on a SQL Server data warehouse. |
 | **BIA** | Business impact analysis | Assessing what an outage or breach of a system would cost the business. |
 | **BIO** | Baseline Informatiebeveiliging Overheid | The Dutch government's information-security baseline, based on ISO 27001. Listed as a reference framework. |
+| **BOLA, IDOR** | Broken object-level authorisation; insecure direct object reference | Two names for one API flaw: changing an ID in a request returns someone else's data, for example another customer's order. |
 | **C&C** | Customer & Commerce | Kestrel's business domain for webshop, app, customer service, loyalty and marketing. |
 | **CC** | Creative Commons | A set of standard licences for sharing content. This repository's documents use CC BY 4.0 (attribution). |
 | **CCaaS** | Contact centre as a service | The cloud contact-centre platform (telephony and chat routing). |

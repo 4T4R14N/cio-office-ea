@@ -4,6 +4,22 @@ A [Claude Code](https://claude.com/claude-code) workspace that works as the Ente
 
 I created this to see how GenAI could support me in my work as an Enterprise Architect.
 
+```mermaid
+flowchart LR
+  Q["Question or proposal<br/>from the CIO or the business"] --> C["Chief Enterprise Architect<br/><i>Claude</i>"]
+  C -->|"picks the architects<br/>it needs"| T["Specialist architects, in parallel<br/><i>Business · Data · Application · Integration<br/>Technology · Security · AI · Solution</i>"]
+  T -->|"a question"| ANS["One answer<br/>for the CIO"]
+  T -->|"a proposal"| ARB["Architecture Review Board<br/><i>the governance lead chairs<br/>and gives one verdict</i>"]
+  ARB --> REC["Review, decision record<br/>and Architecture Contract"]
+  REC --> REG["Condition register<br/><i>who must do what, by when</i>"]
+  REG --> DASH["CIO dashboard<br/>and board pack"]
+  REC -.-> CHK{{"Checks on<br/>every change"}}
+  REG -.-> CHK
+  DASH -.-> CHK
+```
+
+*How it works: a question goes to the Chief Enterprise Architect, who asks the specialist architects it needs at the same time. A question gets one combined answer; a proposal goes to the Architecture Review Board, whose verdict, conditions and contract end up in the condition register and from there in the [CIO dashboard](https://4t4r14n.github.io/cio-office-ea/). Automatic checks keep it all consistent.*
+
 > **Demo only.** Everything in this repository is fictional and any resemblance with a real company is incidental. The team works for *Kestrel Home & Living*, a made-up retailer; its people, figures, systems and proposals are all invented. Do not add real company data to this repository.
 
 <details>
@@ -15,7 +31,7 @@ Every document in this tour was written by AI agents in Claude Code, each in the
 
 1. **The idea.** Customer Service asks for an AI assistant bought from a vendor. [Read the proposal](proposals/genai-customer-assistant.md) (2 minutes).
 2. **The board's first review.** Seven architects review the proposal at the same time; the chair turns their views into one verdict: *yes to the idea, not yet to the vendor*, with conditions. [Read the review of 10 December 2026](reviews/2026-12-10-genai-customer-assistant.md). Look for the *Dissent and trade-offs* section, where the architects disagree and the chair decides.
-3. **The project comes back.** Six weeks later the project returns with an options analysis. The board accepts the new direction but does not sign yet. [Read the checkpoint of 21 January 2027](reviews/2027-01-21-genai-customer-assistant-checkpoint.md).
+3. **The project comes back.** Six weeks later the project returns with an options analysis. The board accepts the new direction but does not sign yet. [Read the checkpoint of 21 January 2027](reviews/2027-01-21-genai-customer-assistant-checkpoint.md), or first see [how the five architects disagreed](reviews/working-papers/2027-01-21-genai-checkpoint/README.md) before the chair ruled.
 4. **The decision is recorded.** Why Kestrel builds on Microsoft's AI platform in its own cloud, and why the cheaper option lost. [Read ADR-0004](decisions/ADR-0004-azure-ai-foundry-for-customer-facing-genai-assistants.md), an *Architecture Decision Record*.
 5. **The agreement is signed.** The architects check the project's evidence; the chair signs the *Architecture Contract*, the agreement on what will be built and which conditions remain. [Read the written procedure of 29 January 2027](reviews/2027-01-29-genai-customer-assistant-written-procedure.md), then [the signed contract](contracts/2027-01-21-genai-customer-assistant.md).
 6. **The CIO's view.** All of this rolls up into a [one-page CIO dashboard](https://4t4r14n.github.io/cio-office-ea/) and a [six-slide board pack](https://4t4r14n.github.io/cio-office-ea/board-pack.html), generated from the files you just read. Both open as normal web pages; in the board pack, use the arrow keys or the buttons to move between slides.
@@ -70,7 +86,7 @@ The [`/arb` skill](.claude/skills/arb/SKILL.md) runs these steps:
 2. **Select reviewers.** Pick only the architects the proposal touches, usually 3 to 6.
 3. **Review in parallel.** Each architect reviews on their own and gives a verdict.
 4. **Chair.** The Governance Lead settles disagreements and gives one board verdict.
-5. **Record.** The outcome goes to [`reviews/`](reviews/) and any decision becomes an ADR in [`decisions/`](decisions/).
+5. **Record.** The outcome goes to [`reviews/`](reviews/), the architects' own reviews are kept as [working papers](reviews/working-papers/2027-01-21-genai-checkpoint/README.md), and any decision becomes an ADR in [`decisions/`](decisions/).
 
 **How to read an outcome.** Each review starts with the verdict and the reasons for it. Then come the conditions, grouped by when they must be met:
 
@@ -165,6 +181,7 @@ archimate/                ArchiMate model as code: model.py, generated views and
 dashboard/                CIO dashboard and board pack, generated from the repository
 proposals/                Proposals waiting for the ARB
 reviews/                  ARB outcomes (YYYY-MM-DD-title.md)
+  working-papers/         each architect's own review, before the chair combined them
 decisions/                Architecture Decision Records (ADR-NNNN-title.md)
 templates/                ADR, ARB review and architecture brief templates
 checks/                   Repository checks and the condition report, run by GitHub Actions
