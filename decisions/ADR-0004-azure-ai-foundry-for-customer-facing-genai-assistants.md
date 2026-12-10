@@ -4,6 +4,7 @@
 - **Date:** 2027-01-29
 - **Architecture domain:** Application, Technology, Data, Security
 - **Deciders:** Architecture Review Board (accepted by the chair by [written procedure on 29 January 2027](../reviews/2027-01-29-genai-customer-assistant-written-procedure.md))
+- **Decided by:** Head of Enterprise Architecture, 2027-01-29 (approved as drafted, before the human decision gates were introduced)
 - **Consulted architects:** AI & Innovation, Application, Technology & Cloud, Integration, Security, Business
 
 ## Context

@@ -9,13 +9,18 @@ flowchart TD
   Q["Question or proposal<br/>from the CIO or the business"] --> C["Chief Enterprise Architect<br/><i>Claude</i>"]
   C -->|"asks the architects it needs,<br/>at the same time"| T["Business · Data · Application · Integration<br/>Technology · Security · AI · Solution"]
   T -->|"a question"| ANS["One combined answer<br/>for the CIO"]
-  T -->|"a proposal"| ARB["Architecture Review Board<br/><i>the governance lead gives one verdict</i>"]
-  ARB --> REC["Review, decision record<br/>and Architecture Contract"]
+  T -->|"a proposal"| ARB["Architecture Review Board<br/><i>the governance lead drafts the verdict</i>"]
+  H(["Head of Enterprise Architecture<br/><b>a person, who decides</b>"])
+  H -. "gate 1: who reviews" .-> T
+  H -. "gate 2: rulings" .-> ARB
+  ARB --> PR["Pull request with the draft review"]
+  H -. "gate 3: approve and merge" .-> PR
+  PR --> REC["Review, decision record<br/>and Architecture Contract"]
   REC --> REG["Condition register<br/><i>who must do what, by when</i>"]
   REG --> DASH["CIO dashboard and board pack"]
 ```
 
-*How it works: a question goes to the Chief Enterprise Architect, who asks the specialist architects it needs at the same time. A question gets one combined answer; a proposal goes to the Architecture Review Board, whose verdict, conditions and contract end up in the condition register and from there in the [CIO dashboard](https://4t4r14n.github.io/cio-office-ea/). Automatic checks keep it all consistent.*
+*How it works: a question goes to the Chief Enterprise Architect, who asks the specialist architects it needs at the same time. A question gets one combined answer; a proposal goes to the Architecture Review Board, whose verdict, conditions and contract end up in the condition register and from there in the [CIO dashboard](https://4t4r14n.github.io/cio-office-ea/). A person, the Head of Enterprise Architecture, decides at three gates: who reviews, how each disagreement between the architects is settled, and whether the outcome is approved. Automatic checks keep it all consistent and refuse a decision that names no person.*
 
 > **Demo only.** Everything in this repository is fictional and any resemblance with a real company is incidental. The team works for *Kestrel Home & Living*, a made-up retailer; its people, figures, systems and proposals are all invented. Do not add real company data to this repository.
 
@@ -77,13 +82,17 @@ Every architect answers in the same shape: assessment, recommendation, risks and
 
 ## How an ARB review works
 
-The [`/arb` skill](.claude/skills/arb/SKILL.md) runs these steps:
+The [`/arb` skill](.claude/skills/arb/SKILL.md) runs these steps. **Agents prepare, a person decides:** you, in the role of Head of Enterprise Architecture, decide at the three gates marked 🧑.
 
 1. **Intake.** Read the proposal, the principles and the relevant Kestrel context.
-2. **Select reviewers.** Pick only the architects the proposal touches, usually 3 to 6.
-3. **Review in parallel.** Each architect reviews on their own and gives a verdict.
-4. **Chair.** The Governance Lead settles disagreements and gives one board verdict.
-5. **Record.** The outcome goes to [`reviews/`](reviews/), the architects' own reviews are kept as [working papers](reviews/working-papers/2027-01-21-genai-checkpoint/README.md), and any decision becomes an ADR in [`decisions/`](decisions/).
+2. 🧑 **Gate 1: scope.** Claude proposes which architects should review it, usually 3 to 6, and why. You confirm, add or drop architects, and may add a question they must all answer.
+3. **Review in parallel.** Each architect reviews on their own and gives a verdict. Their reviews are kept unedited as [working papers](reviews/working-papers/2027-01-21-genai-checkpoint/README.md).
+4. **Chair drafts.** The Governance Lead proposes one verdict and a ruling on every disagreement between the architects.
+5. 🧑 **Gate 2: rulings.** You accept or overrule each proposed ruling. An overrule is recorded with your reason.
+6. **Record, as a draft.** The review, conditions, any ADR and the dashboard update go to a branch and a pull request, with `Decided by: pending`.
+7. 🧑 **Gate 3: sign-off.** You read the pull request and approve or send it back. Your approval fills in `Decided by`; **you merge, Claude never does.** Only then does the outcome count and show on the dashboard.
+
+The checks refuse a review, accepted ADR or signed contract on `main` that names no person as decider, or names an agent. Decisions recorded before these gates existed say they were approved as drafted. The rules are in [section 9 of the tailored framework](framework/tailored-architecture-framework.md#9-human-decision-gates).
 
 **How to read an outcome.** Each review starts with the verdict and the reasons for it. Then come the conditions, grouped by when they must be met:
 

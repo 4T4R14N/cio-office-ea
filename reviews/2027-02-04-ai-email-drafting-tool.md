@@ -4,6 +4,8 @@
 - **Requested by:** Customer service manager, Germany, for the customer service team leads in Germany and Belgium ([proposal](../proposals/ai-email-drafting-tool.md))
 - **Reviewers:** Security, Information & Data, AI & Innovation, Application, and Business architects
 - **Chair:** Architecture Governance Lead
+- **Prepared by:** AI architecture team: the reviewing architect agents, with the governance-lead agent drafting the verdict
+- **Decided by:** Head of Enterprise Architecture, 2027-02-04 (approved as drafted, before the human decision gates were introduced)
 - **Verdict:** **Do not endorse.** The board rejects **the tool, not the need**. Both decisions asked for are refused: no DraftWise enterprise licences or Salesforce plug-in (decision 1), and the free version does **not** stay in use (decision 2). The current use is a live exposure of customer personal data, including health and payment details, and is contained now (A1 to A6). The need for help with e-mail replies is real and is invited back as a fast-track, reuse-first resubmission on **18 March 2027** (A7 to A13). The Easter peak is bridged without AI (A5).
 - **Back at the ARB:** 2027-03-18 (fast-track resubmission: reuse-first options analysis, benefits baseline and decision record for e-mail agent-assist)
 - **ADM phase:** Phase A, Architecture Vision (a Request for Architecture Work). The containment actions are Phase G, Implementation Governance, of a use that is already live without approval.

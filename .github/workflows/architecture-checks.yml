@@ -18,3 +18,7 @@ jobs:
           python-version: "3.12"
       - name: Check ADRs, reviews, links, README and ArchiMate model
         run: python checks/check_repo.py
+        env:
+          # On main every review, accepted ADR and signed contract must name the person who decided.
+          # On other branches and pull requests a pending decision is only a notice (human gate 3).
+          REQUIRE_DECISIONS: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}

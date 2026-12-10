@@ -4,6 +4,7 @@
 - **Date:** 2026-12-10
 - **Architecture domain:** Application, Security
 - **Deciders:** Architecture Review Board
+- **Decided by:** Head of Enterprise Architecture, 2027-01-21 (approved as drafted, before the human decision gates were introduced)
 - **Consulted architects:** Business, AI & Innovation, Security, Information & Data, Integration
 
 ## Context

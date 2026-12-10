@@ -4,6 +4,7 @@
 - **Date:** 2026-12-10
 - **Architecture domain:** Application, Technology
 - **Deciders:** Architecture Review Board
+- **Decided by:** pending (the board decides when the ADR is accepted)
 - **Consulted architects:** Business, Application, Integration, Technology & Cloud, Solution
 
 ## Context

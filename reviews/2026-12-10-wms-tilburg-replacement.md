@@ -4,6 +4,8 @@
 - **Requested by:** Supply Chain Director ([proposal](../proposals/wms-tilburg-replacement.md))
 - **Reviewers:** Business, Application, Integration, Technology & Cloud, and Solution architects
 - **Chair:** Architecture Governance Lead
+- **Prepared by:** AI architecture team: the reviewing architect agents, with the governance-lead agent drafting the verdict
+- **Decided by:** Head of Enterprise Architecture, 2026-12-10 (approved as drafted, before the human decision gates were introduced)
 - **Verdict:** **Endorse with conditions.** The board endorses the **investment and the replacement** of WMS v9 at Tilburg. It does **not endorse FlowWMS as the choice**. The **Duisburg SaaS WMS is the default to beat** ([ADR-0002](../decisions/ADR-0002-one-wms-standard-for-distribution-centres.md), proposed). No contract is signed until conditions A1–A10 are met; the proposal returns to the ARB on **26 February 2027** for the contract checkpoint.
 - **Back at the ARB:** 2027-02-26 (contract checkpoint)
 - **ADM phase:** Phase E, Opportunities and Solutions (the return checkpoint is Phase G, Implementation Governance)

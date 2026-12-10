@@ -4,6 +4,8 @@
 - **Requested by:** Head of Customer Service ([proposal](../proposals/genai-customer-assistant.md))
 - **Reviewers:** Business, AI & Innovation, Security, Information & Data, Integration, Technology & Cloud, and Application architects
 - **Chair:** Architecture Governance Lead
+- **Prepared by:** AI architecture team: the reviewing architect agents, with the governance-lead agent drafting the verdict
+- **Decided by:** Head of Enterprise Architecture, 2026-12-10 (approved as drafted, before the human decision gates were introduced)
 - **Verdict:** **Endorse with conditions.** The board endorses the *use case* and a phased approach. It does **not yet endorse the vendor choice**. No contract is signed until the options analysis (A6) is done. Build starts once conditions A1–A10 are met.
 - **Back at the ARB:** 2027-01-21 (contract checkpoint, after the options analysis in A6)
 - **ADM phase:** Phase E, Opportunities and Solutions (the return checkpoint is Phase G, Implementation Governance)

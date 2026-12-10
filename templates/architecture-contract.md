@@ -7,6 +7,7 @@
 - **Delivery owner:** <role>
 - **Architecture Board:** Architecture Governance Lead (chair) on behalf of the board
 - **Agreed on:** YYYY-MM-DD
+- **Signed by:** <human role>, YYYY-MM-DD, for the Architecture Board (a person, never an agent)
 - **Valid until:** go-live plus 3 months, or YYYY-MM-DD
 
 ## Scope

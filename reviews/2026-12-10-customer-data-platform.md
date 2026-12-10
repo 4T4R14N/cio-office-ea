@@ -4,6 +4,8 @@
 - **Requested by:** Chief Marketing Officer ([proposal](../proposals/customer-data-platform.md))
 - **Reviewers:** Information & Data, Business, Application, Security, and AI & Innovation architects
 - **Chair:** Architecture Governance Lead
+- **Prepared by:** AI architecture team: the reviewing architect agents, with the governance-lead agent drafting the verdict
+- **Decided by:** Head of Enterprise Architecture, 2026-12-10 (approved as drafted, before the human decision gates were introduced)
 - **Verdict:** **Endorse with conditions.** The board endorses the **capability**: a single customer view and personalisation, delivered in phases. It does **not endorse a marketing-run CDP as the golden customer record**, and it does **not endorse a product yet**. The customer master, identity resolution and consent are **enterprise capabilities with a business owner** ([ADR-0003](../decisions/ADR-0003-enterprise-customer-master-and-consent.md), proposed). Any CDP is an **activation layer** on top of them. No contract is signed until conditions A1–A11 are met; the proposal returns to the ARB on **12 March 2027** for the contract checkpoint.
 - **Back at the ARB:** 2027-03-12 (contract checkpoint)
 - **ADM phase:** Phase E, Opportunities and Solutions (the return checkpoint is Phase G, Implementation Governance)

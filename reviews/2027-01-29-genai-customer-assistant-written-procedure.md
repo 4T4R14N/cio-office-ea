@@ -4,6 +4,8 @@
 - **Requested by:** Head of Customer Service ([proposal](../proposals/genai-customer-assistant.md)); [closure evidence](../proposals/checkpoints/genai-customer-assistant-2027-01-29-closure.md)
 - **Reviewers:** Security, AI & Innovation, Application, Technology & Cloud, and Business architects, by written confirmation
 - **Chair:** Architecture Governance Lead
+- **Prepared by:** AI architecture team: the reviewing architect agents, with the governance-lead agent drafting the verdict
+- **Decided by:** Head of Enterprise Architecture, 2027-01-29 (approved as drafted, before the human decision gates were introduced)
 - **Verdict:** **Endorse with conditions.** All six open A-conditions (A2, A3, A4, A6, A8, A10) are closed. The chair **signs the [Architecture Contract](../contracts/2027-01-21-genai-customer-assistant.md)** today and **accepts [ADR-0004](../decisions/ADR-0004-azure-ai-foundry-for-customer-facing-genai-assistants.md)** as updated. The build starts on 1 February 2027. Four conditions are restated (B1, B5, B13, B17) and three are added (B20, B21, B22).
 - **Back at the ARB:** 2027-04-08 (pilot-gate review before the 10% pilot on live customers starts on 12 April 2027)
 - **ADM phase:** Phase G, Implementation Governance (written procedure)

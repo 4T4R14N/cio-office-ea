@@ -4,6 +4,7 @@
 - **Date:** YYYY-MM-DD
 - **Architecture domain:** Business | Data | Application | Technology | Security (one or more)
 - **Deciders:** <roles>
+- **Decided by:** pending | <human role>, YYYY-MM-DD (required once the status is Accepted)
 - **Consulted architects:** <agents>
 
 ## Context

@@ -4,6 +4,8 @@
 - **Requested by:** Head of Customer Service ([proposal](../proposals/genai-customer-assistant.md)); [checkpoint submission](../proposals/checkpoints/genai-customer-assistant-2027-01-21.md)
 - **Reviewers:** Integration, Security, AI & Innovation, Application, and Technology & Cloud architects
 - **Chair:** Architecture Governance Lead
+- **Prepared by:** AI architecture team: the reviewing architect agents, with the governance-lead agent drafting the verdict
+- **Decided by:** Head of Enterprise Architecture, 2027-01-21 (approved as drafted, before the human decision gates were introduced)
 - **Verdict:** **Endorse with conditions.** The board endorses option (b), Kestrel's own assistant on Azure OpenAI, AI Search and Azure AI Foundry in our tenant, and accepts [ADR-0001](../decisions/ADR-0001-ai-access-to-core-systems-via-managed-apis.md). It does **not sign the Architecture Contract today**: six A-conditions are still open (A2, A3, A4, A6, A8, A10). The chair signs by **written procedure on 29 January 2027** once they are confirmed closed, so the build can still start on 1 February.
 - **Back at the ARB:** 2027-04-08 (pilot-gate review before the 10% pilot on live customers starts on 12 April 2027)
 - **ADM phase:** Phase G, Implementation Governance (return checkpoint)

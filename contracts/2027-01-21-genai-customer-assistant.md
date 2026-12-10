@@ -9,6 +9,7 @@
 - **Delivery owner:** Head of Customer Service
 - **Architecture Board:** Architecture Governance Lead (chair) on behalf of the board
 - **Agreed on:** 2027-01-29
+- **Signed by:** Head of Enterprise Architecture, 2027-01-29, for the Architecture Board (approved as drafted, before the human decision gates were introduced)
 - **Valid until:** go-live plus 3 months (15 September 2027 if go-live is 15 June 2027); Phase 2 needs a new or amended contract
 
 ## Scope

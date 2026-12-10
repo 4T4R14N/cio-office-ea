@@ -29,6 +29,7 @@
 The **Architecture Review Board (ARB)** is Kestrel's TOGAF Architecture Board.
 
 - **Members:** the Chief Enterprise Architect, the nine specialist architects (only those an initiative touches review it), chaired by the Architecture Governance Lead.
+- **Who decides:** the architects and the chair are AI agents; they prepare, review and propose. A person, the **Head of Enterprise Architecture**, decides: at three gates in every review (scope, rulings on disagreements, sign-off) and by approving the pull request that records the outcome. A review, an accepted ADR or a signed contract without a person in its `Decided by` or `Signed by` line is a draft. See [Human decision gates](#9-human-decision-gates).
 - **Responsibilities:** keep the principles and standards current; review initiatives for compliance; decide on dispensations; agree Architecture Contracts; resolve disagreements between domains; record decisions as ADRs.
 - **When an initiative comes to the board:** before a contract is signed or a build starts (Phase E/G), at each return checkpoint (Phase G), and before go-live.
 - **Output of every review:** a verdict, a TOGAF compliance level, conditions grouped A/B/C, a return date, and any ADR. The rules are enforced by [`checks/`](../checks/README.md).
@@ -88,8 +89,9 @@ The repository follows TOGAF's Architecture Repository structure:
 
 | TOGAF role | Kestrel |
 |---|---|
-| Architecture Board chair | Architecture Governance Lead |
-| Lead / Chief Enterprise Architect | Claude, as Chief Enterprise Architect |
+| Decision-maker for the Architecture Board | Head of Enterprise Architecture (a person) |
+| Architecture Board chair (drafts the verdict) | Architecture Governance Lead (`governance-lead` agent) |
+| Lead / Chief Enterprise Architect (advises) | Claude, as Chief Enterprise Architect |
 | Business Architect | `business-architect` (Phase B) |
 | Data Architect | `data-architect` (Phase C, data) |
 | Application Architect | `application-architect` (Phase C, applications) |
@@ -99,3 +101,18 @@ The repository follows TOGAF's Architecture Repository structure:
 | AI & Innovation Architect | `ai-architect` (Phases A, C and E for AI) |
 | Solution Architect | `solution-architect` (Phases E–G) |
 | Sponsor | The business owner who submits the Request for Architecture Work |
+
+## 9. Human decision gates
+
+AI agents do the legwork of every review; a person makes the decisions. The [`/arb` skill](../.claude/skills/arb/SKILL.md) stops three times for the Head of Enterprise Architecture:
+
+| Gate | When | The human decides |
+|---|---|---|
+| 1. Scope | After intake, before any architect reviews | Which architects review, and any question they must answer |
+| 2. Rulings | After the architects' reviews, before the verdict | Each disagreement: accept the AI chair's proposed ruling, or overrule it with a reason |
+| 3. Sign-off | After the review, conditions and dashboard are drafted | Approve, or send back. The outcome lives on a branch and in a pull request until the human approves; merging the pull request is the board's decision |
+
+Records show who did what: `Prepared by` names the agents, `Decided by` (reviews and ADRs) and `Signed by` (contracts) name the person and the date. The [checks](../checks/README.md) refuse an agent as decider and, on `main`, refuse a record that is still `pending`. The dashboard leaves out reviews that are not yet decided.
+
+Decisions recorded before these gates existed say so: they were approved as drafted.
+

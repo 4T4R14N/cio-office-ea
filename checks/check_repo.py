@@ -30,6 +30,10 @@ NOT_ABBREVIATIONS = {"CASE", "CLAUDE", "DD", "DEMO", "III", "MM", "NNNN", "READM
 PHASE = re.compile(r"^(Preliminary phase|Requirements Management|Phase [A-H])\b")
 
 problems = []  # (file, line, message)
+notes = []  # (file, line, message): printed, but do not fail the run
+# Who may decide: a person, never an agent. On main (REQUIRE_DECISIONS=1, set by the workflow), a pending
+# review fails; elsewhere, such as on a pull request branch, it is reported as awaiting the human.
+NOT_A_PERSON = re.compile(r"\b(Claude|agents?|AI|governance-lead|bot|automated|model)\b", re.I)
 
 
 def fail(path, message, line=1):
@@ -368,14 +372,59 @@ def check_glossary():
         fail(path, f"abbreviation '{word}' is not explained in {GLOSSARY}; add it under Abbreviations", line)
 
 
+def decision(path, text, name, record_date, pending_ok=False):
+    """Check a 'Decided by' or 'Signed by' line: pending, or '<person's role>, YYYY-MM-DD'."""
+    value = field(text, name)
+    where = line_of(text, f"**{name}:**")
+    if not value:
+        fail(path, f"missing '- **{name}:**' line: pending, or the deciding person's role and date")
+        return
+    if value.lower().startswith("pending"):
+        if pending_ok:
+            return
+        if os.environ.get("REQUIRE_DECISIONS") == "1":
+            fail(path, f"'{name}' is still pending: a person must decide before this reaches main (gate 3)", where)
+        else:
+            notes.append((path, where, f"awaiting a human decision ('{name}: pending')"))
+        return
+    m = re.match(r"^([^,]+), (\d{4}-\d{2}-\d{2})", value)
+    if not m or not iso_date(m.group(2)):
+        fail(path, f"'{name}' must read 'pending' or '<role>, YYYY-MM-DD'", where)
+        return
+    if NOT_A_PERSON.search(m.group(1)):
+        fail(path, f"'{name}' names '{m.group(1)}': agents prepare, only a person decides", where)
+    if record_date and iso_date(m.group(2)) < record_date:
+        fail(path, f"'{name}' date {m.group(2)} is before the record's own date {record_date}", where)
+
+
+def check_decisions():
+    """Agents prepare; a person decides. Reviews, accepted ADRs and signed contracts name that person."""
+    for path in files("reviews", r"^\d.*\.md$"):
+        text = read(path)
+        if not field(text, "Prepared by"):
+            fail(path, "missing '- **Prepared by:**' line naming the agents that prepared the review")
+        decision(path, text, "Decided by", iso_date(field(text, "Date")))
+    for path in files("decisions", r"^ADR-\d{4}.*\.md$"):
+        text = read(path)
+        status = field(text, "Status") or ""
+        decision(path, text, "Decided by", iso_date(field(text, "Date")), pending_ok=not status.startswith("Accepted"))
+    for path in files("contracts"):
+        text = read(path)
+        agreed = iso_date(field(text, "Agreed on") or "")
+        if agreed:
+            decision(path, text, "Signed by", agreed)
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    for check in (check_principles, check_adrs, check_reviews, check_links, check_readme, check_conditions, check_archimate, check_dashboard, check_glossary):
+    for check in (check_principles, check_adrs, check_reviews, check_links, check_readme, check_conditions, check_archimate, check_dashboard, check_glossary, check_decisions):
         check()
+    in_ci = os.environ.get("GITHUB_ACTIONS") == "true"
+    for path, line, message in notes:
+        print(f"::notice file={path},line={line}::{message}" if in_ci else f"{path}:{line}: note: {message}")
     if not problems:
         print("All architecture checks passed.")
         return 0
-    in_ci = os.environ.get("GITHUB_ACTIONS") == "true"
     for path, line, message in problems:
         print(f"::error file={path},line={line}::{message}" if in_ci else f"{path}:{line}: {message}")
     print(f"\n{len(problems)} problem(s) found.")

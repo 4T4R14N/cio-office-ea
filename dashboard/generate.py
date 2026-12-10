@@ -72,6 +72,8 @@ def load_reviews():
     for path in sorted(glob.glob(os.path.join(ROOT, "reviews", "*.md"))):
         name = os.path.basename(path)[:-3]
         text = read(f"reviews/{name}.md")
+        if (field(text, "Decided by") or "pending").lower().startswith("pending"):
+            continue  # a draft: no person has decided yet, so it is not a board decision
         title = re.search(r"^# (.+)$", text, re.M).group(1)
         verdict = plain(field(text, "Verdict"))
         back = field(text, "Back at the ARB")

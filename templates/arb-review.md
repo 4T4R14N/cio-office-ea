@@ -3,6 +3,9 @@
 - **Date:** YYYY-MM-DD
 - **Requested by:** <role> ([proposal](../proposals/<file>.md))
 - **Reviewers:** <architects>
+- **Chair:** Architecture Governance Lead (the `governance-lead` agent drafts the verdict)
+- **Prepared by:** AI architecture team: <architect agents>, with the governance-lead agent drafting the verdict
+- **Decided by:** pending | <human role>, YYYY-MM-DD (a person, never an agent; set at gate 3)
 - **Verdict:** Endorse | Endorse with conditions | Do not endorse
 - **Back at the ARB:** YYYY-MM-DD (reason, for example contract checkpoint or go-live review)
 - **ADM phase:** Phase A | B | C | D | E | F | G | H (and what it means for this review)
@@ -22,6 +25,7 @@ Architecture requirements for the initiative; once the A-conditions are met they
 Assessment, risks, verdict.
 
 ## Dissent and trade-offs
+For each disagreement: what the architects said, the AI chair's proposed ruling, and the human decision: *Ruling (accepted as proposed)* or *Ruling (overruled by <role>: reason)*. Decided at gate 2.
 Where reviewers disagreed and how the chair resolved it.
 
 ## Principle compliance and dispensations
