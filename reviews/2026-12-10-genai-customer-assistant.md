@@ -5,6 +5,7 @@
 - **Reviewers:** Business, AI & Innovation, Security, Information & Data, Integration, Technology & Cloud, and Application architects
 - **Chair:** Architecture Governance Lead
 - **Verdict:** **Endorse with conditions.** The board endorses the *use case* and a phased approach. It does **not yet endorse the vendor choice**. No contract is signed until the options analysis (A6) is done. Build starts once conditions A1–A10 are met.
+- **Back at the ARB:** 2027-01-21 (contract checkpoint, after the options analysis in A6)
 
 ## Summary
 The board backs the business problem and the use case. 24,000 simple contacts a month, a 9-minute wait and falling CSAT justify investment, and RAG with tool use is a good fit. **The design as the vendor proposes it is not acceptable.** All five reviewers independently raised the same central flaw: the vendor platform connects directly to SAP and Salesforce through **one service account with broad read/write rights**. Combined with prompt injection, that would let a customer read another customer's data or write unwanted changes to the ERP. On top of that:

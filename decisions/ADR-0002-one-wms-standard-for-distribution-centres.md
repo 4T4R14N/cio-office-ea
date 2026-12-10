@@ -30,4 +30,5 @@ For Tilburg, the fit-gap is condition A1 of the ARB review, time-boxed to 29 Jan
 - Follow-up: record the Tilburg fit-gap outcome here; set the Duisburg WMS to "standard" in the application landscape; robotics integration (2028) is designed contract-first on the same platform.
 
 ## Principles
+Assessed against the [architecture principles](../principles/architecture-principles.md).
 Supports P2 (reuse), P5 (loosely coupled via standard interfaces), P6 (exit), P7 (standardise the platform), P9 (design for operations) and P10. Supports P1 by tying the WMS choice to measured business gaps rather than a demo.

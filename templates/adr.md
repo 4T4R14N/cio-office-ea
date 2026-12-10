@@ -19,4 +19,5 @@ The choice we make, stated plainly.
 Positive, negative, and what becomes easier or harder. Follow-up actions.
 
 ## Principles
-Which principles in `principles/` this supports or deviates from (and why).
+Assessed against the [architecture principles](../principles/architecture-principles.md).
+Which principles this supports or deviates from (and why), cited as P1, P2, ...

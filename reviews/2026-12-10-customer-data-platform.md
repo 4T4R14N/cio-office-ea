@@ -5,6 +5,7 @@
 - **Reviewers:** Information & Data, Business, Application, Security, and AI & Innovation architects
 - **Chair:** Architecture Governance Lead
 - **Verdict:** **Endorse with conditions.** The board endorses the **capability**: a single customer view and personalisation, delivered in phases. It does **not endorse a marketing-run CDP as the golden customer record**, and it does **not endorse a product yet**. The customer master, identity resolution and consent are **enterprise capabilities with a business owner** ([ADR-0003](../decisions/ADR-0003-enterprise-customer-master-and-consent.md), proposed). Any CDP is an **activation layer** on top of them. No contract is signed until conditions A1–A11 are met; the proposal returns to the ARB on **12 March 2027** for the contract checkpoint.
+- **Back at the ARB:** 2027-03-12 (contract checkpoint)
 
 ## Summary
 The need is real. Customer data management and personalisation are both red capabilities. Customer profiles sit in four stores with an estimated 18% duplicates, and Strategy 2 (Kestrel Club revenue from 45% to 60%) depends on fixing this. All five reviewers endorsed with conditions, and all five raised the same central flaw.

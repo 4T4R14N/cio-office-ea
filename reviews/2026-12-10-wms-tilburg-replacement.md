@@ -5,6 +5,7 @@
 - **Reviewers:** Business, Application, Integration, Technology & Cloud, and Solution architects
 - **Chair:** Architecture Governance Lead
 - **Verdict:** **Endorse with conditions.** The board endorses the **investment and the replacement** of WMS v9 at Tilburg. It does **not endorse FlowWMS as the choice**. The **Duisburg SaaS WMS is the default to beat** ([ADR-0002](../decisions/ADR-0002-one-wms-standard-for-distribution-centres.md), proposed). No contract is signed until conditions A1–A10 are met; the proposal returns to the ARB on **26 February 2027** for the contract checkpoint.
+- **Back at the ARB:** 2027-02-26 (contract checkpoint)
 
 ## Summary
 The need is real and urgent. Warehouse management is a red capability, Tilburg handles 70% of online orders, WMS v9 loses vendor support in December 2027, and it sits in the datacentre Kestrel leaves in December 2028. Strategy 3 (2-day delivery) depends on it. Replacing it is the right call (TIME = Eliminate), and the board backs the budget envelope in principle.

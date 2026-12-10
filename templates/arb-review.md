@@ -1,9 +1,10 @@
 # ARB review: <Proposal title>
 
 - **Date:** YYYY-MM-DD
-- **Requested by:** <name / project>
+- **Requested by:** <role> ([proposal](../proposals/<file>.md))
 - **Reviewers:** <architects>
 - **Verdict:** Endorse | Endorse with conditions | Do not endorse
+- **Back at the ARB:** YYYY-MM-DD (reason, for example contract checkpoint or go-live review)
 
 ## Summary
 One paragraph: what is proposed and the board's view.

@@ -80,7 +80,7 @@ The architecture is also an [ArchiMate model as code](archimate/). One Python fi
 
 | Proposal | Verdict | Decision | Back at the ARB |
 |---|---|---|---|
-| [GenAI customer assistant](proposals/genai-customer-assistant.md) | [Endorse with conditions](reviews/2026-12-10-genai-customer-assistant.md): the use case, not yet the vendor | [ADR-0001](decisions/ADR-0001-ai-access-to-core-systems-via-managed-apis.md) | — |
+| [GenAI customer assistant](proposals/genai-customer-assistant.md) | [Endorse with conditions](reviews/2026-12-10-genai-customer-assistant.md): the use case, not yet the vendor | [ADR-0001](decisions/ADR-0001-ai-access-to-core-systems-via-managed-apis.md) | 21 Jan 2027 |
 | [Replace the WMS at the Tilburg DC](proposals/wms-tilburg-replacement.md) | [Endorse with conditions](reviews/2026-12-10-wms-tilburg-replacement.md): the replacement, not the proposed product | [ADR-0002](decisions/ADR-0002-one-wms-standard-for-distribution-centres.md) | 26 Feb 2027 |
 | [Customer Data Platform](proposals/customer-data-platform.md) | [Endorse with conditions](reviews/2026-12-10-customer-data-platform.md): the capability, not a CDP as master record | [ADR-0003](decisions/ADR-0003-enterprise-customer-master-and-consent.md) | 12 Mar 2027 |
 
@@ -123,6 +123,7 @@ proposals/                Proposals waiting for the ARB
 reviews/                  ARB outcomes (YYYY-MM-DD-title.md)
 decisions/                Architecture Decision Records (ADR-NNNN-title.md)
 templates/                ADR, ARB review and architecture brief templates
+checks/                   Repository checks, run by GitHub Actions on every change
 ```
 
 ## Extending the demo
@@ -130,4 +131,5 @@ templates/                ADR, ARB review and architecture brief templates
 - **New proposal:** add a markdown file to [`proposals/`](proposals/). Use [templates/architecture-brief.md](templates/architecture-brief.md) as a starting point, then run `/arb` on it.
 - **Change the architecture model:** edit [archimate/model.py](archimate/model.py) and run `python archimate/generate.py` (see [archimate/README.md](archimate/README.md)).
 - **New decision:** copy [templates/adr.md](templates/adr.md) to `decisions/ADR-NNNN-title.md` with the next number.
+- **Before you commit:** run `python checks/check_repo.py`. GitHub runs the same [checks](checks/README.md) on every push and pull request: every ADR must cite and link the principles, every review needs a date when the proposal comes back to the board, and links, the README and the ArchiMate views must be up to date.
 - **Another organisation:** replace the files in `landscape/` and `roadmaps/`, and update the organisation section in [CLAUDE.md](CLAUDE.md). The architects and the ARB process don't depend on Kestrel. Keep it fictional.

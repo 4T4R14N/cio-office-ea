@@ -42,6 +42,7 @@ The product choice is decided through a time-boxed options analysis (condition A
   - review convergence on the lakehouse in 2028
 
 ## Principles
+Assessed against the [architecture principles](../principles/architecture-principles.md).
 - **Supports:** P3 (owned data, one source of truth), P4 (privacy by design: central consent, no Art. 9 inference), P5 (loosely coupled through AIS), P6 (exit: portable identity graph), P7 (one data platform), P8 (responsible AI) and P10.
 - **P1:** supported by tying personalisation to a measured, phased business case.
 - **P2:** applied through the options analysis, which considers reuse of the lakehouse and existing tools before a new purchase.

@@ -28,4 +28,5 @@ Every AI assistant or agent, internal or vendor-hosted, reaches core systems **o
 - Small extra latency, which the chat response budget must allow for.
 
 ## Principles
+Assessed against the [architecture principles](../principles/architecture-principles.md).
 Supports P3, P4, P5, P6 and P8.

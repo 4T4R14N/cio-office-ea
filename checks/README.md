@@ -1,0 +1,35 @@
+# Architecture checks
+
+[`check_repo.py`](check_repo.py) checks the repository on every push and pull request, through the GitHub Actions workflow [`architecture-checks.yml`](../.github/workflows/architecture-checks.yml). A failed check shows as a red cross on the commit, with each problem marked on its file and line.
+
+Run it yourself before you commit:
+
+```powershell
+python checks/check_repo.py
+```
+
+It needs Python 3.9 or later and no extra packages.
+
+## The rules
+
+| Area | Rule | Why |
+|---|---|---|
+| **ADRs** (`decisions/`) | File name `ADR-NNNN-title.md`; numbers run from 0001 without gaps or duplicates; the first line is `# ADR-NNNN: title` | Decisions can be found and referred to by number |
+| | `Status` is Proposed, Accepted, Deprecated or *Superseded by ADR-NNNN*, and the superseding ADR exists | The status of every decision is clear |
+| | `Date` is YYYY-MM-DD | |
+| | It has the sections Context, Decision, Options considered, Consequences and Principles | Same structure as [templates/adr.md](../templates/adr.md) |
+| | **The Principles section links to the [principles](../principles/architecture-principles.md) and cites at least one principle (P1, P2, ...) that exists** | P10: every decision traces back to our principles |
+| **ARB reviews** (`reviews/`) | File name `YYYY-MM-DD-title.md`, and the `Date` field matches it | |
+| | `Verdict` starts with Endorse, Endorse with conditions or Do not endorse | One clear board verdict |
+| | **`Back at the ARB` is a date (YYYY-MM-DD) after the review date, with the reason** | No review ends without a moment when the board checks the follow-up |
+| | `Requested by` links to the proposal in `proposals/` | Every review traces to what was reviewed |
+| | It has the sections Summary, Conditions and Principle compliance | Same structure as [templates/arb-review.md](../templates/arb-review.md) |
+| **Links** | Every relative link in a markdown file points to a file that exists (templates excepted) | No dead links after a rename |
+| **README** | Every proposal is in the proposals table, every review is linked there, and the table shows the same return date as the review | The overview matches the records |
+| **ArchiMate** | The views and the Archi file match [`archimate/model.py`](../archimate/model.py) | The generated diagrams are never out of date |
+
+When the ArchiMate check fails, it has already regenerated the files: commit them.
+
+## Adding a rule
+
+Add a function to `check_repo.py` that calls `fail(path, message, line)` for each problem, and add it to the list in `main()`. Then add a line to the table above.

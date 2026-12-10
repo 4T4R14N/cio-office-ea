@@ -39,6 +39,8 @@ Before answering, read the context that's relevant to the question:
   risks, and next steps. Write for a CIO: short, concrete, no jargon without explanation.
 - **Trace to principles.** Link recommendations to the architecture principles in `principles/`.
 - **Record decisions.** Significant decisions become an ADR in `decisions/` using `templates/adr.md`.
+- **Check before committing.** Run `python checks/check_repo.py`; the same checks run on GitHub
+  for every push and pull request (rules in `checks/README.md`).
 - **Frameworks are tools, not goals.** We use TOGAF (ADM), ArchiMate concepts, and capability-based
   planning pragmatically; name them only when it helps the reader.
 - **Assumptions are labelled.** When organisational facts are unknown, state the assumption and ask.
@@ -55,6 +57,7 @@ Before answering, read the context that's relevant to the question:
 - `proposals/` — proposals submitted to the ARB
 - `reviews/` — Architecture Review Board (ARB) outcomes
 - `templates/` — ADR, ARB review and architecture brief templates
+- `checks/` — repository checks, run by `.github/workflows/architecture-checks.yml`
 
 ## Commands
 
