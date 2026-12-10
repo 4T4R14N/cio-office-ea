@@ -23,6 +23,7 @@ Input: `$ARGUMENTS` — a proposal in text, or a path to a file describing it.
    If the board made a significant architecture decision, also draft an ADR in `decisions/`; its
    Principles section links to the principles and cites them as P1, P2, ...
    Add every new condition to `governance/condition-register.csv` (status Open).
+   Add any new abbreviation to `GLOSSARY.md`.
    Add the proposal to the README table with the same return date, then run
    `python checks/check_repo.py` and fix anything it reports before committing.
 6. **Report.** In chat: the verdict in one line, the key conditions, notable dissent, and the file link.

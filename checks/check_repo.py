@@ -24,6 +24,9 @@ REVIEW_SECTIONS = ("Summary", "Conditions", "Principle compliance")
 DOMAINS = {"Business", "Data", "Application", "Technology", "Security"}
 # TOGAF compliance levels, longest first so "Fully conformant" is not read as "Conformant".
 LEVELS = ("Fully conformant", "Non-conformant", "Irrelevant", "Consistent", "Compliant", "Conformant")
+GLOSSARY = "GLOSSARY.md"
+# Upper-case words that are not abbreviations: document labels and placeholders.
+NOT_ABBREVIATIONS = {"CASE", "CLAUDE", "DD", "DEMO", "III", "MM", "NNNN", "README", "SIGNED", "TEST", "YYYY"}
 PHASE = re.compile(r"^(Preliminary phase|Requirements Management|Phase [A-H])\b")
 
 problems = []  # (file, line, message)
@@ -336,9 +339,37 @@ def check_dashboard():
             fail(out, f"{what} was out of date and has been regenerated; commit it")
 
 
+def check_glossary():
+    """Every abbreviation used in a markdown file is explained in GLOSSARY.md."""
+    if not os.path.exists(os.path.join(ROOT, GLOSSARY)):
+        return
+    table = section(read(GLOSSARY), "Abbreviations") or ""
+    known = {t.strip() for cell in re.findall(r"^\| \*\*([^*]+)\*\* \|", table, re.M) for t in cell.split(",")}
+    first = {}  # abbreviation -> (file, line) of first use
+    skip = {".git", ".github", "node_modules"}
+    for folder, dirs, names in os.walk(ROOT):
+        dirs[:] = sorted(d for d in dirs if d not in skip)
+        for n in sorted(names):
+            path = os.path.relpath(os.path.join(folder, n), ROOT).replace(os.sep, "/")
+            if not n.endswith(".md") or path == GLOSSARY:
+                continue
+            text = read(path)
+            blank = lambda m: re.sub(r"[^\n]", " ", m.group(0))  # noqa: E731  keep line numbers
+            for pattern in (r"```.*?```", r"<!--.*?-->", r"`[^`\n]*`", r"\]\([^)\s]*\)", r"https?://\S+"):
+                text = re.sub(pattern, blank, text, flags=re.S)
+            for m in re.finditer(r"(?<![\w./-])([A-Z][A-Z0-9&]*[A-Z0-9])(s?)(?![\w-])", text):
+                word = m.group(1)
+                if (sum(c.isupper() for c in word) < 2 or word in NOT_ABBREVIATIONS
+                        or word in known or re.sub(r"\d+$", "", word) in known):
+                    continue
+                first.setdefault(word, (path, text.count("\n", 0, m.start()) + 1))
+    for word, (path, line) in sorted(first.items()):
+        fail(path, f"abbreviation '{word}' is not explained in {GLOSSARY}; add it under Abbreviations", line)
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    for check in (check_principles, check_adrs, check_reviews, check_links, check_readme, check_conditions, check_archimate, check_dashboard):
+    for check in (check_principles, check_adrs, check_reviews, check_links, check_readme, check_conditions, check_archimate, check_dashboard, check_glossary):
         check()
     if not problems:
         print("All architecture checks passed.")

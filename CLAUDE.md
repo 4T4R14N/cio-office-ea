@@ -17,6 +17,7 @@ Before answering, read the context that's relevant to the question:
 - `landscape/stakeholder-map.md`: stakeholders, concerns and the views that answer them
 - `standards/standards-information-base.md`: technology standards (Standard, Trial, Contain, Retire)
 - `framework/tailored-architecture-framework.md`: how we apply TOGAF
+- `GLOSSARY.md`: what the abbreviations and professional terms mean
 - `archimate/`: the ArchiMate model as code (`model.py`) and its generated views
 
 ## The team
@@ -48,6 +49,9 @@ Before answering, read the context that's relevant to the question:
   `framework/tailored-architecture-framework.md`: ADM phases, the ARB as Architecture Board, compliance
   levels, dispensations and Architecture Contracts. Use those terms in reviews and ADRs; in answers to
   the CIO, lead with the business message, not the framework.
+- **Plain words, one glossary.** Every abbreviation and term of art is explained in `GLOSSARY.md`. When you
+  introduce a new abbreviation, add it there in the same change (the checks fail otherwise). In answers to
+  the CIO, write abbreviations out on first use unless they are everyday ones (CIO, IT, AI).
 - **Assumptions are labelled.** When organisational facts are unknown, state the assumption and ask.
 
 ## Repository layout

@@ -4,6 +4,8 @@ A [Claude Code](https://claude.com/claude-code) workspace that works as the Ente
 
 I created this to see how GenAI could support me in my work as an Enterprise Architect.
 
+**New to the jargon?** The [glossary](GLOSSARY.md) explains every abbreviation and professional term used here, from ADM and ARB to TIME and WMS.
+
 > **Demo only.** Everything in this repository is fictional and any resemblance with a real company is incidental. The team works for *Kestrel Home & Living*, a made-up retailer; its people, figures, systems and proposals are all invented. Do not add real company data to this repository.
 
 ## Quick start
@@ -130,6 +132,7 @@ The team's baseline is ten [architecture principles](principles/architecture-pri
 
 ```text
 CLAUDE.md                 Team charter: roles, routing, way of working
+GLOSSARY.md               Abbreviations and professional terms, checked on every push
 .claude/agents/           The nine architect subagents
 .claude/skills/arb/       The /arb review skill
 framework/                Tailored TOGAF framework and alignment review
@@ -153,5 +156,5 @@ governance/               Condition register: status of every ARB condition
 - **Change the architecture model:** edit [archimate/model.py](archimate/model.py) and run `python archimate/generate.py` (see [archimate/README.md](archimate/README.md)).
 - **New decision:** copy [templates/adr.md](templates/adr.md) to `decisions/ADR-NNNN-title.md` with the next number.
 - **Track conditions:** the [condition register](governance/condition-register.csv) holds the status of every ARB condition. A weekly workflow reports what is overdue and keeps a GitHub issue up to date ([how it works](governance/README.md)).
-- **Before you commit:** run `python checks/check_repo.py`. GitHub runs the same [checks](checks/README.md) on every push and pull request: every ADR must cite and link the principles, every review needs a date when the proposal comes back to the board, and links, the README, the ArchiMate views, the CIO dashboard and the board pack must be up to date.
+- **Before you commit:** run `python checks/check_repo.py`. GitHub runs the same [checks](checks/README.md) on every push and pull request: every ADR must cite and link the principles, every review needs a date when the proposal comes back to the board, and links, the README, the ArchiMate views, the CIO dashboard and the board pack must be up to date, and every abbreviation must be in the [glossary](GLOSSARY.md).
 - **Another organisation:** replace the files in `landscape/` and `roadmaps/`, and update the organisation section in [CLAUDE.md](CLAUDE.md). The architects and the ARB process don't depend on Kestrel. Keep it fictional.
