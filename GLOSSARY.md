@@ -1,6 +1,8 @@
 # Glossary
 
-The abbreviations and professional terms used in this repository, explained for someone new to enterprise architecture, to TOGAF or to Kestrel. Kestrel Home & Living is a fictional company; the Kestrel-specific names are demo content.
+The abbreviations and professional terms used in this repository, explained for someone new to enterprise architecture, to TOGAF or to Kestrel. 
+
+Kestrel Home & Living is a fictional company; the Kestrel-specific names are demo content.
 
 - [Abbreviations](#abbreviations): what the letters stand for and what they mean here
 - [Architecture and governance terms](#architecture-and-governance-terms): TOGAF and how our board works
