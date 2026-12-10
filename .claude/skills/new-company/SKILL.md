@@ -69,8 +69,14 @@ everything about the old organisation is removed or rewritten.
      Replace the ten-minute tour with a short "Start here" that walks through the organisation profile,
      the capability map and the first proposal, until the new organisation has its own decision trail.
      Empty the Decisions section text; keep the gates, the framework and the checks sections.
-   - `.github/ISSUE_TEMPLATE/request-for-architecture-work.yml`, `LICENSE-docs` (copyright holder: the
-     user's GitHub account, unless they name another) and the old organisation's name anywhere else.
+   - `.github/ISSUE_TEMPLATE/request-for-architecture-work.yml` and the old organisation's name anywhere
+     else.
+   - **Licences: keep the original credit.** The copy is based on the template, and both licences
+     require keeping its notice. Never edit `LICENSE` or `CITATION.cff`. In `LICENSE-docs`, keep the
+     existing copyright line and add one below it: `Changes and additions (c) <year> <the user's GitHub
+     account, unless they name another>, based on cio-office-ea by 4T4R14N
+     (https://github.com/4T4R14N/cio-office-ea)`. Change only the sentence that names the fictional
+     organisation. In the README's Licence section, keep the credit to the original template.
 6. **First proposals.** Write two proposals in `proposals/` from `templates/request-for-architecture-work.md`,
    based on the pain points: one the board can probably endorse with conditions, and one with a real
    problem in it. List both in the README proposals table with "Not yet reviewed" and a dash for the

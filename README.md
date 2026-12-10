@@ -224,3 +224,5 @@ You are welcome to reuse this work; click **Use this template** at the top of th
 - **Code** (the Python scripts, HTML templates and GitHub workflows): MIT, see [`LICENSE`](LICENSE).
 
 Keep it fictional: do not add real company data to a copy either.
+
+**Using it for your own team, course or demo?** I'd love to hear about it. A mention or a link back to [this repository](https://github.com/4T4R14N/cio-office-ea) is appreciated, and the documents' licence asks you to keep the credit anyway. GitHub's **Cite this repository** button (from [`CITATION.cff`](CITATION.cff)) gives ready-made text.

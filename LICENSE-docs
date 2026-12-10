@@ -11,7 +11,7 @@ International licence (CC BY 4.0):
 You may share and adapt them for any purpose, including commercially, as long as
 you give appropriate credit, link to the licence and indicate if changes were made.
 
-Code (the Python scripts in archimate/, checks/ and dashboard/, the HTML templates,
+Code (the Python scripts in archimate/, checks/, dashboard/ and tools/, the HTML templates,
 and the GitHub workflows) is licensed under the MIT License; see LICENSE.
 
 Kestrel Home & Living and everything about it are fictional. Any resemblance to a

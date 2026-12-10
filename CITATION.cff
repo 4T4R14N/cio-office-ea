@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use or adapt this repository, please credit it as below."
+title: "CIO office: an AI enterprise architecture team (cio-office-ea)"
+abstract: >-
+  A Claude Code workspace in which AI agents act as a CIO office's enterprise
+  architects, with a TOGAF-based Architecture Review Board, human decision gates,
+  a condition register and a CIO dashboard, for the fictional company Kestrel Home & Living.
+type: software
+authors:
+  - alias: 4T4R14N
+repository-code: "https://github.com/4T4R14N/cio-office-ea"
+url: "https://4t4r14n.github.io/cio-office-ea/"
+license:
+  - MIT
+  - CC-BY-4.0
+date-released: "2026-12-10"
+keywords:
+  - enterprise architecture
+  - TOGAF
+  - Claude Code
+  - AI agents
+  - architecture review board
