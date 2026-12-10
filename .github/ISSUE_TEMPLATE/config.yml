@@ -1,6 +1,6 @@
 blank_issues_enabled: true
 contact_links:
-  - name: "Start here: a ten-minute tour"
+  - name: "Never used GitHub before? Take the 10-minute tour"
     url: https://github.com/4T4R14N/cio-office-ea#never-used-github-before-click-here-for-a-10-minute-tour
     about: New to this repository? Follow one initiative from request to signed contract.
   - name: CIO dashboard
