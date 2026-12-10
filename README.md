@@ -25,7 +25,7 @@ flowchart TD
 > **Demo only.** Everything in this repository is fictional and any resemblance with a real company is incidental. The team works for *Kestrel Home & Living*, a made-up retailer; its people, figures, systems and proposals are all invented. Do not add real company data to this repository.
 
 <details>
-<summary><h2>Start here: a ten-minute tour</h2></summary>
+<summary><h2>Start here: a ten-minute tour</h2> <b>(click here)</b></summary>
 
 **Never used GitHub?** No problem, and you don't need an account. GitHub is a website where people keep files and every change to them. This page is the front page of one such collection, a *repository*. Click a link below to open a document; it opens as a formatted page you can read like any web page. Use your browser's **Back** button to return here. The list of folders and files above this text is the whole repository; you can ignore it for the tour.
 
