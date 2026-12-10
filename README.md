@@ -21,7 +21,7 @@ The team works for a fictional omnichannel retailer of home furnishings (NL/BE/D
 | Proposal | Status |
 |---|---|
 | [GenAI customer assistant](proposals/genai-customer-assistant.md) | Reviewed: [ARB outcome](reviews/2026-12-10-genai-customer-assistant.md), [ADR-0001](decisions/ADR-0001-ai-access-to-core-systems-via-managed-apis.md) |
-| [Replace the WMS at the Tilburg DC](proposals/wms-tilburg-replacement.md) | Waiting: try `/arb proposals/wms-tilburg-replacement.md` |
+| [Replace the WMS at the Tilburg DC](proposals/wms-tilburg-replacement.md) | Reviewed: [ARB outcome](reviews/2026-12-10-wms-tilburg-replacement.md), [ADR-0002](decisions/ADR-0002-one-wms-standard-for-distribution-centres.md); back at the ARB on 26 Feb 2027 |
 | [Customer Data Platform](proposals/customer-data-platform.md) | Waiting: try `/arb proposals/customer-data-platform.md` |
 
 ## Usage

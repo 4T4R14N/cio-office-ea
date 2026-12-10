@@ -81,7 +81,7 @@ The board endorses a **phased** approach. Phase 1 covers read-only Q&A, order an
 | P7 Standardise the platform | ⚠️ → resolved by C3 |
 | P8 Responsible AI | ❌ → resolved by A2, B1 |
 | P9 Design for operations | ❌ → resolved by B3, B7–B9, A8 |
-| P10 Decisions are recorded | → [ADR-0001](../decisions/ADR-0001-ai-access-to-core-systems-via-managed-apis.md); ADR-0002 (platform choice) follows from A6 |
+| P10 Decisions are recorded | → [ADR-0001](../decisions/ADR-0001-ai-access-to-core-systems-via-managed-apis.md); a future ADR (platform choice) follows from A6 |
 
 No waivers granted.
 
