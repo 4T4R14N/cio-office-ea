@@ -246,12 +246,13 @@ def check_readme():
             latest[m.group(1)] = max(latest.get(m.group(1), path), path)
     for path in files("reviews", r"^\d.*\.md$"):
         back_date = iso_date(field(read(path), "Back at the ARB"))
-        row = next((r for r in readme.splitlines() if f"({path})" in r), None)
+        # Only table rows count: the review may also be linked elsewhere, such as in the tour.
+        row = next((r for r in readme.splitlines() if r.startswith("|") and f"({path})" in r), None)
         if row is None:
             fail("README.md", f"{path} is not linked from the proposals table")
         elif path in latest.values() and back_date and f"{back_date.day} {back_date:%b %Y}" not in row:
             fail("README.md", f"the row for {path} must show its return date {back_date.day} {back_date:%b %Y}",
-                 line_of(readme, f"({path})"))
+                 line_of(readme, row))
 
 
 def review_conditions(path):

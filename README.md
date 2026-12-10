@@ -4,9 +4,27 @@ A [Claude Code](https://claude.com/claude-code) workspace that works as the Ente
 
 I created this to see how GenAI could support me in my work as an Enterprise Architect.
 
-**New to the jargon?** The [glossary](GLOSSARY.md) explains every abbreviation and professional term used here, from ADM and ARB to TIME and WMS.
-
 > **Demo only.** Everything in this repository is fictional and any resemblance with a real company is incidental. The team works for *Kestrel Home & Living*, a made-up retailer; its people, figures, systems and proposals are all invented. Do not add real company data to this repository.
+
+## Start here: a ten-minute tour
+
+**Never used GitHub?** No problem, and you don't need an account. GitHub is a website where people keep files and every change to them. This page is the front page of one such collection, a *repository*. Click a link below to open a document; it opens as a formatted page you can read like any web page. Use your browser's **Back** button to return here. The list of folders and files above this text is the whole repository; you can ignore it for the tour.
+
+Every document in this tour was written by AI agents in Claude Code, each in the role of an architect, and follows one initiative from idea to signed agreement: a **GenAI assistant** that answers customers' questions about orders and invoices.
+
+1. **The idea.** Customer Service asks for an AI assistant bought from a vendor. [Read the proposal](proposals/genai-customer-assistant.md) (2 minutes).
+2. **The board's first review.** Seven architects review the proposal at the same time; the chair turns their views into one verdict: *yes to the idea, not yet to the vendor*, with conditions. [Read the review of 10 December 2026](reviews/2026-12-10-genai-customer-assistant.md). Look for the *Dissent and trade-offs* section, where the architects disagree and the chair decides.
+3. **The project comes back.** Six weeks later the project returns with an options analysis. The board accepts the new direction but does not sign yet. [Read the checkpoint of 21 January 2027](reviews/2027-01-21-genai-customer-assistant-checkpoint.md).
+4. **The decision is recorded.** Why Kestrel builds on Microsoft's AI platform in its own cloud, and why the cheaper option lost. [Read ADR-0004](decisions/ADR-0004-azure-ai-foundry-for-customer-facing-genai-assistants.md), an *Architecture Decision Record*.
+5. **The agreement is signed.** The architects check the project's evidence; the chair signs the *Architecture Contract*, the agreement on what will be built and which conditions remain. [Read the written procedure of 29 January 2027](reviews/2027-01-29-genai-customer-assistant-written-procedure.md), then [the signed contract](contracts/2027-01-21-genai-customer-assistant.md).
+6. **The CIO's view.** All of this rolls up into a [one-page CIO dashboard](dashboard/cio-dashboard.html) and a [six-slide board pack](dashboard/board-pack.html), generated from the files you just read. GitHub shows these two as code: click the download button (an arrow pointing down, top right of the file) and open the downloaded file in your browser.
+
+**Along the way:**
+
+- **Stuck on a term?** The [glossary](GLOSSARY.md) explains every abbreviation and professional term used here, from ADM and ARB to TIME and WMS.
+- **Who are the architects?** Each one is a short instruction file in [`.claude/agents`](.claude/agents/), such as the [Security Architect](.claude/agents/security-architect.md).
+- **What are they judged against?** Ten [architecture principles](principles/architecture-principles.md), [technology standards](standards/standards-information-base.md) and the [TOGAF framework, tailored](framework/tailored-architecture-framework.md).
+- **How does it stay consistent?** Every change is checked automatically: decisions must cite principles, every review needs a return date, the dashboard must be current. The green tick next to the latest change, at the top of the file list, means all [checks](checks/README.md) passed.
 
 ## Quick start
 
