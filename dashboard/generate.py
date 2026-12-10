@@ -24,6 +24,8 @@ TEMPLATE = os.path.join(ROOT, "dashboard", "template.html")
 SOON_DAYS = 30
 # Links open the source files on GitHub, so they work wherever the page is opened.
 REPO = "https://github.com/4T4R14N/cio-office-ea/blob/main/"
+# Where the pages are published (see .github/workflows/pages.yml).
+PAGES = "https://4t4r14n.github.io/cio-office-ea/"
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 # Fixed events drawn on the timeline. Each is checked against the file it comes from,
@@ -282,7 +284,7 @@ def render(d):
         "AS_OF": esc(day(d["as_of"])), "FINDING": esc(finding), "SUB": esc(sub), "KPIS": kpi_html,
         "ROWS": "".join(rows), "SOON": cond_rows(d["soon"]), "OVERDUE": cond_rows(d["overdue"]),
         "OVERDUE_N": str(late), "SOON_N": str(len(d["soon"])), "SOON_DAYS": str(SOON_DAYS),
-        "NOTE": esc(d["note"]), "ADRS": adr_html, "DISP": disp_html, "TIME": time_html, "APPS": str(tot), "ELIM": esc(", ".join(d["time_names"].get("E", [])) or "none"), "DATA": data,
+        "NOTE": esc(d["note"]), "PAGES": esc(PAGES), "ADRS": adr_html, "DISP": disp_html, "TIME": time_html, "APPS": str(tot), "ELIM": esc(", ".join(d["time_names"].get("E", [])) or "none"), "DATA": data,
     }.items():
         page = page.replace("{{" + key + "}}", val)
     left = re.findall(r"\{\{[A-Z_]+\}\}", page)

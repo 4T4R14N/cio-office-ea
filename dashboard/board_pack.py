@@ -14,7 +14,7 @@ import os
 import re
 from collections import Counter
 
-from generate import EVENTS, REPO, ROOT, SOON_DAYS, build, day, esc, read
+from generate import EVENTS, PAGES, REPO, ROOT, SOON_DAYS, build, day, esc, read
 
 OUT = os.path.join(ROOT, "dashboard", "board-pack.html")
 
@@ -156,7 +156,7 @@ def main():
     slides = build_slides(d)
     page = read("dashboard/board-pack-template.html")
     for key, val in {"AS_OF": esc(day(d["as_of"])), "SLIDES": "".join(slides), "TOTAL": str(len(slides)),
-                     "NOTE": esc(d["note"]), "REPO": esc(REPO)}.items():
+                     "NOTE": esc(d["note"]), "REPO": esc(REPO), "PAGES": esc(PAGES)}.items():
         page = page.replace("{{" + key + "}}", val)
     left = re.findall(r"\{\{[A-Z_]+\}\}", page)
     if left:

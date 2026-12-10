@@ -1,0 +1,45 @@
+name: Publish dashboard
+
+# Publishes the CIO dashboard and the board pack on GitHub Pages:
+#   https://4t4r14n.github.io/cio-office-ea/                 the dashboard
+#   https://4t4r14n.github.io/cio-office-ea/board-pack.html  the board pack
+# Runs on every push to main that changes them, and on demand. It publishes the committed
+# pages, which the architecture checks keep in step with the repository.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "dashboard/cio-dashboard.html"
+      - "dashboard/board-pack.html"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect the pages
+        run: |
+          mkdir -p site
+          cp dashboard/cio-dashboard.html site/index.html
+          cp dashboard/cio-dashboard.html site/cio-dashboard.html
+          cp dashboard/board-pack.html site/board-pack.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
