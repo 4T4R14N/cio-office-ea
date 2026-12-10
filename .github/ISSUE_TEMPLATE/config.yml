@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Start here: a ten-minute tour"
+    url: https://github.com/4T4R14N/cio-office-ea#start-here-a-ten-minute-tour
+    about: New to this repository? Follow one initiative from request to signed contract.
+  - name: CIO dashboard
+    url: https://4t4r14n.github.io/cio-office-ea/
+    about: The current status of every initiative and ARB condition.

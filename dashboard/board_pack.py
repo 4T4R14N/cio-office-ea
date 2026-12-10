@@ -31,7 +31,7 @@ def owner_role(owner):
 
 def short(i):
     return {"customer-data-platform": "CDP", "genai-customer-assistant": "GenAI assistant",
-            "wms-tilburg-replacement": "WMS Tilburg"}.get(i["slug"], i["title"])
+            "wms-tilburg-replacement": "WMS Tilburg", "ai-email-drafting-tool": "AI e-mail drafting"}.get(i["slug"], i["title"])
 
 
 def slide(n, total, as_of, title, body, sources, cls=""):
@@ -44,14 +44,16 @@ def slide(n, total, as_of, title, body, sources, cls=""):
 def build_slides(d):
     as_of, ini = d["as_of"], d["initiatives"]
     signed = [i for i in ini if i["signed"]]
-    unsigned = [i for i in ini if not i["signed"]]
+    rejected = [i for i in ini if i["rejected"]]
+    unsigned = [i for i in ini if not i["signed"] and not i["rejected"]]
+    endorsed = len(ini) - len(rejected)
     late, soon = d["overdue"], d["soon"]
     total, out = 6, []
 
     # 1. Cover with the finding
-    finding = (f"{len(signed)} of {len(ini)} initiatives under an Architecture Contract; "
+    finding = (f"{len(signed)} of {plural(endorsed, 'endorsed initiative')} under an Architecture Contract; "
                + (f"{plural(len(late), 'condition')} overdue" if late else "no condition overdue"))
-    figs = [(f"{len(signed)}/{len(ini)}", "contracts signed"), (str(len(d["open"])), "conditions open"),
+    figs = [(f"{len(signed)}/{endorsed}", "contracts signed"), (str(len(d["open"])), "conditions open"),
             (str(len(late)), "overdue"), (str(len(soon)), f"due in {SOON_DAYS} days")]
     nxt = f"Next board moment: {d['next_i']['title']}, {day(d['next'])}." if d["next"] else ""
     body = ('<p class="lead">' + esc(nxt) + '</p><div class="figs">'
@@ -65,7 +67,9 @@ def build_slides(d):
                 " and ".join(f"{short(i)} ({i['a_open']})" for i in unsigned) + \
                 (" still have" if len(unsigned) > 1 else " still has") + " A-conditions open"
     else:
-        title = "Every initiative is under an Architecture Contract"
+        title = "Every endorsed initiative is under an Architecture Contract"
+    if rejected:
+        title += "; " + " and ".join(short(i) for i in rejected) + " not endorsed"
     cards = []
     for i in ini:
         l = i["last"]

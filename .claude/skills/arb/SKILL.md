@@ -6,6 +6,9 @@ description: Convene the Architecture Review Board on a proposal, project design
 # Architecture Review Board
 
 Input: `$ARGUMENTS` — a proposal in text, or a path to a file describing it.
+If the input is a GitHub issue (a number or link) filed with the Request for Architecture Work form, read it
+with `gh issue view`, save it as `proposals/<short-title>.md` in the layout of
+`templates/request-for-architecture-work.md`, and review that file. Link the review in a comment on the issue.
 
 1. **Intake.** Read the proposal (and the file, if a path is given). Read `principles/`, `standards/`, the stakeholder map and
    any relevant ADRs in `decisions/`. If the proposal is too thin to review, ask the user up to 3 sharp questions first.

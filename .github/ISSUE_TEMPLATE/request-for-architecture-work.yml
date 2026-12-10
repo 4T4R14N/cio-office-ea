@@ -1,0 +1,106 @@
+name: Request for Architecture Work
+description: Ask the Architecture Review Board to review a new initiative (TOGAF Phase A input). Fictional demo only.
+title: "[RfAW] "
+labels: ["architecture-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This is a demo.** Kestrel Home & Living is fictional. Do not enter real company, customer or personal data.
+
+        This form is the [Request for Architecture Work template](https://github.com/4T4R14N/cio-office-ea/blob/main/templates/request-for-architecture-work.md) as a form. Once it is filed, an architect saves it as `proposals/<short-title>.md` and runs `/arb` on it. Terms are explained in the [glossary](https://github.com/4T4R14N/cio-office-ea/blob/main/GLOSSARY.md).
+  - type: input
+    id: sponsor
+    attributes:
+      label: Sponsor
+      description: The role that owns the budget and the outcome.
+      placeholder: e.g. Head of Customer Service
+    validations:
+      required: true
+  - type: input
+    id: requested-by
+    attributes:
+      label: Requested by
+      description: The role or team making the request.
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Architecture level
+      description: Strategic (company-wide direction), Segment (one domain or programme) or Capability (one capability or project).
+      options:
+        - Strategic
+        - Segment
+        - Capability
+    validations:
+      required: true
+  - type: input
+    id: stakeholders
+    attributes:
+      label: Stakeholders affected
+      description: From the stakeholder map, e.g. DPO, CISO, works council.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and business goals
+      description: The problem, the capability it concerns, and the One Kestrel goal or KPI it moves.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed change
+      description: What is proposed. A product may be named, but the board reviews the need first. Say if anything is already in use.
+    validations:
+      required: true
+  - type: textarea
+    id: fit
+    attributes:
+      label: Strategic fit
+      description: Link to the roadmap and to relevant decisions (ADRs).
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints
+      description: Budget, deadlines (the change freeze runs 1 November to 6 January), regulation, contracts, works council.
+  - type: textarea
+    id: benefits
+    attributes:
+      label: Expected benefits and business case
+      description: Benefits in euros with a baseline, costs over 5 years, and payback.
+  - type: dropdown
+    id: data
+    attributes:
+      label: Most sensitive data involved
+      options:
+        - Public
+        - Internal
+        - Confidential
+        - Confidential, personal data
+        - Special category personal data (health, and so on)
+    validations:
+      required: true
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Requirements
+      description: Business, data, security and privacy requirements known so far.
+  - type: textarea
+    id: options
+    attributes:
+      label: Options already considered
+      description: Including reuse of platforms and licences Kestrel already has (principle P2).
+  - type: textarea
+    id: decisions
+    attributes:
+      label: Decisions needed from the Architecture Board
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: Everything in this request is fictional; it contains no real company or personal data.
+          required: true

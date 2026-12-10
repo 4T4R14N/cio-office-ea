@@ -171,14 +171,16 @@ def build(as_of=None, today=False):
         open_ = [c for c in conds if c["status"] == "Open"]
         con = contracts.get(slug, {})
         signed = con.get("signed") if con.get("signed") and con["signed"] <= as_of else None
+        rejected = last["verdict"].startswith("Do not endorse")
         initiatives.append({
             "slug": slug, "title": rs[0]["title"], "reviews": len(rs), "last": last,
             "open": len(open_), "met": sum(c["status"] == "Met" for c in conds),
             "closed": sum(c["status"] in ("Not applicable", "Superseded") for c in conds),
             "a_open": sum(c["group"] == "A" for c in open_),
             "overdue": sum(1 for c in open_ if c["due"] and c["due"] < as_of),
-            "contract": "Signed " + day(signed) if signed else ("Draft" if con else "Not yet drafted"),
-            "contract_file": con.get("file"), "signed": bool(signed),
+            "contract": "Signed " + day(signed) if signed else ("Draft" if con else
+                        "None: not endorsed" if rejected else "Not yet drafted"),
+            "contract_file": con.get("file"), "signed": bool(signed), "rejected": rejected,
         })
 
     open_all = [c for c in register if c["status"] == "Open"]
@@ -210,13 +212,15 @@ def chart_data(d):
 
 
 def render(d):
-    ini, n = d["initiatives"], len(d["initiatives"])
+    ini = d["initiatives"]
+    n = sum(not i["rejected"] for i in ini)  # a rejected initiative gets no contract
+    rej = len(ini) - n
     signed = sum(i["signed"] for i in ini)
     nodate = sum(1 for c in d["open"] if not c["due"])
     acc = sum(a["status"] == "Accepted" for a in d["adrs"])
     met = sum(c["status"] == "Met" for c in d["register"])
     late = len(d["overdue"])
-    finding = (f"{signed} of {n} initiatives under an Architecture Contract, "
+    finding = (f"{signed} of {n} endorsed initiatives under an Architecture Contract, "
                + (f"{late} condition{'s' if late != 1 else ''} overdue" if late else "no condition overdue"))
     sub = ""
     if d["next"]:
@@ -224,7 +228,7 @@ def render(d):
                f" ({(d['next'] - d['as_of']).days} days).")
 
     kpis = [
-        (f"{signed}/{n}", "contracts signed", "Architecture Contracts in contracts/"),
+        (f"{signed}/{n}", "contracts signed", "of endorsed initiatives" + (f"; {rej} not endorsed" if rej else "")),
         (str(len(d["open"])), "conditions open", f"{met} met; {nodate} tied to a milestone, not a date"),
         (str(late), "overdue", "open and past their due date", "bad" if late else ""),
         (str(len(d["soon"])), f"due in {SOON_DAYS} days", f"to {day(d['as_of'] + dt.timedelta(SOON_DAYS))}"),

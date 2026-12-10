@@ -1,6 +1,6 @@
 # Request for Architecture Work: <initiative>
 
-> TOGAF Phase A input. Save as `proposals/<short-title>.md` and run `/arb proposals/<short-title>.md`. See the [tailored framework](../framework/tailored-architecture-framework.md#2-how-we-use-the-adm).
+> TOGAF Phase A input. Also available as a [GitHub issue form](https://github.com/4T4R14N/cio-office-ea/issues/new?template=request-for-architecture-work.yml). Save as `proposals/<short-title>.md` and run `/arb proposals/<short-title>.md`. See the [tailored framework](../framework/tailored-architecture-framework.md#2-how-we-use-the-adm).
 
 - **Sponsor:** <role>
 - **Requested by:** <role / team>
