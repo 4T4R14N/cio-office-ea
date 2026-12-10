@@ -5,17 +5,14 @@ A [Claude Code](https://claude.com/claude-code) workspace that works as the Ente
 I created this to see how GenAI could support me in my work as an Enterprise Architect.
 
 ```mermaid
-flowchart LR
+flowchart TD
   Q["Question or proposal<br/>from the CIO or the business"] --> C["Chief Enterprise Architect<br/><i>Claude</i>"]
-  C -->|"picks the architects<br/>it needs"| T["Specialist architects, in parallel<br/><i>Business · Data · Application · Integration<br/>Technology · Security · AI · Solution</i>"]
-  T -->|"a question"| ANS["One answer<br/>for the CIO"]
-  T -->|"a proposal"| ARB["Architecture Review Board<br/><i>the governance lead chairs<br/>and gives one verdict</i>"]
+  C -->|"asks the architects it needs,<br/>at the same time"| T["Business · Data · Application · Integration<br/>Technology · Security · AI · Solution"]
+  T -->|"a question"| ANS["One combined answer<br/>for the CIO"]
+  T -->|"a proposal"| ARB["Architecture Review Board<br/><i>the governance lead gives one verdict</i>"]
   ARB --> REC["Review, decision record<br/>and Architecture Contract"]
   REC --> REG["Condition register<br/><i>who must do what, by when</i>"]
-  REG --> DASH["CIO dashboard<br/>and board pack"]
-  REC -.-> CHK{{"Checks on<br/>every change"}}
-  REG -.-> CHK
-  DASH -.-> CHK
+  REG --> DASH["CIO dashboard and board pack"]
 ```
 
 *How it works: a question goes to the Chief Enterprise Architect, who asks the specialist architects it needs at the same time. A question gets one combined answer; a proposal goes to the Architecture Review Board, whose verdict, conditions and contract end up in the condition register and from there in the [CIO dashboard](https://4t4r14n.github.io/cio-office-ea/). Automatic checks keep it all consistent.*
