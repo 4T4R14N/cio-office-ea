@@ -14,6 +14,7 @@ Before answering, read the context that's relevant to the question:
 - `landscape/application-landscape.md`: applications (with TIME), integration, technology
 - `roadmaps/strategic-it-roadmap-2027-2029.md`: roadmap and hard deadlines
 - `proposals/`: proposals waiting for the ARB
+- `archimate/`: the ArchiMate model as code (`model.py`) and its generated views
 
 ## The team
 
@@ -48,6 +49,9 @@ Before answering, read the context that's relevant to the question:
 - `decisions/` — Architecture Decision Records (ADR-NNNN-title.md)
 - `landscape/` — current/target state descriptions, capability maps, application inventory
 - `roadmaps/` — transition plans and roadmaps
+- `archimate/` — ArchiMate model as code: edit `model.py`, then run `python archimate/generate.py`;
+  never edit `views/` or `kestrel.archimate.xml` by hand. When an ADR changes the target state,
+  update the model and its target view in the same change.
 - `proposals/` — proposals submitted to the ARB
 - `reviews/` — Architecture Review Board (ARB) outcomes
 - `templates/` — ADR, ARB review and architecture brief templates

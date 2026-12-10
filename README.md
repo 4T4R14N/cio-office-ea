@@ -68,6 +68,14 @@ Kestrel is a fictional omnichannel home-furnishings retailer in the Netherlands,
 - [Application landscape](landscape/application-landscape.md): applications, integration, technology
 - [IT roadmap 2027–2029](roadmaps/strategic-it-roadmap-2027-2029.md): roadmap and hard deadlines
 
+### ArchiMate views
+
+The architecture is also an [ArchiMate model as code](archimate/). One Python file generates diagrams that GitHub renders and an exchange file you can open in [Archi](https://www.archimatetool.com/):
+
+- Current state: [capability map with heat](archimate/views/01-capability-map.md), [application landscape](archimate/views/02-application-landscape-current.md), [technology and hosting](archimate/views/03-technology-and-hosting.md)
+- Target state per decision: [GenAI assistant (ADR-0001)](archimate/views/04-target-genai-assistant-adr-0001.md), [one WMS standard (ADR-0002)](archimate/views/05-target-warehouse-adr-0002.md), [customer master and consent (ADR-0003)](archimate/views/06-target-customer-data-adr-0003.md)
+- [Roadmap 2027–2029](archimate/views/07-roadmap-plateaus.md) as plateaus and work packages
+
 ## Proposals and ARB outcomes
 
 | Proposal | Verdict | Decision | Back at the ARB |
@@ -110,6 +118,7 @@ CLAUDE.md                 Team charter: roles, routing, way of working
 principles/               Architecture principles
 landscape/                Kestrel: organisation, capabilities, applications
 roadmaps/                 Strategic IT roadmap
+archimate/                ArchiMate model as code: model.py, generated views and Archi file
 proposals/                Proposals waiting for the ARB
 reviews/                  ARB outcomes (YYYY-MM-DD-title.md)
 decisions/                Architecture Decision Records (ADR-NNNN-title.md)
@@ -119,5 +128,6 @@ templates/                ADR, ARB review and architecture brief templates
 ## Extending the demo
 
 - **New proposal:** add a markdown file to [`proposals/`](proposals/). Use [templates/architecture-brief.md](templates/architecture-brief.md) as a starting point, then run `/arb` on it.
+- **Change the architecture model:** edit [archimate/model.py](archimate/model.py) and run `python archimate/generate.py` (see [archimate/README.md](archimate/README.md)).
 - **New decision:** copy [templates/adr.md](templates/adr.md) to `decisions/ADR-NNNN-title.md` with the next number.
 - **Another organisation:** replace the files in `landscape/` and `roadmaps/`, and update the organisation section in [CLAUDE.md](CLAUDE.md). The architects and the ARB process don't depend on Kestrel. Keep it fictional.

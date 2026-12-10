@@ -1,0 +1,2481 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" identifier="id-kestrel-model" xsi:schemaLocation="http://www.opengroup.org/xsd/archimate/3.0/ http://www.opengroup.org/xsd/archimate/3.1/archimate3_Diagram.xsd">
+  <name xml:lang="en">Kestrel Home &amp; Living (fictional demo)</name>
+  <documentation xml:lang="en">Generated from archimate/model.py. Fictional organisation; any resemblance with a real company is incidental.</documentation>
+  <elements>
+    <element identifier="id-cap-customer-engagement" xsi:type="Capability">
+      <name xml:lang="en">Customer Engagement</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L1</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-marketing--campaigns" xsi:type="Capability">
+      <name xml:lang="en">Marketing &amp; campaigns</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">orange</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-personalisation" xsi:type="Capability">
+      <name xml:lang="en">Personalisation</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">red</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-loyalty-management" xsi:type="Capability">
+      <name xml:lang="en">Loyalty management</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">orange</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-customer-service" xsi:type="Capability">
+      <name xml:lang="en">Customer service</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">red</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-customer-data-management" xsi:type="Capability">
+      <name xml:lang="en">Customer data management</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">red</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-commerce--sales" xsi:type="Capability">
+      <name xml:lang="en">Commerce &amp; Sales</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L1</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-webshop--app" xsi:type="Capability">
+      <name xml:lang="en">Webshop &amp; app</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">green</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-store-sales--pos" xsi:type="Capability">
+      <name xml:lang="en">Store sales / POS</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">orange</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-order-management" xsi:type="Capability">
+      <name xml:lang="en">Order management</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">red</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-pricing--promotions" xsi:type="Capability">
+      <name xml:lang="en">Pricing &amp; promotions</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">orange</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-payments" xsi:type="Capability">
+      <name xml:lang="en">Payments</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">green</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-product--assortment" xsi:type="Capability">
+      <name xml:lang="en">Product &amp; Assortment</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L1</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-range-planning" xsi:type="Capability">
+      <name xml:lang="en">Range planning</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">green</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-product-information-management" xsi:type="Capability">
+      <name xml:lang="en">Product information management</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">orange</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-sourcing--supplier-management" xsi:type="Capability">
+      <name xml:lang="en">Sourcing &amp; supplier management</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">green</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-circular-range" xsi:type="Capability">
+      <name xml:lang="en">Circular range</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">red</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-supply-chain" xsi:type="Capability">
+      <name xml:lang="en">Supply Chain</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L1</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-demand-forecasting" xsi:type="Capability">
+      <name xml:lang="en">Demand forecasting</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">red</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-replenishment" xsi:type="Capability">
+      <name xml:lang="en">Replenishment</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">orange</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-warehouse-management" xsi:type="Capability">
+      <name xml:lang="en">Warehouse management</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">red</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-transport--delivery" xsi:type="Capability">
+      <name xml:lang="en">Transport &amp; delivery</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">orange</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-returns-handling" xsi:type="Capability">
+      <name xml:lang="en">Returns handling</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">orange</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-store-operations" xsi:type="Capability">
+      <name xml:lang="en">Store Operations</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L1</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-store-staffing--scheduling" xsi:type="Capability">
+      <name xml:lang="en">Store staffing &amp; scheduling</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">green</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-store-stock--tasks" xsi:type="Capability">
+      <name xml:lang="en">Store stock &amp; tasks</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">orange</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-click--collect" xsi:type="Capability">
+      <name xml:lang="en">Click &amp; collect</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">orange</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-finance" xsi:type="Capability">
+      <name xml:lang="en">Finance</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L1</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-financial-accounting" xsi:type="Capability">
+      <name xml:lang="en">Financial accounting</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">green</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-controlling--reporting" xsi:type="Capability">
+      <name xml:lang="en">Controlling &amp; reporting</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">green</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-sustainability-csrd-reporting" xsi:type="Capability">
+      <name xml:lang="en">Sustainability (CSRD) reporting</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">red</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-people-hr" xsi:type="Capability">
+      <name xml:lang="en">People (HR)</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L1</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-recruitment" xsi:type="Capability">
+      <name xml:lang="en">Recruitment</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">green</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-payroll" xsi:type="Capability">
+      <name xml:lang="en">Payroll</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">green</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-learning" xsi:type="Capability">
+      <name xml:lang="en">Learning</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">orange</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-workforce-planning" xsi:type="Capability">
+      <name xml:lang="en">Workforce planning</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">orange</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-data--insight" xsi:type="Capability">
+      <name xml:lang="en">Data &amp; Insight</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L1</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-bi--reporting" xsi:type="Capability">
+      <name xml:lang="en">BI &amp; reporting</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">orange</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-advanced-analytics--ai" xsi:type="Capability">
+      <name xml:lang="en">Advanced analytics &amp; AI</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">red</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-data-governance" xsi:type="Capability">
+      <name xml:lang="en">Data governance</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">red</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-it--security" xsi:type="Capability">
+      <name xml:lang="en">IT &amp; Security</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L1</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-identity--access" xsi:type="Capability">
+      <name xml:lang="en">Identity &amp; access</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">orange</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-security-monitoring" xsi:type="Capability">
+      <name xml:lang="en">Security monitoring</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">orange</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap-it-service-management" xsi:type="Capability">
+      <name xml:lang="en">IT service management</name>
+      <properties>
+        <property propertyDefinitionRef="pd-level">
+          <value xml:lang="en">L2</value>
+        </property>
+        <property propertyDefinitionRef="pd-heat">
+          <value xml:lang="en">green</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ba-customer" xsi:type="BusinessActor">
+      <name xml:lang="en">Customer</name>
+    </element>
+    <element identifier="id-ba-marketing" xsi:type="BusinessActor">
+      <name xml:lang="en">Marketing</name>
+    </element>
+    <element identifier="id-ba-service" xsi:type="BusinessActor">
+      <name xml:lang="en">Customer service agents</name>
+    </element>
+    <element identifier="id-ba-supply" xsi:type="BusinessActor">
+      <name xml:lang="en">Supply Chain</name>
+    </element>
+    <element identifier="id-br-customer-owner" xsi:type="BusinessRole">
+      <name xml:lang="en">Customer data owner (Customer &amp; Commerce)</name>
+      <properties>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">target</value>
+        </property>
+        <property propertyDefinitionRef="pd-note">
+          <value xml:lang="en">ADR-0003: named business owner, due 15 Jan 2027</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-bo-customer" xsi:type="BusinessObject">
+      <name xml:lang="en">Customer</name>
+    </element>
+    <element identifier="id-as-self-service" xsi:type="ApplicationService">
+      <name xml:lang="en">Customer self-service chat (orders, invoices)</name>
+      <properties>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">target</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-as-personalisation" xsi:type="ApplicationService">
+      <name xml:lang="en">Segments and personalisation</name>
+      <properties>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">target</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-fac-tilburg" xsi:type="Facility">
+      <name xml:lang="en">Tilburg DC</name>
+    </element>
+    <element identifier="id-fac-duisburg" xsi:type="Facility">
+      <name xml:lang="en">Duisburg DC</name>
+    </element>
+    <element identifier="id-ext-carriers" xsi:type="BusinessActor">
+      <name xml:lang="en">Carriers</name>
+    </element>
+    <element identifier="id-app-sap" xsi:type="ApplicationComponent">
+      <name xml:lang="en">SAP S/4HANA</name>
+      <properties>
+        <property propertyDefinitionRef="pd-time">
+          <value xml:lang="en">Migrate</value>
+        </property>
+        <property propertyDefinitionRef="pd-hosting">
+          <value xml:lang="en">On-prem DC</value>
+        </property>
+        <property propertyDefinitionRef="pd-owner">
+          <value xml:lang="en">Finance &amp; HR</value>
+        </property>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">current</value>
+        </property>
+        <property propertyDefinitionRef="pd-note">
+          <value xml:lang="en">To RISE/cloud before DC exit (Dec 2028)</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-sf-service" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Salesforce Service Cloud</name>
+      <properties>
+        <property propertyDefinitionRef="pd-time">
+          <value xml:lang="en">Invest</value>
+        </property>
+        <property propertyDefinitionRef="pd-hosting">
+          <value xml:lang="en">SaaS</value>
+        </property>
+        <property propertyDefinitionRef="pd-owner">
+          <value xml:lang="en">Customer &amp; Commerce</value>
+        </property>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">current</value>
+        </property>
+        <property propertyDefinitionRef="pd-note">
+          <value xml:lang="en">Service and B2B sales</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-sfcc" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Salesforce Commerce Cloud</name>
+      <properties>
+        <property propertyDefinitionRef="pd-time">
+          <value xml:lang="en">Invest</value>
+        </property>
+        <property propertyDefinitionRef="pd-hosting">
+          <value xml:lang="en">SaaS</value>
+        </property>
+        <property propertyDefinitionRef="pd-owner">
+          <value xml:lang="en">Customer &amp; Commerce</value>
+        </property>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">current</value>
+        </property>
+        <property propertyDefinitionRef="pd-note">
+          <value xml:lang="en">Webshop and app back end</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-oms" xsi:type="ApplicationComponent">
+      <name xml:lang="en">KestrelOMS</name>
+      <properties>
+        <property propertyDefinitionRef="pd-time">
+          <value xml:lang="en">Eliminate</value>
+        </property>
+        <property propertyDefinitionRef="pd-hosting">
+          <value xml:lang="en">On-prem DC</value>
+        </property>
+        <property propertyDefinitionRef="pd-owner">
+          <value xml:lang="en">Customer &amp; Commerce</value>
+        </property>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">current</value>
+        </property>
+        <property propertyDefinitionRef="pd-note">
+          <value xml:lang="en">Custom .NET, nightly stock sync</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-wms-v9" xsi:type="ApplicationComponent">
+      <name xml:lang="en">WMS v9 (Tilburg)</name>
+      <properties>
+        <property propertyDefinitionRef="pd-time">
+          <value xml:lang="en">Eliminate</value>
+        </property>
+        <property propertyDefinitionRef="pd-hosting">
+          <value xml:lang="en">On-prem DC</value>
+        </property>
+        <property propertyDefinitionRef="pd-owner">
+          <value xml:lang="en">Supply Chain</value>
+        </property>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">current</value>
+        </property>
+        <property propertyDefinitionRef="pd-note">
+          <value xml:lang="en">Vendor support ends Dec 2027</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-wms-saas" xsi:type="ApplicationComponent">
+      <name xml:lang="en">SaaS WMS (Duisburg)</name>
+      <properties>
+        <property propertyDefinitionRef="pd-time">
+          <value xml:lang="en">Invest</value>
+        </property>
+        <property propertyDefinitionRef="pd-hosting">
+          <value xml:lang="en">SaaS</value>
+        </property>
+        <property propertyDefinitionRef="pd-owner">
+          <value xml:lang="en">Supply Chain</value>
+        </property>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">current</value>
+        </property>
+        <property propertyDefinitionRef="pd-note">
+          <value xml:lang="en">ADR-0002: standard for all DCs</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-pos" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Retail POS suite</name>
+      <properties>
+        <property propertyDefinitionRef="pd-time">
+          <value xml:lang="en">Tolerate</value>
+        </property>
+        <property propertyDefinitionRef="pd-hosting">
+          <value xml:lang="en">Store servers + cloud</value>
+        </property>
+        <property propertyDefinitionRef="pd-owner">
+          <value xml:lang="en">Store</value>
+        </property>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">current</value>
+        </property>
+        <property propertyDefinitionRef="pd-note">
+          <value xml:lang="en">Contract to 2029</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-loyalty" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Loyalty platform</name>
+      <properties>
+        <property propertyDefinitionRef="pd-time">
+          <value xml:lang="en">Tolerate</value>
+        </property>
+        <property propertyDefinitionRef="pd-hosting">
+          <value xml:lang="en">SaaS</value>
+        </property>
+        <property propertyDefinitionRef="pd-owner">
+          <value xml:lang="en">Customer &amp; Commerce</value>
+        </property>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">current</value>
+        </property>
+        <property propertyDefinitionRef="pd-note">
+          <value xml:lang="en">Weak APIs, own customer DB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-marketing" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Marketing automation</name>
+      <properties>
+        <property propertyDefinitionRef="pd-time">
+          <value xml:lang="en">Tolerate</value>
+        </property>
+        <property propertyDefinitionRef="pd-hosting">
+          <value xml:lang="en">SaaS</value>
+        </property>
+        <property propertyDefinitionRef="pd-owner">
+          <value xml:lang="en">Customer &amp; Commerce</value>
+        </property>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">current</value>
+        </property>
+        <property propertyDefinitionRef="pd-note">
+          <value xml:lang="en">Own customer DB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-pim" xsi:type="ApplicationComponent">
+      <name xml:lang="en">PIM</name>
+      <properties>
+        <property propertyDefinitionRef="pd-time">
+          <value xml:lang="en">Invest</value>
+        </property>
+        <property propertyDefinitionRef="pd-hosting">
+          <value xml:lang="en">SaaS</value>
+        </property>
+        <property propertyDefinitionRef="pd-owner">
+          <value xml:lang="en">Product &amp; Assortment</value>
+        </property>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">current</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-wfm" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Workforce management</name>
+      <properties>
+        <property propertyDefinitionRef="pd-time">
+          <value xml:lang="en">Tolerate</value>
+        </property>
+        <property propertyDefinitionRef="pd-hosting">
+          <value xml:lang="en">SaaS</value>
+        </property>
+        <property propertyDefinitionRef="pd-owner">
+          <value xml:lang="en">Store</value>
+        </property>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">current</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-successfactors" xsi:type="ApplicationComponent">
+      <name xml:lang="en">SAP SuccessFactors</name>
+      <properties>
+        <property propertyDefinitionRef="pd-time">
+          <value xml:lang="en">Tolerate</value>
+        </property>
+        <property propertyDefinitionRef="pd-hosting">
+          <value xml:lang="en">SaaS</value>
+        </property>
+        <property propertyDefinitionRef="pd-owner">
+          <value xml:lang="en">Finance &amp; HR</value>
+        </property>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">current</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-m365" xsi:type="ApplicationComponent">
+      <name xml:lang="en">SharePoint / M365</name>
+      <properties>
+        <property propertyDefinitionRef="pd-time">
+          <value xml:lang="en">Invest</value>
+        </property>
+        <property propertyDefinitionRef="pd-hosting">
+          <value xml:lang="en">SaaS</value>
+        </property>
+        <property propertyDefinitionRef="pd-owner">
+          <value xml:lang="en">Platform</value>
+        </property>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">current</value>
+        </property>
+        <property propertyDefinitionRef="pd-note">
+          <value xml:lang="en">Copilot Studio licensed</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-ccaas" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Contact-centre platform</name>
+      <properties>
+        <property propertyDefinitionRef="pd-time">
+          <value xml:lang="en">Tolerate</value>
+        </property>
+        <property propertyDefinitionRef="pd-hosting">
+          <value xml:lang="en">SaaS</value>
+        </property>
+        <property propertyDefinitionRef="pd-owner">
+          <value xml:lang="en">Customer &amp; Commerce</value>
+        </property>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">current</value>
+        </property>
+        <property propertyDefinitionRef="pd-note">
+          <value xml:lang="en">Renewal Q3 2027</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-b2c" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Azure AD B2C</name>
+      <properties>
+        <property propertyDefinitionRef="pd-time">
+          <value xml:lang="en">Migrate</value>
+        </property>
+        <property propertyDefinitionRef="pd-hosting">
+          <value xml:lang="en">SaaS</value>
+        </property>
+        <property propertyDefinitionRef="pd-owner">
+          <value xml:lang="en">Platform</value>
+        </property>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">current</value>
+        </property>
+        <property propertyDefinitionRef="pd-note">
+          <value xml:lang="en">Moves to Entra External ID</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-dwh" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Data warehouse</name>
+      <properties>
+        <property propertyDefinitionRef="pd-time">
+          <value xml:lang="en">Migrate</value>
+        </property>
+        <property propertyDefinitionRef="pd-hosting">
+          <value xml:lang="en">On-prem DC</value>
+        </property>
+        <property propertyDefinitionRef="pd-owner">
+          <value xml:lang="en">Data &amp; AI</value>
+        </property>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">current</value>
+        </property>
+        <property propertyDefinitionRef="pd-note">
+          <value xml:lang="en">SQL Server + Power BI</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-csrd-excel" xsi:type="ApplicationComponent">
+      <name xml:lang="en">CSRD in Excel</name>
+      <properties>
+        <property propertyDefinitionRef="pd-time">
+          <value xml:lang="en">Eliminate</value>
+        </property>
+        <property propertyDefinitionRef="pd-hosting">
+          <value xml:lang="en">SaaS</value>
+        </property>
+        <property propertyDefinitionRef="pd-owner">
+          <value xml:lang="en">Finance</value>
+        </property>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">current</value>
+        </property>
+        <property propertyDefinitionRef="pd-note">
+          <value xml:lang="en">Cannot be audited</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-ais" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Azure Integration Services</name>
+      <properties>
+        <property propertyDefinitionRef="pd-time">
+          <value xml:lang="en">Invest</value>
+        </property>
+        <property propertyDefinitionRef="pd-hosting">
+          <value xml:lang="en">Azure</value>
+        </property>
+        <property propertyDefinitionRef="pd-owner">
+          <value xml:lang="en">Platform</value>
+        </property>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">current</value>
+        </property>
+        <property propertyDefinitionRef="pd-note">
+          <value xml:lang="en">Since 2025; about 15% of interfaces so far</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-apim" xsi:type="ApplicationComponent">
+      <name xml:lang="en">API Management</name>
+      <properties>
+        <property propertyDefinitionRef="pd-hosting">
+          <value xml:lang="en">Azure</value>
+        </property>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">current</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-servicebus" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Service Bus</name>
+      <properties>
+        <property propertyDefinitionRef="pd-hosting">
+          <value xml:lang="en">Azure</value>
+        </property>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">current</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-logicapps" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Logic Apps</name>
+      <properties>
+        <property propertyDefinitionRef="pd-hosting">
+          <value xml:lang="en">Azure</value>
+        </property>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">current</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-do-customer" xsi:type="DataObject">
+      <name xml:lang="en">Customer profile (4 separate copies)</name>
+      <properties>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">current</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-genai" xsi:type="ApplicationComponent">
+      <name xml:lang="en">GenAI customer assistant (vendor layer, stateless)</name>
+      <properties>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">target</value>
+        </property>
+        <property propertyDefinitionRef="pd-note">
+          <value xml:lang="en">ADR-0001; vendor not yet chosen</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-llm" xsi:type="ApplicationComponent">
+      <name xml:lang="en">LLM + RAG index (Kestrel Azure tenant)</name>
+      <properties>
+        <property propertyDefinitionRef="pd-hosting">
+          <value xml:lang="en">Azure</value>
+        </property>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">target</value>
+        </property>
+        <property propertyDefinitionRef="pd-note">
+          <value xml:lang="en">Azure OpenAI and AI Search, EU Data Zone</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-as-customer-apis" xsi:type="ApplicationService">
+      <name xml:lang="en">Customer-scoped APIs</name>
+      <properties>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">target</value>
+        </property>
+        <property propertyDefinitionRef="pd-note">
+          <value xml:lang="en">ADR-0001: contract-first, authorised per end user, least privilege</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-entra-ext" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Entra External ID</name>
+      <properties>
+        <property propertyDefinitionRef="pd-hosting">
+          <value xml:lang="en">SaaS</value>
+        </property>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">target</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-cust-master" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Customer master &amp; identity resolution</name>
+      <properties>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">target</value>
+        </property>
+        <property propertyDefinitionRef="pd-note">
+          <value xml:lang="en">ADR-0003: enterprise capability; converges on the lakehouse</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-consent" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Consent &amp; preference service</name>
+      <properties>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">target</value>
+        </property>
+        <property propertyDefinitionRef="pd-note">
+          <value xml:lang="en">ADR-0003: single source of truth for consent</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-as-golden-id" xsi:type="ApplicationService">
+      <name xml:lang="en">Golden customer ID</name>
+      <properties>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">target</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-as-consent-check" xsi:type="ApplicationService">
+      <name xml:lang="en">Consent check (per purpose)</name>
+      <properties>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">target</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-activation" xsi:type="ApplicationComponent">
+      <name xml:lang="en">CDP / activation layer (product TBD)</name>
+      <properties>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">target</value>
+        </property>
+        <property propertyDefinitionRef="pd-note">
+          <value xml:lang="en">ADR-0003: consumer only, never the system of record</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-lakehouse" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Data platform (lakehouse)</name>
+      <properties>
+        <property propertyDefinitionRef="pd-hosting">
+          <value xml:lang="en">Azure</value>
+        </property>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">target</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-do-customer-product" xsi:type="DataObject">
+      <name xml:lang="en">Customer data product (2028)</name>
+      <properties>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">target</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-new-oms" xsi:type="ApplicationComponent">
+      <name xml:lang="en">New OMS (2028)</name>
+      <properties>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">target</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-carrier-apis" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Carrier platforms</name>
+      <properties>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">both</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-as-wms-contracts" xsi:type="ApplicationService">
+      <name xml:lang="en">Canonical order &amp; shipment messages</name>
+      <properties>
+        <property propertyDefinitionRef="pd-state">
+          <value xml:lang="en">target</value>
+        </property>
+        <property propertyDefinitionRef="pd-note">
+          <value xml:lang="en">ADR-0002: intraday, contract-first, re-pointable to the new OMS</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-node-onprem" xsi:type="Node">
+      <name xml:lang="en">On-prem datacentre (hosted, ends Dec 2028)</name>
+    </element>
+    <element identifier="id-node-azure" xsi:type="Node">
+      <name xml:lang="en">Azure landing zone (EU regions)</name>
+    </element>
+    <element identifier="id-node-saas" xsi:type="Node">
+      <name xml:lang="en">SaaS vendors' clouds</name>
+    </element>
+    <element identifier="id-node-stores" xsi:type="Node">
+      <name xml:lang="en">Store servers (68 stores)</name>
+    </element>
+    <element identifier="id-ts-m365" xsi:type="TechnologyService">
+      <name xml:lang="en">Workplace: M365 E5, Intune, Entra ID</name>
+    </element>
+    <element identifier="id-ts-security" xsi:type="TechnologyService">
+      <name xml:lang="en">Defender / Sentinel + managed SOC</name>
+    </element>
+    <element identifier="id-pl-2026" xsi:type="Plateau">
+      <name xml:lang="en">Baseline 2026</name>
+    </element>
+    <element identifier="id-pl-2027" xsi:type="Plateau">
+      <name xml:lang="en">2027: foundations</name>
+    </element>
+    <element identifier="id-pl-2028" xsi:type="Plateau">
+      <name xml:lang="en">2028: DC exit and real-time</name>
+    </element>
+    <element identifier="id-pl-2029" xsi:type="Plateau">
+      <name xml:lang="en">2029: One Kestrel</name>
+    </element>
+    <element identifier="id-wp-2027-1" xsi:type="WorkPackage">
+      <name xml:lang="en">GenAI assistant phase 1</name>
+    </element>
+    <element identifier="id-wp-2027-2" xsi:type="WorkPackage">
+      <name xml:lang="en">Event backbone</name>
+    </element>
+    <element identifier="id-wp-2027-3" xsi:type="WorkPackage">
+      <name xml:lang="en">WMS Tilburg replaced (Dec)</name>
+    </element>
+    <element identifier="id-wp-2027-4" xsi:type="WorkPackage">
+      <name xml:lang="en">Data governance + lakehouse foundation</name>
+    </element>
+    <element identifier="id-wp-2027-5" xsi:type="WorkPackage">
+      <name xml:lang="en">CDP decision</name>
+    </element>
+    <element identifier="id-wp-2027-6" xsi:type="WorkPackage">
+      <name xml:lang="en">SAP RISE decision</name>
+    </element>
+    <element identifier="id-wp-2027-7" xsi:type="WorkPackage">
+      <name xml:lang="en">PAM + Entra External ID</name>
+    </element>
+    <element identifier="id-wp-2028-1" xsi:type="WorkPackage">
+      <name xml:lang="en">Assistant phase 2 (returns)</name>
+    </element>
+    <element identifier="id-wp-2028-2" xsi:type="WorkPackage">
+      <name xml:lang="en">New OMS live in NL</name>
+    </element>
+    <element identifier="id-wp-2028-3" xsi:type="WorkPackage">
+      <name xml:lang="en">Demand forecasting (AI)</name>
+    </element>
+    <element identifier="id-wp-2028-4" xsi:type="WorkPackage">
+      <name xml:lang="en">Data products: customer, product, stock, CO2</name>
+    </element>
+    <element identifier="id-wp-2028-5" xsi:type="WorkPackage">
+      <name xml:lang="en">Auditable CSRD reporting</name>
+    </element>
+    <element identifier="id-wp-2028-6" xsi:type="WorkPackage">
+      <name xml:lang="en">SAP migrated; DC exit (Dec)</name>
+    </element>
+    <element identifier="id-wp-2028-7" xsi:type="WorkPackage">
+      <name xml:lang="en">Zero-trust segmentation</name>
+    </element>
+    <element identifier="id-wp-2029-1" xsi:type="WorkPackage">
+      <name xml:lang="en">AI-assisted store staff</name>
+    </element>
+    <element identifier="id-wp-2029-2" xsi:type="WorkPackage">
+      <name xml:lang="en">OMS live in BE/DE; KestrelOMS eliminated</name>
+    </element>
+    <element identifier="id-wp-2029-3" xsi:type="WorkPackage">
+      <name xml:lang="en">2-day delivery in 3 countries</name>
+    </element>
+    <element identifier="id-wp-2029-4" xsi:type="WorkPackage">
+      <name xml:lang="en">Self-service analytics</name>
+    </element>
+    <element identifier="id-wp-2029-5" xsi:type="WorkPackage">
+      <name xml:lang="en">FinOps optimisation</name>
+    </element>
+  </elements>
+  <relationships>
+    <relationship identifier="id-rel-0" source="id-cap-customer-engagement" target="id-cap-marketing--campaigns" xsi:type="Composition" />
+    <relationship identifier="id-rel-1" source="id-cap-customer-engagement" target="id-cap-personalisation" xsi:type="Composition" />
+    <relationship identifier="id-rel-2" source="id-cap-customer-engagement" target="id-cap-loyalty-management" xsi:type="Composition" />
+    <relationship identifier="id-rel-3" source="id-cap-customer-engagement" target="id-cap-customer-service" xsi:type="Composition" />
+    <relationship identifier="id-rel-4" source="id-cap-customer-engagement" target="id-cap-customer-data-management" xsi:type="Composition" />
+    <relationship identifier="id-rel-5" source="id-cap-commerce--sales" target="id-cap-webshop--app" xsi:type="Composition" />
+    <relationship identifier="id-rel-6" source="id-cap-commerce--sales" target="id-cap-store-sales--pos" xsi:type="Composition" />
+    <relationship identifier="id-rel-7" source="id-cap-commerce--sales" target="id-cap-order-management" xsi:type="Composition" />
+    <relationship identifier="id-rel-8" source="id-cap-commerce--sales" target="id-cap-pricing--promotions" xsi:type="Composition" />
+    <relationship identifier="id-rel-9" source="id-cap-commerce--sales" target="id-cap-payments" xsi:type="Composition" />
+    <relationship identifier="id-rel-10" source="id-cap-product--assortment" target="id-cap-range-planning" xsi:type="Composition" />
+    <relationship identifier="id-rel-11" source="id-cap-product--assortment" target="id-cap-product-information-management" xsi:type="Composition" />
+    <relationship identifier="id-rel-12" source="id-cap-product--assortment" target="id-cap-sourcing--supplier-management" xsi:type="Composition" />
+    <relationship identifier="id-rel-13" source="id-cap-product--assortment" target="id-cap-circular-range" xsi:type="Composition" />
+    <relationship identifier="id-rel-14" source="id-cap-supply-chain" target="id-cap-demand-forecasting" xsi:type="Composition" />
+    <relationship identifier="id-rel-15" source="id-cap-supply-chain" target="id-cap-replenishment" xsi:type="Composition" />
+    <relationship identifier="id-rel-16" source="id-cap-supply-chain" target="id-cap-warehouse-management" xsi:type="Composition" />
+    <relationship identifier="id-rel-17" source="id-cap-supply-chain" target="id-cap-transport--delivery" xsi:type="Composition" />
+    <relationship identifier="id-rel-18" source="id-cap-supply-chain" target="id-cap-returns-handling" xsi:type="Composition" />
+    <relationship identifier="id-rel-19" source="id-cap-store-operations" target="id-cap-store-staffing--scheduling" xsi:type="Composition" />
+    <relationship identifier="id-rel-20" source="id-cap-store-operations" target="id-cap-store-stock--tasks" xsi:type="Composition" />
+    <relationship identifier="id-rel-21" source="id-cap-store-operations" target="id-cap-click--collect" xsi:type="Composition" />
+    <relationship identifier="id-rel-22" source="id-cap-finance" target="id-cap-financial-accounting" xsi:type="Composition" />
+    <relationship identifier="id-rel-23" source="id-cap-finance" target="id-cap-controlling--reporting" xsi:type="Composition" />
+    <relationship identifier="id-rel-24" source="id-cap-finance" target="id-cap-sustainability-csrd-reporting" xsi:type="Composition" />
+    <relationship identifier="id-rel-25" source="id-cap-people-hr" target="id-cap-recruitment" xsi:type="Composition" />
+    <relationship identifier="id-rel-26" source="id-cap-people-hr" target="id-cap-payroll" xsi:type="Composition" />
+    <relationship identifier="id-rel-27" source="id-cap-people-hr" target="id-cap-learning" xsi:type="Composition" />
+    <relationship identifier="id-rel-28" source="id-cap-people-hr" target="id-cap-workforce-planning" xsi:type="Composition" />
+    <relationship identifier="id-rel-29" source="id-cap-data--insight" target="id-cap-bi--reporting" xsi:type="Composition" />
+    <relationship identifier="id-rel-30" source="id-cap-data--insight" target="id-cap-advanced-analytics--ai" xsi:type="Composition" />
+    <relationship identifier="id-rel-31" source="id-cap-data--insight" target="id-cap-data-governance" xsi:type="Composition" />
+    <relationship identifier="id-rel-32" source="id-cap-it--security" target="id-cap-identity--access" xsi:type="Composition" />
+    <relationship identifier="id-rel-33" source="id-cap-it--security" target="id-cap-security-monitoring" xsi:type="Composition" />
+    <relationship identifier="id-rel-34" source="id-cap-it--security" target="id-cap-it-service-management" xsi:type="Composition" />
+    <relationship identifier="id-rel-35" source="id-app-ais" target="id-app-apim" xsi:type="Composition" />
+    <relationship identifier="id-rel-36" source="id-app-ais" target="id-app-servicebus" xsi:type="Composition" />
+    <relationship identifier="id-rel-37" source="id-app-ais" target="id-app-logicapps" xsi:type="Composition" />
+    <relationship identifier="id-rel-38" source="id-do-customer" target="id-bo-customer" xsi:type="Realization" />
+    <relationship identifier="id-rel-39" source="id-node-onprem" target="id-app-sap" xsi:type="Serving">
+      <name xml:lang="en">hosts</name>
+    </relationship>
+    <relationship identifier="id-rel-40" source="id-node-saas" target="id-app-sf-service" xsi:type="Serving">
+      <name xml:lang="en">hosts</name>
+    </relationship>
+    <relationship identifier="id-rel-41" source="id-node-saas" target="id-app-sfcc" xsi:type="Serving">
+      <name xml:lang="en">hosts</name>
+    </relationship>
+    <relationship identifier="id-rel-42" source="id-node-onprem" target="id-app-oms" xsi:type="Serving">
+      <name xml:lang="en">hosts</name>
+    </relationship>
+    <relationship identifier="id-rel-43" source="id-node-onprem" target="id-app-wms-v9" xsi:type="Serving">
+      <name xml:lang="en">hosts</name>
+    </relationship>
+    <relationship identifier="id-rel-44" source="id-node-saas" target="id-app-wms-saas" xsi:type="Serving">
+      <name xml:lang="en">hosts</name>
+    </relationship>
+    <relationship identifier="id-rel-45" source="id-node-stores" target="id-app-pos" xsi:type="Serving">
+      <name xml:lang="en">hosts</name>
+    </relationship>
+    <relationship identifier="id-rel-46" source="id-node-saas" target="id-app-loyalty" xsi:type="Serving">
+      <name xml:lang="en">hosts</name>
+    </relationship>
+    <relationship identifier="id-rel-47" source="id-node-saas" target="id-app-marketing" xsi:type="Serving">
+      <name xml:lang="en">hosts</name>
+    </relationship>
+    <relationship identifier="id-rel-48" source="id-node-saas" target="id-app-pim" xsi:type="Serving">
+      <name xml:lang="en">hosts</name>
+    </relationship>
+    <relationship identifier="id-rel-49" source="id-node-saas" target="id-app-wfm" xsi:type="Serving">
+      <name xml:lang="en">hosts</name>
+    </relationship>
+    <relationship identifier="id-rel-50" source="id-node-saas" target="id-app-successfactors" xsi:type="Serving">
+      <name xml:lang="en">hosts</name>
+    </relationship>
+    <relationship identifier="id-rel-51" source="id-node-saas" target="id-app-m365" xsi:type="Serving">
+      <name xml:lang="en">hosts</name>
+    </relationship>
+    <relationship identifier="id-rel-52" source="id-node-saas" target="id-app-ccaas" xsi:type="Serving">
+      <name xml:lang="en">hosts</name>
+    </relationship>
+    <relationship identifier="id-rel-53" source="id-node-saas" target="id-app-b2c" xsi:type="Serving">
+      <name xml:lang="en">hosts</name>
+    </relationship>
+    <relationship identifier="id-rel-54" source="id-node-onprem" target="id-app-dwh" xsi:type="Serving">
+      <name xml:lang="en">hosts</name>
+    </relationship>
+    <relationship identifier="id-rel-55" source="id-node-saas" target="id-app-csrd-excel" xsi:type="Serving">
+      <name xml:lang="en">hosts</name>
+    </relationship>
+    <relationship identifier="id-rel-56" source="id-node-azure" target="id-app-ais" xsi:type="Serving">
+      <name xml:lang="en">hosts</name>
+    </relationship>
+    <relationship identifier="id-rel-57" source="id-node-azure" target="id-app-llm" xsi:type="Serving">
+      <name xml:lang="en">hosts</name>
+    </relationship>
+    <relationship identifier="id-rel-58" source="id-node-azure" target="id-app-lakehouse" xsi:type="Serving">
+      <name xml:lang="en">hosts</name>
+    </relationship>
+    <relationship identifier="id-rel-59" source="id-node-azure" target="id-ts-security" xsi:type="Realization" />
+    <relationship identifier="id-rel-60" source="id-node-saas" target="id-ts-m365" xsi:type="Realization" />
+    <relationship identifier="id-rel-61" source="id-app-sap" target="id-cap-financial-accounting" xsi:type="Realization" />
+    <relationship identifier="id-rel-62" source="id-app-sap" target="id-cap-controlling--reporting" xsi:type="Realization" />
+    <relationship identifier="id-rel-63" source="id-app-sap" target="id-cap-sourcing--supplier-management" xsi:type="Realization" />
+    <relationship identifier="id-rel-64" source="id-app-sf-service" target="id-cap-customer-service" xsi:type="Realization" />
+    <relationship identifier="id-rel-65" source="id-app-ccaas" target="id-cap-customer-service" xsi:type="Realization" />
+    <relationship identifier="id-rel-66" source="id-app-sfcc" target="id-cap-webshop--app" xsi:type="Realization" />
+    <relationship identifier="id-rel-67" source="id-app-oms" target="id-cap-order-management" xsi:type="Realization" />
+    <relationship identifier="id-rel-68" source="id-app-wms-v9" target="id-cap-warehouse-management" xsi:type="Realization" />
+    <relationship identifier="id-rel-69" source="id-app-wms-saas" target="id-cap-warehouse-management" xsi:type="Realization" />
+    <relationship identifier="id-rel-70" source="id-app-pos" target="id-cap-store-sales--pos" xsi:type="Realization" />
+    <relationship identifier="id-rel-71" source="id-app-loyalty" target="id-cap-loyalty-management" xsi:type="Realization" />
+    <relationship identifier="id-rel-72" source="id-app-marketing" target="id-cap-marketing--campaigns" xsi:type="Realization" />
+    <relationship identifier="id-rel-73" source="id-app-pim" target="id-cap-product-information-management" xsi:type="Realization" />
+    <relationship identifier="id-rel-74" source="id-app-wfm" target="id-cap-store-staffing--scheduling" xsi:type="Realization" />
+    <relationship identifier="id-rel-75" source="id-app-successfactors" target="id-cap-recruitment" xsi:type="Realization" />
+    <relationship identifier="id-rel-76" source="id-app-successfactors" target="id-cap-payroll" xsi:type="Realization" />
+    <relationship identifier="id-rel-77" source="id-app-b2c" target="id-cap-identity--access" xsi:type="Realization" />
+    <relationship identifier="id-rel-78" source="id-app-dwh" target="id-cap-bi--reporting" xsi:type="Realization" />
+    <relationship identifier="id-rel-79" source="id-app-csrd-excel" target="id-cap-sustainability-csrd-reporting" xsi:type="Realization" />
+    <relationship identifier="id-rel-80" source="id-app-cust-master" target="id-cap-customer-data-management" xsi:type="Realization" />
+    <relationship identifier="id-rel-81" source="id-app-activation" target="id-cap-personalisation" xsi:type="Realization" />
+    <relationship identifier="id-rel-82" source="id-app-genai" target="id-cap-customer-service" xsi:type="Realization" />
+    <relationship identifier="id-rel-83" source="id-app-new-oms" target="id-cap-order-management" xsi:type="Realization" />
+    <relationship identifier="id-rel-84" source="id-app-lakehouse" target="id-cap-advanced-analytics--ai" xsi:type="Realization" />
+    <relationship identifier="id-rel-85" source="id-app-sfcc" target="id-app-oms" xsi:type="Flow">
+      <name xml:lang="en">web orders</name>
+    </relationship>
+    <relationship identifier="id-rel-86" source="id-app-oms" target="id-app-sap" xsi:type="Flow">
+      <name xml:lang="en">orders, nightly file</name>
+    </relationship>
+    <relationship identifier="id-rel-87" source="id-app-sap" target="id-app-oms" xsi:type="Flow">
+      <name xml:lang="en">stock, nightly file</name>
+    </relationship>
+    <relationship identifier="id-rel-88" source="id-app-oms" target="id-app-wms-v9" xsi:type="Flow">
+      <name xml:lang="en">pick orders, file</name>
+    </relationship>
+    <relationship identifier="id-rel-89" source="id-app-wms-v9" target="id-app-sap" xsi:type="Flow">
+      <name xml:lang="en">goods movements, RFC</name>
+    </relationship>
+    <relationship identifier="id-rel-90" source="id-app-pos" target="id-app-sap" xsi:type="Flow">
+      <name xml:lang="en">store sales, nightly</name>
+    </relationship>
+    <relationship identifier="id-rel-91" source="id-app-pim" target="id-app-sfcc" xsi:type="Flow">
+      <name xml:lang="en">product data</name>
+    </relationship>
+    <relationship identifier="id-rel-92" source="id-app-sap" target="id-app-dwh" xsi:type="Flow">
+      <name xml:lang="en">nightly extract</name>
+    </relationship>
+    <relationship identifier="id-rel-93" source="id-app-sfcc" target="id-app-dwh" xsi:type="Flow">
+      <name xml:lang="en">nightly extract</name>
+    </relationship>
+    <relationship identifier="id-rel-94" source="id-app-ccaas" target="id-app-sf-service" xsi:type="Flow">
+      <name xml:lang="en">case routing</name>
+    </relationship>
+    <relationship identifier="id-rel-95" source="id-app-oms" target="id-app-ais" xsi:type="Flow">
+      <name xml:lang="en">orders</name>
+    </relationship>
+    <relationship identifier="id-rel-96" source="id-app-ais" target="id-app-wms-saas" xsi:type="Flow">
+      <name xml:lang="en">pick orders</name>
+    </relationship>
+    <relationship identifier="id-rel-97" source="id-app-b2c" target="id-app-sfcc" xsi:type="Serving">
+      <name xml:lang="en">customer login</name>
+    </relationship>
+    <relationship identifier="id-rel-98" source="id-app-sfcc" target="id-do-customer" xsi:type="Access">
+      <name xml:lang="en">own copy</name>
+    </relationship>
+    <relationship identifier="id-rel-99" source="id-app-sf-service" target="id-do-customer" xsi:type="Access">
+      <name xml:lang="en">own copy</name>
+    </relationship>
+    <relationship identifier="id-rel-100" source="id-app-loyalty" target="id-do-customer" xsi:type="Access">
+      <name xml:lang="en">own copy</name>
+    </relationship>
+    <relationship identifier="id-rel-101" source="id-app-marketing" target="id-do-customer" xsi:type="Access">
+      <name xml:lang="en">own copy</name>
+    </relationship>
+    <relationship identifier="id-rel-102" source="id-app-genai" target="id-as-self-service" xsi:type="Realization" />
+    <relationship identifier="id-rel-103" source="id-as-self-service" target="id-ba-customer" xsi:type="Serving" />
+    <relationship identifier="id-rel-104" source="id-app-entra-ext" target="id-app-genai" xsi:type="Serving">
+      <name xml:lang="en">customer identity</name>
+    </relationship>
+    <relationship identifier="id-rel-105" source="id-app-llm" target="id-app-genai" xsi:type="Serving">
+      <name xml:lang="en">model + knowledge</name>
+    </relationship>
+    <relationship identifier="id-rel-106" source="id-app-apim" target="id-as-customer-apis" xsi:type="Realization" />
+    <relationship identifier="id-rel-107" source="id-as-customer-apis" target="id-app-genai" xsi:type="Serving">
+      <name xml:lang="en">only route in</name>
+    </relationship>
+    <relationship identifier="id-rel-108" source="id-app-apim" target="id-app-sap" xsi:type="Flow">
+      <name xml:lang="en">orders, invoices (read)</name>
+    </relationship>
+    <relationship identifier="id-rel-109" source="id-app-apim" target="id-app-sf-service" xsi:type="Flow">
+      <name xml:lang="en">cases</name>
+    </relationship>
+    <relationship identifier="id-rel-110" source="id-app-genai" target="id-app-sf-service" xsi:type="Flow">
+      <name xml:lang="en">handover to agent</name>
+    </relationship>
+    <relationship identifier="id-rel-111" source="id-app-sf-service" target="id-ba-service" xsi:type="Serving" />
+    <relationship identifier="id-rel-112" source="id-app-m365" target="id-app-llm" xsi:type="Flow">
+      <name xml:lang="en">knowledge articles</name>
+    </relationship>
+    <relationship identifier="id-rel-113" source="id-fac-duisburg" target="id-app-wms-saas" xsi:type="Association">
+      <name xml:lang="en">uses (live 2025)</name>
+    </relationship>
+    <relationship identifier="id-rel-114" source="id-fac-tilburg" target="id-app-wms-saas" xsi:type="Association">
+      <name xml:lang="en">uses (by Dec 2027)</name>
+    </relationship>
+    <relationship identifier="id-rel-115" source="id-fac-tilburg" target="id-app-wms-v9" xsi:type="Association">
+      <name xml:lang="en">retire Dec 2027</name>
+    </relationship>
+    <relationship identifier="id-rel-116" source="id-app-servicebus" target="id-as-wms-contracts" xsi:type="Realization" />
+    <relationship identifier="id-rel-117" source="id-as-wms-contracts" target="id-app-wms-saas" xsi:type="Serving">
+      <name xml:lang="en">intraday</name>
+    </relationship>
+    <relationship identifier="id-rel-118" source="id-app-oms" target="id-app-servicebus" xsi:type="Flow">
+      <name xml:lang="en">orders (adapter)</name>
+    </relationship>
+    <relationship identifier="id-rel-119" source="id-app-new-oms" target="id-app-servicebus" xsi:type="Flow">
+      <name xml:lang="en">orders (2028)</name>
+    </relationship>
+    <relationship identifier="id-rel-120" source="id-app-servicebus" target="id-app-sap" xsi:type="Flow">
+      <name xml:lang="en">goods movements (RISE-ready)</name>
+    </relationship>
+    <relationship identifier="id-rel-121" source="id-app-carrier-apis" target="id-app-apim" xsi:type="Flow">
+      <name xml:lang="en">carrier status</name>
+    </relationship>
+    <relationship identifier="id-rel-122" source="id-app-wms-saas" target="id-ba-supply" xsi:type="Serving" />
+    <relationship identifier="id-rel-123" source="id-br-customer-owner" target="id-app-cust-master" xsi:type="Association">
+      <name xml:lang="en">owns</name>
+    </relationship>
+    <relationship identifier="id-rel-124" source="id-br-customer-owner" target="id-app-consent" xsi:type="Association">
+      <name xml:lang="en">owns</name>
+    </relationship>
+    <relationship identifier="id-rel-125" source="id-app-cust-master" target="id-as-golden-id" xsi:type="Realization" />
+    <relationship identifier="id-rel-126" source="id-app-consent" target="id-as-consent-check" xsi:type="Realization" />
+    <relationship identifier="id-rel-127" source="id-as-golden-id" target="id-app-activation" xsi:type="Serving" />
+    <relationship identifier="id-rel-128" source="id-as-consent-check" target="id-app-activation" xsi:type="Serving" />
+    <relationship identifier="id-rel-129" source="id-as-golden-id" target="id-app-sf-service" xsi:type="Serving" />
+    <relationship identifier="id-rel-130" source="id-as-consent-check" target="id-app-sf-service" xsi:type="Serving" />
+    <relationship identifier="id-rel-131" source="id-as-golden-id" target="id-app-marketing" xsi:type="Serving" />
+    <relationship identifier="id-rel-132" source="id-as-consent-check" target="id-app-marketing" xsi:type="Serving" />
+    <relationship identifier="id-rel-133" source="id-app-sfcc" target="id-app-apim" xsi:type="Flow">
+      <name xml:lang="en">web profiles</name>
+    </relationship>
+    <relationship identifier="id-rel-134" source="id-app-loyalty" target="id-app-apim" xsi:type="Flow">
+      <name xml:lang="en">club members</name>
+    </relationship>
+    <relationship identifier="id-rel-135" source="id-app-pos" target="id-app-apim" xsi:type="Flow">
+      <name xml:lang="en">store receipts</name>
+    </relationship>
+    <relationship identifier="id-rel-136" source="id-app-apim" target="id-app-cust-master" xsi:type="Flow">
+      <name xml:lang="en">via AIS</name>
+    </relationship>
+    <relationship identifier="id-rel-137" source="id-app-cust-master" target="id-app-lakehouse" xsi:type="Flow">
+      <name xml:lang="en">converges 2028</name>
+    </relationship>
+    <relationship identifier="id-rel-138" source="id-app-lakehouse" target="id-do-customer-product" xsi:type="Access" />
+    <relationship identifier="id-rel-139" source="id-app-activation" target="id-app-marketing" xsi:type="Flow">
+      <name xml:lang="en">segments</name>
+    </relationship>
+    <relationship identifier="id-rel-140" source="id-app-activation" target="id-as-personalisation" xsi:type="Realization" />
+    <relationship identifier="id-rel-141" source="id-as-personalisation" target="id-ba-marketing" xsi:type="Serving" />
+    <relationship identifier="id-rel-142" source="id-app-marketing" target="id-ba-customer" xsi:type="Serving">
+      <name xml:lang="en">campaigns</name>
+    </relationship>
+    <relationship identifier="id-rel-143" source="id-do-customer-product" target="id-bo-customer" xsi:type="Realization" />
+    <relationship identifier="id-rel-144" source="id-pl-2026" target="id-pl-2027" xsi:type="Triggering" />
+    <relationship identifier="id-rel-145" source="id-pl-2027" target="id-pl-2028" xsi:type="Triggering" />
+    <relationship identifier="id-rel-146" source="id-pl-2028" target="id-pl-2029" xsi:type="Triggering" />
+    <relationship identifier="id-rel-147" source="id-wp-2027-1" target="id-pl-2027" xsi:type="Association">
+      <name xml:lang="en">delivers</name>
+    </relationship>
+    <relationship identifier="id-rel-148" source="id-wp-2027-2" target="id-pl-2027" xsi:type="Association">
+      <name xml:lang="en">delivers</name>
+    </relationship>
+    <relationship identifier="id-rel-149" source="id-wp-2027-3" target="id-pl-2027" xsi:type="Association">
+      <name xml:lang="en">delivers</name>
+    </relationship>
+    <relationship identifier="id-rel-150" source="id-wp-2027-4" target="id-pl-2027" xsi:type="Association">
+      <name xml:lang="en">delivers</name>
+    </relationship>
+    <relationship identifier="id-rel-151" source="id-wp-2027-5" target="id-pl-2027" xsi:type="Association">
+      <name xml:lang="en">delivers</name>
+    </relationship>
+    <relationship identifier="id-rel-152" source="id-wp-2027-6" target="id-pl-2027" xsi:type="Association">
+      <name xml:lang="en">delivers</name>
+    </relationship>
+    <relationship identifier="id-rel-153" source="id-wp-2027-7" target="id-pl-2027" xsi:type="Association">
+      <name xml:lang="en">delivers</name>
+    </relationship>
+    <relationship identifier="id-rel-154" source="id-wp-2028-1" target="id-pl-2028" xsi:type="Association">
+      <name xml:lang="en">delivers</name>
+    </relationship>
+    <relationship identifier="id-rel-155" source="id-wp-2028-2" target="id-pl-2028" xsi:type="Association">
+      <name xml:lang="en">delivers</name>
+    </relationship>
+    <relationship identifier="id-rel-156" source="id-wp-2028-3" target="id-pl-2028" xsi:type="Association">
+      <name xml:lang="en">delivers</name>
+    </relationship>
+    <relationship identifier="id-rel-157" source="id-wp-2028-4" target="id-pl-2028" xsi:type="Association">
+      <name xml:lang="en">delivers</name>
+    </relationship>
+    <relationship identifier="id-rel-158" source="id-wp-2028-5" target="id-pl-2028" xsi:type="Association">
+      <name xml:lang="en">delivers</name>
+    </relationship>
+    <relationship identifier="id-rel-159" source="id-wp-2028-6" target="id-pl-2028" xsi:type="Association">
+      <name xml:lang="en">delivers</name>
+    </relationship>
+    <relationship identifier="id-rel-160" source="id-wp-2028-7" target="id-pl-2028" xsi:type="Association">
+      <name xml:lang="en">delivers</name>
+    </relationship>
+    <relationship identifier="id-rel-161" source="id-wp-2029-1" target="id-pl-2029" xsi:type="Association">
+      <name xml:lang="en">delivers</name>
+    </relationship>
+    <relationship identifier="id-rel-162" source="id-wp-2029-2" target="id-pl-2029" xsi:type="Association">
+      <name xml:lang="en">delivers</name>
+    </relationship>
+    <relationship identifier="id-rel-163" source="id-wp-2029-3" target="id-pl-2029" xsi:type="Association">
+      <name xml:lang="en">delivers</name>
+    </relationship>
+    <relationship identifier="id-rel-164" source="id-wp-2029-4" target="id-pl-2029" xsi:type="Association">
+      <name xml:lang="en">delivers</name>
+    </relationship>
+    <relationship identifier="id-rel-165" source="id-wp-2029-5" target="id-pl-2029" xsi:type="Association">
+      <name xml:lang="en">delivers</name>
+    </relationship>
+  </relationships>
+  <propertyDefinitions>
+    <propertyDefinition identifier="pd-heat" type="string">
+      <name xml:lang="en">Heat</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="pd-hosting" type="string">
+      <name xml:lang="en">Hosting</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="pd-level" type="string">
+      <name xml:lang="en">Level</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="pd-note" type="string">
+      <name xml:lang="en">Note</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="pd-owner" type="string">
+      <name xml:lang="en">Owner</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="pd-state" type="string">
+      <name xml:lang="en">State</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="pd-time" type="string">
+      <name xml:lang="en">TIME</name>
+    </propertyDefinition>
+  </propertyDefinitions>
+  <views>
+    <diagrams>
+      <view identifier="id-v-capabilities" xsi:type="Diagram">
+        <name xml:lang="en">Capability map with heat (One Kestrel)</name>
+        <documentation xml:lang="en">Strategy view. Fill colour is the gap against the One Kestrel strategy: red = critical gap, orange = needs improvement, green = adequate.</documentation>
+        <node identifier="id-v-capabilities-n-0" x="20" y="20" w="354" h="245" xsi:type="Element" elementRef="id-cap-customer-engagement">
+          <style>
+            <fillColor r="245" g="222" b="170" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+          <node identifier="id-v-capabilities-n-1" x="32" y="48" w="150" h="55" xsi:type="Element" elementRef="id-cap-marketing--campaigns">
+            <style>
+              <fillColor r="255" g="210" b="138" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-capabilities-n-2" x="202" y="48" w="150" h="55" xsi:type="Element" elementRef="id-cap-personalisation">
+            <style>
+              <fillColor r="244" g="166" b="166" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-capabilities-n-3" x="32" y="123" w="150" h="55" xsi:type="Element" elementRef="id-cap-loyalty-management">
+            <style>
+              <fillColor r="255" g="210" b="138" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-capabilities-n-4" x="202" y="123" w="150" h="55" xsi:type="Element" elementRef="id-cap-customer-service">
+            <style>
+              <fillColor r="244" g="166" b="166" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-capabilities-n-5" x="32" y="198" w="150" h="55" xsi:type="Element" elementRef="id-cap-customer-data-management">
+            <style>
+              <fillColor r="244" g="166" b="166" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+        </node>
+        <node identifier="id-v-capabilities-n-6" x="404" y="20" w="354" h="245" xsi:type="Element" elementRef="id-cap-commerce--sales">
+          <style>
+            <fillColor r="245" g="222" b="170" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+          <node identifier="id-v-capabilities-n-7" x="416" y="48" w="150" h="55" xsi:type="Element" elementRef="id-cap-webshop--app">
+            <style>
+              <fillColor r="185" g="228" b="176" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-capabilities-n-8" x="586" y="48" w="150" h="55" xsi:type="Element" elementRef="id-cap-store-sales--pos">
+            <style>
+              <fillColor r="255" g="210" b="138" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-capabilities-n-9" x="416" y="123" w="150" h="55" xsi:type="Element" elementRef="id-cap-order-management">
+            <style>
+              <fillColor r="244" g="166" b="166" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-capabilities-n-10" x="586" y="123" w="150" h="55" xsi:type="Element" elementRef="id-cap-pricing--promotions">
+            <style>
+              <fillColor r="255" g="210" b="138" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-capabilities-n-11" x="416" y="198" w="150" h="55" xsi:type="Element" elementRef="id-cap-payments">
+            <style>
+              <fillColor r="185" g="228" b="176" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+        </node>
+        <node identifier="id-v-capabilities-n-12" x="788" y="20" w="354" h="170" xsi:type="Element" elementRef="id-cap-product--assortment">
+          <style>
+            <fillColor r="245" g="222" b="170" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+          <node identifier="id-v-capabilities-n-13" x="800" y="48" w="150" h="55" xsi:type="Element" elementRef="id-cap-range-planning">
+            <style>
+              <fillColor r="185" g="228" b="176" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-capabilities-n-14" x="970" y="48" w="150" h="55" xsi:type="Element" elementRef="id-cap-product-information-management">
+            <style>
+              <fillColor r="255" g="210" b="138" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-capabilities-n-15" x="800" y="123" w="150" h="55" xsi:type="Element" elementRef="id-cap-sourcing--supplier-management">
+            <style>
+              <fillColor r="185" g="228" b="176" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-capabilities-n-16" x="970" y="123" w="150" h="55" xsi:type="Element" elementRef="id-cap-circular-range">
+            <style>
+              <fillColor r="244" g="166" b="166" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+        </node>
+        <node identifier="id-v-capabilities-n-17" x="20" y="305" w="354" h="245" xsi:type="Element" elementRef="id-cap-supply-chain">
+          <style>
+            <fillColor r="245" g="222" b="170" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+          <node identifier="id-v-capabilities-n-18" x="32" y="333" w="150" h="55" xsi:type="Element" elementRef="id-cap-demand-forecasting">
+            <style>
+              <fillColor r="244" g="166" b="166" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-capabilities-n-19" x="202" y="333" w="150" h="55" xsi:type="Element" elementRef="id-cap-replenishment">
+            <style>
+              <fillColor r="255" g="210" b="138" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-capabilities-n-20" x="32" y="408" w="150" h="55" xsi:type="Element" elementRef="id-cap-warehouse-management">
+            <style>
+              <fillColor r="244" g="166" b="166" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-capabilities-n-21" x="202" y="408" w="150" h="55" xsi:type="Element" elementRef="id-cap-transport--delivery">
+            <style>
+              <fillColor r="255" g="210" b="138" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-capabilities-n-22" x="32" y="483" w="150" h="55" xsi:type="Element" elementRef="id-cap-returns-handling">
+            <style>
+              <fillColor r="255" g="210" b="138" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+        </node>
+        <node identifier="id-v-capabilities-n-23" x="404" y="305" w="354" h="170" xsi:type="Element" elementRef="id-cap-store-operations">
+          <style>
+            <fillColor r="245" g="222" b="170" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+          <node identifier="id-v-capabilities-n-24" x="416" y="333" w="150" h="55" xsi:type="Element" elementRef="id-cap-store-staffing--scheduling">
+            <style>
+              <fillColor r="185" g="228" b="176" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-capabilities-n-25" x="586" y="333" w="150" h="55" xsi:type="Element" elementRef="id-cap-store-stock--tasks">
+            <style>
+              <fillColor r="255" g="210" b="138" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-capabilities-n-26" x="416" y="408" w="150" h="55" xsi:type="Element" elementRef="id-cap-click--collect">
+            <style>
+              <fillColor r="255" g="210" b="138" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+        </node>
+        <node identifier="id-v-capabilities-n-27" x="788" y="305" w="354" h="170" xsi:type="Element" elementRef="id-cap-finance">
+          <style>
+            <fillColor r="245" g="222" b="170" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+          <node identifier="id-v-capabilities-n-28" x="800" y="333" w="150" h="55" xsi:type="Element" elementRef="id-cap-financial-accounting">
+            <style>
+              <fillColor r="185" g="228" b="176" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-capabilities-n-29" x="970" y="333" w="150" h="55" xsi:type="Element" elementRef="id-cap-controlling--reporting">
+            <style>
+              <fillColor r="185" g="228" b="176" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-capabilities-n-30" x="800" y="408" w="150" h="55" xsi:type="Element" elementRef="id-cap-sustainability-csrd-reporting">
+            <style>
+              <fillColor r="244" g="166" b="166" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+        </node>
+        <node identifier="id-v-capabilities-n-31" x="20" y="590" w="354" h="170" xsi:type="Element" elementRef="id-cap-people-hr">
+          <style>
+            <fillColor r="245" g="222" b="170" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+          <node identifier="id-v-capabilities-n-32" x="32" y="618" w="150" h="55" xsi:type="Element" elementRef="id-cap-recruitment">
+            <style>
+              <fillColor r="185" g="228" b="176" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-capabilities-n-33" x="202" y="618" w="150" h="55" xsi:type="Element" elementRef="id-cap-payroll">
+            <style>
+              <fillColor r="185" g="228" b="176" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-capabilities-n-34" x="32" y="693" w="150" h="55" xsi:type="Element" elementRef="id-cap-learning">
+            <style>
+              <fillColor r="255" g="210" b="138" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-capabilities-n-35" x="202" y="693" w="150" h="55" xsi:type="Element" elementRef="id-cap-workforce-planning">
+            <style>
+              <fillColor r="255" g="210" b="138" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+        </node>
+        <node identifier="id-v-capabilities-n-36" x="404" y="590" w="354" h="170" xsi:type="Element" elementRef="id-cap-data--insight">
+          <style>
+            <fillColor r="245" g="222" b="170" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+          <node identifier="id-v-capabilities-n-37" x="416" y="618" w="150" h="55" xsi:type="Element" elementRef="id-cap-bi--reporting">
+            <style>
+              <fillColor r="255" g="210" b="138" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-capabilities-n-38" x="586" y="618" w="150" h="55" xsi:type="Element" elementRef="id-cap-advanced-analytics--ai">
+            <style>
+              <fillColor r="244" g="166" b="166" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-capabilities-n-39" x="416" y="693" w="150" h="55" xsi:type="Element" elementRef="id-cap-data-governance">
+            <style>
+              <fillColor r="244" g="166" b="166" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+        </node>
+        <node identifier="id-v-capabilities-n-40" x="788" y="590" w="354" h="170" xsi:type="Element" elementRef="id-cap-it--security">
+          <style>
+            <fillColor r="245" g="222" b="170" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+          <node identifier="id-v-capabilities-n-41" x="800" y="618" w="150" h="55" xsi:type="Element" elementRef="id-cap-identity--access">
+            <style>
+              <fillColor r="255" g="210" b="138" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-capabilities-n-42" x="970" y="618" w="150" h="55" xsi:type="Element" elementRef="id-cap-security-monitoring">
+            <style>
+              <fillColor r="255" g="210" b="138" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-capabilities-n-43" x="800" y="693" w="150" h="55" xsi:type="Element" elementRef="id-cap-it-service-management">
+            <style>
+              <fillColor r="185" g="228" b="176" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+        </node>
+      </view>
+      <view identifier="id-v-apps-current" xsi:type="Diagram">
+        <name xml:lang="en">Application landscape and key flows (current)</name>
+        <documentation xml:lang="en">Application cooperation view. Label suffix is the TIME rating (Tolerate, Invest, Migrate, Eliminate). Key flows only: about 140 interfaces exist, 60% file-based, 15% on AIS.</documentation>
+        <node identifier="id-v-apps-current-n-0" x="20" y="20" w="354" h="245" xsi:type="Container">
+          <label xml:lang="en">Customer &amp; Commerce</label>
+          <style>
+            <fillColor r="247" g="247" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+          <node identifier="id-v-apps-current-n-1" x="32" y="48" w="150" h="55" xsi:type="Element" elementRef="id-app-sfcc">
+            <style>
+              <fillColor r="181" g="255" b="255" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-apps-current-n-2" x="202" y="48" w="150" h="55" xsi:type="Element" elementRef="id-app-sf-service">
+            <style>
+              <fillColor r="181" g="255" b="255" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-apps-current-n-3" x="32" y="123" w="150" h="55" xsi:type="Element" elementRef="id-app-ccaas">
+            <style>
+              <fillColor r="181" g="255" b="255" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-apps-current-n-4" x="202" y="123" w="150" h="55" xsi:type="Element" elementRef="id-app-oms">
+            <style>
+              <fillColor r="181" g="255" b="255" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-apps-current-n-5" x="32" y="198" w="150" h="55" xsi:type="Element" elementRef="id-app-loyalty">
+            <style>
+              <fillColor r="181" g="255" b="255" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-apps-current-n-6" x="202" y="198" w="150" h="55" xsi:type="Element" elementRef="id-app-marketing">
+            <style>
+              <fillColor r="181" g="255" b="255" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+        </node>
+        <node identifier="id-v-apps-current-n-7" x="404" y="20" w="174" h="245" xsi:type="Container">
+          <label xml:lang="en">Finance &amp; HR</label>
+          <style>
+            <fillColor r="247" g="247" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+          <node identifier="id-v-apps-current-n-8" x="416" y="48" w="150" h="55" xsi:type="Element" elementRef="id-app-sap">
+            <style>
+              <fillColor r="181" g="255" b="255" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-apps-current-n-9" x="416" y="123" w="150" h="55" xsi:type="Element" elementRef="id-app-successfactors">
+            <style>
+              <fillColor r="181" g="255" b="255" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-apps-current-n-10" x="416" y="198" w="150" h="55" xsi:type="Element" elementRef="id-app-csrd-excel">
+            <style>
+              <fillColor r="181" g="255" b="255" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+        </node>
+        <node identifier="id-v-apps-current-n-11" x="20" y="305" w="174" h="170" xsi:type="Container">
+          <label xml:lang="en">Supply Chain</label>
+          <style>
+            <fillColor r="247" g="247" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+          <node identifier="id-v-apps-current-n-12" x="32" y="333" w="150" h="55" xsi:type="Element" elementRef="id-app-wms-v9">
+            <style>
+              <fillColor r="181" g="255" b="255" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-apps-current-n-13" x="32" y="408" w="150" h="55" xsi:type="Element" elementRef="id-app-wms-saas">
+            <style>
+              <fillColor r="181" g="255" b="255" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+        </node>
+        <node identifier="id-v-apps-current-n-14" x="224" y="305" w="354" h="245" xsi:type="Container">
+          <label xml:lang="en">Store, Product, Data, Platform</label>
+          <style>
+            <fillColor r="247" g="247" b="247" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+          <node identifier="id-v-apps-current-n-15" x="236" y="333" w="150" h="55" xsi:type="Element" elementRef="id-app-pos">
+            <style>
+              <fillColor r="181" g="255" b="255" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-apps-current-n-16" x="406" y="333" w="150" h="55" xsi:type="Element" elementRef="id-app-wfm">
+            <style>
+              <fillColor r="181" g="255" b="255" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-apps-current-n-17" x="236" y="408" w="150" h="55" xsi:type="Element" elementRef="id-app-pim">
+            <style>
+              <fillColor r="181" g="255" b="255" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-apps-current-n-18" x="406" y="408" w="150" h="55" xsi:type="Element" elementRef="id-app-dwh">
+            <style>
+              <fillColor r="181" g="255" b="255" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-apps-current-n-19" x="236" y="483" w="150" h="55" xsi:type="Element" elementRef="id-app-b2c">
+            <style>
+              <fillColor r="181" g="255" b="255" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-apps-current-n-20" x="406" y="483" w="150" h="55" xsi:type="Element" elementRef="id-app-m365">
+            <style>
+              <fillColor r="181" g="255" b="255" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+        </node>
+        <node identifier="id-v-apps-current-n-21" x="608" y="305" w="174" h="245" xsi:type="Element" elementRef="id-app-ais">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+          <node identifier="id-v-apps-current-n-22" x="620" y="333" w="150" h="55" xsi:type="Element" elementRef="id-app-apim">
+            <style>
+              <fillColor r="181" g="255" b="255" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-apps-current-n-23" x="620" y="408" w="150" h="55" xsi:type="Element" elementRef="id-app-servicebus">
+            <style>
+              <fillColor r="181" g="255" b="255" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-apps-current-n-24" x="620" y="483" w="150" h="55" xsi:type="Element" elementRef="id-app-logicapps">
+            <style>
+              <fillColor r="181" g="255" b="255" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+        </node>
+        <node identifier="id-v-apps-current-n-25" x="812" y="305" w="150" h="55" xsi:type="Element" elementRef="id-do-customer">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <connection identifier="id-v-apps-current-c-85" xsi:type="Relationship" relationshipRef="id-rel-85" source="id-v-apps-current-n-1" target="id-v-apps-current-n-4" />
+        <connection identifier="id-v-apps-current-c-86" xsi:type="Relationship" relationshipRef="id-rel-86" source="id-v-apps-current-n-4" target="id-v-apps-current-n-8" />
+        <connection identifier="id-v-apps-current-c-87" xsi:type="Relationship" relationshipRef="id-rel-87" source="id-v-apps-current-n-8" target="id-v-apps-current-n-4" />
+        <connection identifier="id-v-apps-current-c-88" xsi:type="Relationship" relationshipRef="id-rel-88" source="id-v-apps-current-n-4" target="id-v-apps-current-n-12" />
+        <connection identifier="id-v-apps-current-c-89" xsi:type="Relationship" relationshipRef="id-rel-89" source="id-v-apps-current-n-12" target="id-v-apps-current-n-8" />
+        <connection identifier="id-v-apps-current-c-90" xsi:type="Relationship" relationshipRef="id-rel-90" source="id-v-apps-current-n-15" target="id-v-apps-current-n-8" />
+        <connection identifier="id-v-apps-current-c-91" xsi:type="Relationship" relationshipRef="id-rel-91" source="id-v-apps-current-n-17" target="id-v-apps-current-n-1" />
+        <connection identifier="id-v-apps-current-c-92" xsi:type="Relationship" relationshipRef="id-rel-92" source="id-v-apps-current-n-8" target="id-v-apps-current-n-18" />
+        <connection identifier="id-v-apps-current-c-93" xsi:type="Relationship" relationshipRef="id-rel-93" source="id-v-apps-current-n-1" target="id-v-apps-current-n-18" />
+        <connection identifier="id-v-apps-current-c-94" xsi:type="Relationship" relationshipRef="id-rel-94" source="id-v-apps-current-n-3" target="id-v-apps-current-n-2" />
+        <connection identifier="id-v-apps-current-c-95" xsi:type="Relationship" relationshipRef="id-rel-95" source="id-v-apps-current-n-4" target="id-v-apps-current-n-21" />
+        <connection identifier="id-v-apps-current-c-96" xsi:type="Relationship" relationshipRef="id-rel-96" source="id-v-apps-current-n-21" target="id-v-apps-current-n-13" />
+        <connection identifier="id-v-apps-current-c-97" xsi:type="Relationship" relationshipRef="id-rel-97" source="id-v-apps-current-n-19" target="id-v-apps-current-n-1" />
+        <connection identifier="id-v-apps-current-c-98" xsi:type="Relationship" relationshipRef="id-rel-98" source="id-v-apps-current-n-1" target="id-v-apps-current-n-25" />
+        <connection identifier="id-v-apps-current-c-99" xsi:type="Relationship" relationshipRef="id-rel-99" source="id-v-apps-current-n-2" target="id-v-apps-current-n-25" />
+        <connection identifier="id-v-apps-current-c-100" xsi:type="Relationship" relationshipRef="id-rel-100" source="id-v-apps-current-n-5" target="id-v-apps-current-n-25" />
+        <connection identifier="id-v-apps-current-c-101" xsi:type="Relationship" relationshipRef="id-rel-101" source="id-v-apps-current-n-6" target="id-v-apps-current-n-25" />
+      </view>
+      <view identifier="id-v-tech-current" xsi:type="Diagram">
+        <name xml:lang="en">Technology and hosting (current)</name>
+        <documentation xml:lang="en">Where the applications run. The on-prem datacentre contract ends December 2028 (hard deadline); SAP, KestrelOMS, WMS v9 and the data warehouse must move first. Other SaaS applications are hosted in the vendors' clouds (not all drawn).</documentation>
+        <node identifier="id-v-tech-current-n-0" x="20" y="20" w="150" h="55" xsi:type="Element" elementRef="id-app-sap">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-tech-current-n-1" x="200" y="20" w="150" h="55" xsi:type="Element" elementRef="id-app-oms">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-tech-current-n-2" x="380" y="20" w="150" h="55" xsi:type="Element" elementRef="id-app-wms-v9">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-tech-current-n-3" x="560" y="20" w="150" h="55" xsi:type="Element" elementRef="id-app-dwh">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-tech-current-n-4" x="740" y="20" w="150" h="55" xsi:type="Element" elementRef="id-app-ais">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-tech-current-n-5" x="920" y="20" w="150" h="55" xsi:type="Element" elementRef="id-app-pos">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-tech-current-n-6" x="20" y="115" w="150" h="55" xsi:type="Element" elementRef="id-node-onprem">
+          <style>
+            <fillColor r="201" g="231" b="183" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-tech-current-n-7" x="200" y="115" w="150" h="55" xsi:type="Element" elementRef="id-node-azure">
+          <style>
+            <fillColor r="201" g="231" b="183" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-tech-current-n-8" x="380" y="115" w="150" h="55" xsi:type="Element" elementRef="id-node-stores">
+          <style>
+            <fillColor r="201" g="231" b="183" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-tech-current-n-9" x="560" y="115" w="150" h="55" xsi:type="Element" elementRef="id-node-saas">
+          <style>
+            <fillColor r="201" g="231" b="183" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-tech-current-n-10" x="20" y="210" w="150" h="55" xsi:type="Element" elementRef="id-ts-m365">
+          <style>
+            <fillColor r="201" g="231" b="183" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-tech-current-n-11" x="200" y="210" w="150" h="55" xsi:type="Element" elementRef="id-ts-security">
+          <style>
+            <fillColor r="201" g="231" b="183" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <connection identifier="id-v-tech-current-c-39" xsi:type="Relationship" relationshipRef="id-rel-39" source="id-v-tech-current-n-6" target="id-v-tech-current-n-0" />
+        <connection identifier="id-v-tech-current-c-42" xsi:type="Relationship" relationshipRef="id-rel-42" source="id-v-tech-current-n-6" target="id-v-tech-current-n-1" />
+        <connection identifier="id-v-tech-current-c-43" xsi:type="Relationship" relationshipRef="id-rel-43" source="id-v-tech-current-n-6" target="id-v-tech-current-n-2" />
+        <connection identifier="id-v-tech-current-c-45" xsi:type="Relationship" relationshipRef="id-rel-45" source="id-v-tech-current-n-8" target="id-v-tech-current-n-5" />
+        <connection identifier="id-v-tech-current-c-54" xsi:type="Relationship" relationshipRef="id-rel-54" source="id-v-tech-current-n-6" target="id-v-tech-current-n-3" />
+        <connection identifier="id-v-tech-current-c-56" xsi:type="Relationship" relationshipRef="id-rel-56" source="id-v-tech-current-n-7" target="id-v-tech-current-n-4" />
+        <connection identifier="id-v-tech-current-c-59" xsi:type="Relationship" relationshipRef="id-rel-59" source="id-v-tech-current-n-7" target="id-v-tech-current-n-11" />
+        <connection identifier="id-v-tech-current-c-60" xsi:type="Relationship" relationshipRef="id-rel-60" source="id-v-tech-current-n-9" target="id-v-tech-current-n-10" />
+      </view>
+      <view identifier="id-v-genai" xsi:type="Diagram">
+        <name xml:lang="en">Target: GenAI assistant through managed APIs (ADR-0001)</name>
+        <documentation xml:lang="en">ADR-0001: every AI assistant reaches core systems only through API Management, with customer-scoped, least-privilege APIs. Model, index and logs stay in Kestrel's Azure tenant; the vendor layer is stateless and replaceable.</documentation>
+        <node identifier="id-v-genai-n-0" x="20" y="20" w="150" h="55" xsi:type="Element" elementRef="id-ba-customer">
+          <style>
+            <fillColor r="255" g="255" b="181" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-genai-n-1" x="200" y="20" w="150" h="55" xsi:type="Element" elementRef="id-ba-service">
+          <style>
+            <fillColor r="255" g="255" b="181" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-genai-n-2" x="20" y="115" w="150" h="55" xsi:type="Element" elementRef="id-as-self-service">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-genai-n-3" x="20" y="210" w="150" h="55" xsi:type="Element" elementRef="id-app-entra-ext">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-genai-n-4" x="200" y="210" w="150" h="55" xsi:type="Element" elementRef="id-app-genai">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-genai-n-5" x="380" y="210" w="150" h="55" xsi:type="Element" elementRef="id-app-llm">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-genai-n-6" x="560" y="210" w="150" h="55" xsi:type="Element" elementRef="id-app-m365">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-genai-n-7" x="20" y="305" w="174" h="95" xsi:type="Element" elementRef="id-app-apim">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+          <node identifier="id-v-genai-n-8" x="32" y="333" w="150" h="55" xsi:type="Element" elementRef="id-as-customer-apis">
+            <style>
+              <fillColor r="181" g="255" b="255" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+        </node>
+        <node identifier="id-v-genai-n-9" x="20" y="440" w="150" h="55" xsi:type="Element" elementRef="id-app-sap">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-genai-n-10" x="200" y="440" w="150" h="55" xsi:type="Element" elementRef="id-app-sf-service">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <connection identifier="id-v-genai-c-102" xsi:type="Relationship" relationshipRef="id-rel-102" source="id-v-genai-n-4" target="id-v-genai-n-2" />
+        <connection identifier="id-v-genai-c-103" xsi:type="Relationship" relationshipRef="id-rel-103" source="id-v-genai-n-2" target="id-v-genai-n-0" />
+        <connection identifier="id-v-genai-c-104" xsi:type="Relationship" relationshipRef="id-rel-104" source="id-v-genai-n-3" target="id-v-genai-n-4" />
+        <connection identifier="id-v-genai-c-105" xsi:type="Relationship" relationshipRef="id-rel-105" source="id-v-genai-n-5" target="id-v-genai-n-4" />
+        <connection identifier="id-v-genai-c-107" xsi:type="Relationship" relationshipRef="id-rel-107" source="id-v-genai-n-8" target="id-v-genai-n-4" />
+        <connection identifier="id-v-genai-c-108" xsi:type="Relationship" relationshipRef="id-rel-108" source="id-v-genai-n-7" target="id-v-genai-n-9" />
+        <connection identifier="id-v-genai-c-109" xsi:type="Relationship" relationshipRef="id-rel-109" source="id-v-genai-n-7" target="id-v-genai-n-10" />
+        <connection identifier="id-v-genai-c-110" xsi:type="Relationship" relationshipRef="id-rel-110" source="id-v-genai-n-4" target="id-v-genai-n-10" />
+        <connection identifier="id-v-genai-c-111" xsi:type="Relationship" relationshipRef="id-rel-111" source="id-v-genai-n-10" target="id-v-genai-n-1" />
+        <connection identifier="id-v-genai-c-112" xsi:type="Relationship" relationshipRef="id-rel-112" source="id-v-genai-n-6" target="id-v-genai-n-5" />
+      </view>
+      <view identifier="id-v-wms" xsi:type="Diagram">
+        <name xml:lang="en">Target: one WMS standard through AIS (ADR-0002)</name>
+        <documentation xml:lang="en">ADR-0002: the Duisburg SaaS WMS is the default for all DCs. Every WMS integration runs through AIS on intraday, contract-first messages: no direct RFC, no nightly file. KestrelOMS sits behind an adapter that is re-pointed to the new OMS in 2028.</documentation>
+        <node identifier="id-v-wms-n-0" x="20" y="20" w="150" h="55" xsi:type="Element" elementRef="id-fac-tilburg">
+          <style>
+            <fillColor r="201" g="231" b="183" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-wms-n-1" x="200" y="20" w="150" h="55" xsi:type="Element" elementRef="id-fac-duisburg">
+          <style>
+            <fillColor r="201" g="231" b="183" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-wms-n-2" x="380" y="20" w="150" h="55" xsi:type="Element" elementRef="id-ba-supply">
+          <style>
+            <fillColor r="255" g="255" b="181" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-wms-n-3" x="20" y="115" w="150" h="55" xsi:type="Element" elementRef="id-app-wms-v9">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-wms-n-4" x="200" y="115" w="150" h="55" xsi:type="Element" elementRef="id-app-wms-saas">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-wms-n-5" x="380" y="115" w="150" h="55" xsi:type="Element" elementRef="id-as-wms-contracts">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-wms-n-6" x="20" y="210" w="354" h="95" xsi:type="Element" elementRef="id-app-ais">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+          <node identifier="id-v-wms-n-7" x="32" y="238" w="150" h="55" xsi:type="Element" elementRef="id-app-apim">
+            <style>
+              <fillColor r="181" g="255" b="255" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-wms-n-8" x="202" y="238" w="150" h="55" xsi:type="Element" elementRef="id-app-servicebus">
+            <style>
+              <fillColor r="181" g="255" b="255" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+        </node>
+        <node identifier="id-v-wms-n-9" x="404" y="210" w="150" h="55" xsi:type="Element" elementRef="id-app-carrier-apis">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-wms-n-10" x="20" y="345" w="150" h="55" xsi:type="Element" elementRef="id-app-oms">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-wms-n-11" x="200" y="345" w="150" h="55" xsi:type="Element" elementRef="id-app-new-oms">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-wms-n-12" x="380" y="345" w="150" h="55" xsi:type="Element" elementRef="id-app-sap">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <connection identifier="id-v-wms-c-113" xsi:type="Relationship" relationshipRef="id-rel-113" source="id-v-wms-n-1" target="id-v-wms-n-4" />
+        <connection identifier="id-v-wms-c-114" xsi:type="Relationship" relationshipRef="id-rel-114" source="id-v-wms-n-0" target="id-v-wms-n-4" />
+        <connection identifier="id-v-wms-c-115" xsi:type="Relationship" relationshipRef="id-rel-115" source="id-v-wms-n-0" target="id-v-wms-n-3" />
+        <connection identifier="id-v-wms-c-116" xsi:type="Relationship" relationshipRef="id-rel-116" source="id-v-wms-n-8" target="id-v-wms-n-5" />
+        <connection identifier="id-v-wms-c-117" xsi:type="Relationship" relationshipRef="id-rel-117" source="id-v-wms-n-5" target="id-v-wms-n-4" />
+        <connection identifier="id-v-wms-c-118" xsi:type="Relationship" relationshipRef="id-rel-118" source="id-v-wms-n-10" target="id-v-wms-n-8" />
+        <connection identifier="id-v-wms-c-119" xsi:type="Relationship" relationshipRef="id-rel-119" source="id-v-wms-n-11" target="id-v-wms-n-8" />
+        <connection identifier="id-v-wms-c-120" xsi:type="Relationship" relationshipRef="id-rel-120" source="id-v-wms-n-8" target="id-v-wms-n-12" />
+        <connection identifier="id-v-wms-c-121" xsi:type="Relationship" relationshipRef="id-rel-121" source="id-v-wms-n-9" target="id-v-wms-n-7" />
+        <connection identifier="id-v-wms-c-122" xsi:type="Relationship" relationshipRef="id-rel-122" source="id-v-wms-n-4" target="id-v-wms-n-2" />
+      </view>
+      <view identifier="id-v-customer" xsi:type="Diagram">
+        <name xml:lang="en">Target: customer master and consent, CDP as activation layer (ADR-0003)</name>
+        <documentation xml:lang="en">ADR-0003: the customer master, identity resolution and consent are enterprise capabilities with one business owner. Any CDP only consumes them. All feeds go through AIS. Inference of special-category data (GDPR Art. 9) is not permitted.</documentation>
+        <node identifier="id-v-customer-n-0" x="20" y="20" w="150" h="55" xsi:type="Element" elementRef="id-ba-customer">
+          <style>
+            <fillColor r="255" g="255" b="181" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-customer-n-1" x="200" y="20" w="150" h="55" xsi:type="Element" elementRef="id-br-customer-owner">
+          <style>
+            <fillColor r="255" g="255" b="181" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-customer-n-2" x="380" y="20" w="150" h="55" xsi:type="Element" elementRef="id-ba-marketing">
+          <style>
+            <fillColor r="255" g="255" b="181" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-customer-n-3" x="560" y="20" w="150" h="55" xsi:type="Element" elementRef="id-ba-service">
+          <style>
+            <fillColor r="255" g="255" b="181" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-customer-n-4" x="20" y="115" w="150" h="55" xsi:type="Element" elementRef="id-as-personalisation">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-customer-n-5" x="200" y="115" w="150" h="55" xsi:type="Element" elementRef="id-bo-customer">
+          <style>
+            <fillColor r="255" g="255" b="181" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-customer-n-6" x="20" y="210" w="150" h="55" xsi:type="Element" elementRef="id-app-sfcc">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-customer-n-7" x="200" y="210" w="150" h="55" xsi:type="Element" elementRef="id-app-loyalty">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-customer-n-8" x="380" y="210" w="150" h="55" xsi:type="Element" elementRef="id-app-pos">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-customer-n-9" x="560" y="210" w="150" h="55" xsi:type="Element" elementRef="id-app-apim">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-customer-n-10" x="20" y="305" w="150" h="55" xsi:type="Element" elementRef="id-app-cust-master">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-customer-n-11" x="200" y="305" w="150" h="55" xsi:type="Element" elementRef="id-app-consent">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-customer-n-12" x="380" y="305" w="150" h="55" xsi:type="Element" elementRef="id-as-golden-id">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-customer-n-13" x="560" y="305" w="150" h="55" xsi:type="Element" elementRef="id-as-consent-check">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-customer-n-14" x="20" y="400" w="150" h="55" xsi:type="Element" elementRef="id-app-activation">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-customer-n-15" x="200" y="400" w="150" h="55" xsi:type="Element" elementRef="id-app-marketing">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-customer-n-16" x="380" y="400" w="150" h="55" xsi:type="Element" elementRef="id-app-sf-service">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-customer-n-17" x="20" y="495" w="150" h="55" xsi:type="Element" elementRef="id-app-lakehouse">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-customer-n-18" x="200" y="495" w="150" h="55" xsi:type="Element" elementRef="id-do-customer-product">
+          <style>
+            <fillColor r="181" g="255" b="255" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <connection identifier="id-v-customer-c-111" xsi:type="Relationship" relationshipRef="id-rel-111" source="id-v-customer-n-16" target="id-v-customer-n-3" />
+        <connection identifier="id-v-customer-c-123" xsi:type="Relationship" relationshipRef="id-rel-123" source="id-v-customer-n-1" target="id-v-customer-n-10" />
+        <connection identifier="id-v-customer-c-124" xsi:type="Relationship" relationshipRef="id-rel-124" source="id-v-customer-n-1" target="id-v-customer-n-11" />
+        <connection identifier="id-v-customer-c-125" xsi:type="Relationship" relationshipRef="id-rel-125" source="id-v-customer-n-10" target="id-v-customer-n-12" />
+        <connection identifier="id-v-customer-c-126" xsi:type="Relationship" relationshipRef="id-rel-126" source="id-v-customer-n-11" target="id-v-customer-n-13" />
+        <connection identifier="id-v-customer-c-127" xsi:type="Relationship" relationshipRef="id-rel-127" source="id-v-customer-n-12" target="id-v-customer-n-14" />
+        <connection identifier="id-v-customer-c-128" xsi:type="Relationship" relationshipRef="id-rel-128" source="id-v-customer-n-13" target="id-v-customer-n-14" />
+        <connection identifier="id-v-customer-c-129" xsi:type="Relationship" relationshipRef="id-rel-129" source="id-v-customer-n-12" target="id-v-customer-n-16" />
+        <connection identifier="id-v-customer-c-130" xsi:type="Relationship" relationshipRef="id-rel-130" source="id-v-customer-n-13" target="id-v-customer-n-16" />
+        <connection identifier="id-v-customer-c-131" xsi:type="Relationship" relationshipRef="id-rel-131" source="id-v-customer-n-12" target="id-v-customer-n-15" />
+        <connection identifier="id-v-customer-c-132" xsi:type="Relationship" relationshipRef="id-rel-132" source="id-v-customer-n-13" target="id-v-customer-n-15" />
+        <connection identifier="id-v-customer-c-133" xsi:type="Relationship" relationshipRef="id-rel-133" source="id-v-customer-n-6" target="id-v-customer-n-9" />
+        <connection identifier="id-v-customer-c-134" xsi:type="Relationship" relationshipRef="id-rel-134" source="id-v-customer-n-7" target="id-v-customer-n-9" />
+        <connection identifier="id-v-customer-c-135" xsi:type="Relationship" relationshipRef="id-rel-135" source="id-v-customer-n-8" target="id-v-customer-n-9" />
+        <connection identifier="id-v-customer-c-136" xsi:type="Relationship" relationshipRef="id-rel-136" source="id-v-customer-n-9" target="id-v-customer-n-10" />
+        <connection identifier="id-v-customer-c-137" xsi:type="Relationship" relationshipRef="id-rel-137" source="id-v-customer-n-10" target="id-v-customer-n-17" />
+        <connection identifier="id-v-customer-c-138" xsi:type="Relationship" relationshipRef="id-rel-138" source="id-v-customer-n-17" target="id-v-customer-n-18" />
+        <connection identifier="id-v-customer-c-139" xsi:type="Relationship" relationshipRef="id-rel-139" source="id-v-customer-n-14" target="id-v-customer-n-15" />
+        <connection identifier="id-v-customer-c-140" xsi:type="Relationship" relationshipRef="id-rel-140" source="id-v-customer-n-14" target="id-v-customer-n-4" />
+        <connection identifier="id-v-customer-c-141" xsi:type="Relationship" relationshipRef="id-rel-141" source="id-v-customer-n-4" target="id-v-customer-n-2" />
+        <connection identifier="id-v-customer-c-142" xsi:type="Relationship" relationshipRef="id-rel-142" source="id-v-customer-n-15" target="id-v-customer-n-0" />
+        <connection identifier="id-v-customer-c-143" xsi:type="Relationship" relationshipRef="id-rel-143" source="id-v-customer-n-18" target="id-v-customer-n-5" />
+      </view>
+      <view identifier="id-v-roadmap" xsi:type="Diagram">
+        <name xml:lang="en">Roadmap 2027-2029 (plateaus and work packages)</name>
+        <documentation xml:lang="en">Implementation and migration view of the strategic IT roadmap. Hard deadlines: WMS Tilburg (December 2027) and the DC exit (December 2028).</documentation>
+        <node identifier="id-v-roadmap-n-0" x="20" y="20" w="150" h="55" xsi:type="Element" elementRef="id-pl-2026">
+          <style>
+            <fillColor r="224" g="255" b="224" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+        </node>
+        <node identifier="id-v-roadmap-n-1" x="200" y="20" w="174" h="545" xsi:type="Element" elementRef="id-pl-2027">
+          <style>
+            <fillColor r="224" g="255" b="224" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+          <node identifier="id-v-roadmap-n-2" x="212" y="48" w="150" h="55" xsi:type="Element" elementRef="id-wp-2027-1">
+            <style>
+              <fillColor r="255" g="224" b="224" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-roadmap-n-3" x="212" y="123" w="150" h="55" xsi:type="Element" elementRef="id-wp-2027-2">
+            <style>
+              <fillColor r="255" g="224" b="224" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-roadmap-n-4" x="212" y="198" w="150" h="55" xsi:type="Element" elementRef="id-wp-2027-3">
+            <style>
+              <fillColor r="255" g="224" b="224" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-roadmap-n-5" x="212" y="273" w="150" h="55" xsi:type="Element" elementRef="id-wp-2027-4">
+            <style>
+              <fillColor r="255" g="224" b="224" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-roadmap-n-6" x="212" y="348" w="150" h="55" xsi:type="Element" elementRef="id-wp-2027-5">
+            <style>
+              <fillColor r="255" g="224" b="224" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-roadmap-n-7" x="212" y="423" w="150" h="55" xsi:type="Element" elementRef="id-wp-2027-6">
+            <style>
+              <fillColor r="255" g="224" b="224" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-roadmap-n-8" x="212" y="498" w="150" h="55" xsi:type="Element" elementRef="id-wp-2027-7">
+            <style>
+              <fillColor r="255" g="224" b="224" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+        </node>
+        <node identifier="id-v-roadmap-n-9" x="404" y="20" w="174" h="545" xsi:type="Element" elementRef="id-pl-2028">
+          <style>
+            <fillColor r="224" g="255" b="224" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+          <node identifier="id-v-roadmap-n-10" x="416" y="48" w="150" h="55" xsi:type="Element" elementRef="id-wp-2028-1">
+            <style>
+              <fillColor r="255" g="224" b="224" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-roadmap-n-11" x="416" y="123" w="150" h="55" xsi:type="Element" elementRef="id-wp-2028-2">
+            <style>
+              <fillColor r="255" g="224" b="224" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-roadmap-n-12" x="416" y="198" w="150" h="55" xsi:type="Element" elementRef="id-wp-2028-3">
+            <style>
+              <fillColor r="255" g="224" b="224" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-roadmap-n-13" x="416" y="273" w="150" h="55" xsi:type="Element" elementRef="id-wp-2028-4">
+            <style>
+              <fillColor r="255" g="224" b="224" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-roadmap-n-14" x="416" y="348" w="150" h="55" xsi:type="Element" elementRef="id-wp-2028-5">
+            <style>
+              <fillColor r="255" g="224" b="224" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-roadmap-n-15" x="416" y="423" w="150" h="55" xsi:type="Element" elementRef="id-wp-2028-6">
+            <style>
+              <fillColor r="255" g="224" b="224" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-roadmap-n-16" x="416" y="498" w="150" h="55" xsi:type="Element" elementRef="id-wp-2028-7">
+            <style>
+              <fillColor r="255" g="224" b="224" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+        </node>
+        <node identifier="id-v-roadmap-n-17" x="608" y="20" w="174" h="395" xsi:type="Element" elementRef="id-pl-2029">
+          <style>
+            <fillColor r="224" g="255" b="224" />
+            <lineColor r="92" g="92" b="92" />
+          </style>
+          <node identifier="id-v-roadmap-n-18" x="620" y="48" w="150" h="55" xsi:type="Element" elementRef="id-wp-2029-1">
+            <style>
+              <fillColor r="255" g="224" b="224" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-roadmap-n-19" x="620" y="123" w="150" h="55" xsi:type="Element" elementRef="id-wp-2029-2">
+            <style>
+              <fillColor r="255" g="224" b="224" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-roadmap-n-20" x="620" y="198" w="150" h="55" xsi:type="Element" elementRef="id-wp-2029-3">
+            <style>
+              <fillColor r="255" g="224" b="224" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-roadmap-n-21" x="620" y="273" w="150" h="55" xsi:type="Element" elementRef="id-wp-2029-4">
+            <style>
+              <fillColor r="255" g="224" b="224" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+          <node identifier="id-v-roadmap-n-22" x="620" y="348" w="150" h="55" xsi:type="Element" elementRef="id-wp-2029-5">
+            <style>
+              <fillColor r="255" g="224" b="224" />
+              <lineColor r="92" g="92" b="92" />
+            </style>
+          </node>
+        </node>
+        <connection identifier="id-v-roadmap-c-144" xsi:type="Relationship" relationshipRef="id-rel-144" source="id-v-roadmap-n-0" target="id-v-roadmap-n-1" />
+        <connection identifier="id-v-roadmap-c-145" xsi:type="Relationship" relationshipRef="id-rel-145" source="id-v-roadmap-n-1" target="id-v-roadmap-n-9" />
+        <connection identifier="id-v-roadmap-c-146" xsi:type="Relationship" relationshipRef="id-rel-146" source="id-v-roadmap-n-9" target="id-v-roadmap-n-17" />
+      </view>
+    </diagrams>
+  </views>
+</model>
