@@ -4,6 +4,9 @@ The abbreviations and professional terms used in this repository, explained for 
 
 Kestrel Home & Living is a fictional company; the Kestrel-specific names are demo content.
 
+
+## Index
+
 - [Abbreviations](#abbreviations): what the letters stand for and what they mean here
 - [Architecture and governance terms](#architecture-and-governance-terms): TOGAF and how our board works
 - [Delivery and money](#delivery-and-money)
@@ -14,7 +17,6 @@ Kestrel Home & Living is a fictional company; the Kestrel-specific names are dem
 
 **Keeping it complete.** The [repository checks](checks/README.md) fail when a document uses an abbreviation that is not listed under [Abbreviations](#abbreviations). Add new ones there, in alphabetical order, in the same table format.
 
-**Watch out:** two abbreviations have two meanings in this repository. **DC** is a *distribution centre* (Tilburg, Duisburg) but also the *data centre* in "DC exit". **PIM** is *Product Information Management* (an application) but also *Privileged Identity Management* (the Entra ID feature for just-in-time admin rights).
 
 ## Abbreviations
 
@@ -44,7 +46,7 @@ Kestrel Home & Living is a fictional company; the Kestrel-specific names are dem
 | **CRM** | Customer relationship management | Systems that hold customer contacts and cases, here Salesforce. |
 | **CSAT** | Customer satisfaction score | A strategy KPI (target 7.1 → 8.0). |
 | **CSRD** | Corporate Sustainability Reporting Directive | EU rule that requires audited sustainability reporting. |
-| **DC** | Distribution centre; data centre | **Two meanings.** Tilburg DC and Duisburg DC are distribution centres (warehouses). The "DC exit" in December 2028 is leaving Kestrel's own data centre. |
+| **DC** | Distribution centre; Data centre | **Two meanings.** Tilburg DC and Duisburg DC are distribution centres (warehouses). The "DC exit" in December 2028 is leaving Kestrel's own data centre. |
 | **DE** | Germany | One of Kestrel's three countries. |
 | **DORA** | Digital Operational Resilience Act | EU regulation on IT resilience for financial entities; listed as a reference, mainly relevant to payment partners. |
 | **DPA** | Data processing agreement | The contract with a supplier that processes personal data for us (GDPR Art. 28). |
