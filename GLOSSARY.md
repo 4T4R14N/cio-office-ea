@@ -63,6 +63,7 @@ Kestrel Home & Living is a fictional company; the Kestrel-specific names are dem
 | **FTE** | Full-time equivalent | One full-time person, used in staffing and cost estimates. |
 | **FY** | Financial year | As in FY2026. |
 | **GDPR** | General Data Protection Regulation | EU privacy law (AVG in Dutch). |
+| **GPSR** | General Product Safety Regulation | EU rules on the safety of consumer products, including what a seller may claim about them. |
 | **HR** | Human resources | |
 | **HTML** | HyperText Markup Language | The format of the generated dashboard and board pack. |
 | **IAM** | Identity and access management | Who can log in to what, and with which rights. |

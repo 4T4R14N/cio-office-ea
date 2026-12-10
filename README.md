@@ -146,6 +146,13 @@ The architecture is also an [ArchiMate model as code](archimate/). One Python fi
 | [Customer Data Platform](proposals/customer-data-platform.md) | [Endorse with conditions](reviews/2026-12-10-customer-data-platform.md): the capability, not a CDP as master record | [ADR-0003](decisions/ADR-0003-enterprise-customer-master-and-consent.md) | 12 Mar 2027 |
 | [AI e-mail drafting tool](proposals/ai-email-drafting-tool.md) | [Do not endorse](reviews/2027-02-04-ai-email-drafting-tool.md): the tool, not the need. Free use already running is stopped; a reuse-first proposal is invited back. [Working papers](reviews/working-papers/2027-02-04-ai-email-drafting-tool/README.md) | ADR due before the return (A9) | 18 Mar 2027 |
 
+## Advice and impact analysis
+
+Not every question needs the board. The team also gives **advice**: the specialist architects answer at the same time and the Chief Enterprise Architect combines their input into one answer, with the decisions it needs and who takes them. All in [`advice/`](advice/README.md):
+
+- [Can we use a public LLM for product descriptions?](advice/2027-02-08-public-llm-product-descriptions.md) Yes, but not the free chatbot. Read it next to the [DraftWise refusal](reviews/2027-02-04-ai-email-drafting-tool.md) four days earlier: the same kind of tool, the opposite answer, and why.
+- [Impact: moving the Azure AD B2C exit to 30 September](advice/2027-02-08-impact-b2c-exit-30-september.md). A [script](tools/impact.py) finds every record that mentions B2C in seconds; the architects then find that the biggest risks sit in records that never mention it. They split on the date, and the analysis sets out the options for the board.
+
 ## Decisions
 
 ADR-0001 (21 January 2027) and ADR-0004 (29 January 2027) are *Accepted*; ADR-0002 and ADR-0003 are *Proposed*. Together they set one line: reach core systems only through managed interfaces, use one standard platform per capability, and give core data one owner for the whole company.
@@ -187,10 +194,12 @@ roadmaps/                 Strategic IT roadmap
 archimate/                ArchiMate model as code: model.py, generated views and Archi file
 dashboard/                CIO dashboard and board pack, generated from the repository
 proposals/                Proposals waiting for the ARB
+advice/                   Advice and impact analyses for the CIO, with the architects' input
 reviews/                  ARB outcomes (YYYY-MM-DD-title.md)
   working-papers/         each architect's own review, before the chair combined them
 decisions/                Architecture Decision Records (ADR-NNNN-title.md)
 templates/                ADR, ARB review and architecture brief templates
+tools/                    Impact finder: every record that mentions a technology or decision
 checks/                   Repository checks and the condition report, run by GitHub Actions
 governance/               Condition register: status of every ARB condition
 ```

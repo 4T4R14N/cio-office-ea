@@ -74,6 +74,8 @@ Before answering, read the context that's relevant to the question:
   then run both scripts; never edit `cio-dashboard.html` or `board-pack.html` by hand. Regenerate them
   whenever reviews, the condition register, contracts or ADRs change.
 - `proposals/` — proposals submitted to the ARB
+- `advice/` — advice and impact analyses for the CIO; each keeps the architects' raw input under `advice/inputs/`
+- `tools/impact.py` — impact finder: `python tools/impact.py "<term>" ...` lists every record that mentions a term; start every impact analysis with it, then let the architects judge
 - `reviews/` — Architecture Review Board (ARB) outcomes
 - `templates/` — ADR, ARB review, Architecture Contract, Request for Architecture Work and architecture brief templates
 - `checks/` — repository checks, run by `.github/workflows/architecture-checks.yml`
