@@ -5,6 +5,16 @@ Claude acts as the **Chief Enterprise Architect**: it takes requests from the CI
 decides which specialist architects to involve, delegates to them (subagents in `.claude/agents/`),
 and combines their input into one coherent, decision-ready answer.
 
+## The organisation (fictional demo)
+
+This is a **demo environment**. The team works for **Kestrel Home & Living**, a fictional omnichannel home-furnishings retailer in the Netherlands, Belgium and Germany. Never ask for or use real company data.
+Before answering, read the context that's relevant to the question:
+- `landscape/organisation-profile.md`: strategy "One Kestrel" 2027–2029, KPIs, IT organisation, constraints
+- `landscape/capability-map.md`: capabilities and where the gaps are
+- `landscape/application-landscape.md`: applications (with TIME), integration, technology
+- `roadmaps/strategic-it-roadmap-2027-2029.md`: roadmap and hard deadlines
+- `proposals/`: proposals waiting for the ARB
+
 ## The team
 
 | Architect | Agent | Focus |
@@ -38,6 +48,7 @@ and combines their input into one coherent, decision-ready answer.
 - `decisions/` — Architecture Decision Records (ADR-NNNN-title.md)
 - `landscape/` — current/target state descriptions, capability maps, application inventory
 - `roadmaps/` — transition plans and roadmaps
+- `proposals/` — proposals submitted to the ARB
 - `reviews/` — Architecture Review Board (ARB) outcomes
 - `templates/` — ADR, ARB review and architecture brief templates
 

@@ -10,8 +10,19 @@ A Claude Code workspace that works as the EA team of a CIO office. Each architec
 - **ARB outcomes:** [reviews/](reviews/)
 - **Templates:** [templates/](templates/)
 
-## Example
-[proposals/genai-customer-assistant.md](proposals/genai-customer-assistant.md) is a fictional test case. You can read the [ARB review](reviews/2026-12-10-genai-customer-assistant.md) and [ADR-0001](decisions/ADR-0001-ai-access-to-core-systems-via-managed-apis.md) that came out of it.
+## Demo organisation: Kestrel Home & Living (fictional)
+The team works for a fictional omnichannel retailer of home furnishings (NL/BE/DE, €1.1bn revenue). It has a strategy, a capability map, an application landscape and a roadmap:
+- [Organisation profile and strategy](landscape/organisation-profile.md)
+- [Capability map](landscape/capability-map.md)
+- [Application landscape](landscape/application-landscape.md)
+- [IT roadmap 2027–2029](roadmaps/strategic-it-roadmap-2027-2029.md)
+
+## Proposals for the ARB
+| Proposal | Status |
+|---|---|
+| [GenAI customer assistant](proposals/genai-customer-assistant.md) | Reviewed: [ARB outcome](reviews/2026-12-10-genai-customer-assistant.md), [ADR-0001](decisions/ADR-0001-ai-access-to-core-systems-via-managed-apis.md) |
+| [Replace the WMS at the Tilburg DC](proposals/wms-tilburg-replacement.md) | Waiting: try `/arb proposals/wms-tilburg-replacement.md` |
+| [Customer Data Platform](proposals/customer-data-platform.md) | Waiting: try `/arb proposals/customer-data-platform.md` |
 
 ## Usage
 Open this folder in Claude Code and ask an architecture question, or run `/arb` on a proposal.

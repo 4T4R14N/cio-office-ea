@@ -1,6 +1,6 @@
 # Proposal: GenAI customer service assistant (TEST CASE)
 
-*Fictional proposal used to test the ARB process.*
+*Fictional proposal for the Kestrel demo organisation, used to test the ARB process.*
 
 - **Requested by:** Head of Customer Service
 - **Budget:** €450k one-off, ~€180k per year run cost
