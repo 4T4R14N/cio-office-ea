@@ -77,14 +77,16 @@ nav button{font:600 15px Inter,sans-serif;min-width:44px;min-height:44px;padding
 nav button:hover{border-color:var(--co)}nav button:focus-visible{outline:2px solid var(--co);outline-offset:2px}
 nav button:disabled{opacity:.4;cursor:default}
 nav small{flex-basis:100%;text-align:center;font-size:13px}
+nav .links2{font-size:14px;font-weight:600}
+nav a{color:var(--co)}
 nav span{white-space:nowrap;font-variant-numeric:tabular-nums}
-@media(max-width:700px),(max-height:420px){html,body{height:auto}body{overflow:visible;display:block}.deck{display:block;overflow:visible}.page{padding:12px}.slide{width:100%;aspect-ratio:auto;padding:16px;border-top-width:6px;display:block}.slide footer{margin-top:16px}h2,.cover h2{font-size:24px;margin:10px 0 14px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs b{font-size:34px}.figs div:nth-child(3){padding-left:0;border-left:0}.cards,.three{grid-template-columns:minmax(0,1fr);height:auto}.big b{font-size:32px}.gate{grid-template-columns:72px minmax(0,1fr)}.when b{font-size:20px}.bar{grid-template-columns:8.5em minmax(0,1fr) 2em}.bar div{height:12px}.bar b{font-size:16px}.lead{font-size:16px}table{display:block;overflow-x:auto}nav{display:none}}
+@media(max-width:700px),(max-height:420px){html,body{height:auto}body{overflow:visible;display:block}.deck{display:block;overflow:visible}.page{padding:12px}.slide{width:100%;aspect-ratio:auto;padding:16px;border-top-width:6px;display:block}.slide footer{margin-top:16px}h2,.cover h2{font-size:24px;margin:10px 0 14px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs b{font-size:34px}.figs div:nth-child(3){padding-left:0;border-left:0}.cards,.three{grid-template-columns:minmax(0,1fr);height:auto}.big b{font-size:32px}.gate{grid-template-columns:72px minmax(0,1fr)}.when b{font-size:20px}.bar{grid-template-columns:8.5em minmax(0,1fr) 2em}.bar div{height:12px}.bar b{font-size:16px}.lead{font-size:16px}table{display:block;overflow-x:auto}nav button,nav #count{display:none}nav{padding:4px 12px 20px}}
 @media print{@page{size:13.333in 7.5in;margin:0}body{display:block;height:auto;overflow:visible;background:#fff}.deck{display:block;overflow:visible}.page{padding:0;break-after:page;height:7.5in}.slide{width:13.333in;box-shadow:none}nav{display:none}}
 </style>
 </head>
 <body>
 <main class="deck" id="deck" tabindex="-1">{{SLIDES}}</main>
-<nav aria-label="Slides"><button id="prev" type="button" aria-label="Previous slide">←</button><span id="count">1 / {{TOTAL}}</span><button id="next" type="button" aria-label="Next slide">→</button><small>Generated from the <a href="{{REPO}}">architecture repository</a> by python dashboard/board_pack.py. {{NOTE}} Fictional demo data. <a href="{{PAGES}}">Open the dashboard</a>.</small></nav>
+<nav aria-label="Slides"><button id="prev" type="button" aria-label="Previous slide">←</button><span id="count">1 / {{TOTAL}}</span><button id="next" type="button" aria-label="Next slide">→</button><small class="links2"><a href="{{HOME}}">About this demo</a> · <a href="{{HOME}}#start-here-a-ten-minute-tour">Ten-minute tour</a> · <a href="{{PAGES}}">Dashboard</a> · <a href="{{REPO}}GLOSSARY.md">Glossary</a></small><small>Generated from the <a href="{{HOME}}">architecture repository</a> by python dashboard/board_pack.py. {{NOTE}} Fictional demo data. </small></nav>
 <script>
 {
 const deck = document.getElementById('deck'), count = document.getElementById('count');
