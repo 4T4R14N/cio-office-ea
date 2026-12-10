@@ -14,7 +14,7 @@ import os
 import re
 from collections import Counter
 
-from generate import EVENTS, HOME, PAGES, REPO, ROOT, SOON_DAYS, build, day, esc, read
+from generate import EVENTS, HOME, ORG, PAGES, REPO, ROOT, SOON_DAYS, build, day, esc, read
 
 OUT = os.path.join(ROOT, "dashboard", "board-pack.html")
 
@@ -36,7 +36,7 @@ def short(i):
 
 def slide(n, total, as_of, title, body, sources, cls=""):
     return (f'<section class="slide {cls}" id="s{n}" aria-label="Slide {n} of {total}">'
-            f'<header><span>Kestrel · Architecture board pack</span><span>As of {esc(day(as_of))}</span></header>'
+            f'<header><span>{esc(ORG["short_name"])} · Architecture board pack</span><span>As of {esc(day(as_of))}</span></header>'
             f'<h2>{esc(title)}</h2><div class="body">{body}</div>'
             f'<footer><span>Source: {esc(sources)}</span><span>{n} / {total}</span></footer></section>')
 
@@ -53,6 +53,8 @@ def build_slides(d):
     # 1. Cover with the finding
     finding = (f"{len(signed)} of {plural(endorsed, 'endorsed initiative')} under an Architecture Contract; "
                + (f"{plural(len(late), 'condition')} overdue" if late else "no condition overdue"))
+    if not ini:
+        finding = "No initiative has been to the Architecture Review Board yet"
     figs = [(f"{len(signed)}/{endorsed}", "contracts signed"), (str(len(d["open"])), "conditions open"),
             (str(len(late)), "overdue"), (str(len(soon)), f"due in {SOON_DAYS} days")]
     nxt = f"Next board moment: {d['next_i']['title']}, {day(d['next'])}." if d["next"] else ""
@@ -66,6 +68,8 @@ def build_slides(d):
         title = (", ".join(short(i) for i in signed) + " under contract; " if signed else "") + \
                 " and ".join(f"{short(i)} ({i['a_open']})" for i in unsigned) + \
                 (" still have" if len(unsigned) > 1 else " still has") + " A-conditions open"
+    elif not ini:
+        title = "No initiative has been reviewed yet: run /arb on a first proposal"
     else:
         title = "Every endorsed initiative is under an Architecture Contract"
     if rejected:

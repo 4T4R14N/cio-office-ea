@@ -68,13 +68,15 @@ Before answering, read the context that's relevant to the question:
 - `landscape/` — current/target state descriptions, capability maps, application inventory
 - `roadmaps/` — transition plans and roadmaps
 - `archimate/` — ArchiMate model as code: edit `model.py`, then run `python archimate/generate.py`;
-  never edit `views/` or `kestrel.archimate.xml` by hand. When an ADR changes the target state,
+  never edit `views/` or the `.archimate.xml` file by hand. When an ADR changes the target state,
   update the model and its target view in the same change.
 - `dashboard/` — the CIO dashboard and board pack: edit the templates or `generate.py` / `board_pack.py`,
   then run both scripts; never edit `cio-dashboard.html` or `board-pack.html` by hand. Regenerate them
   whenever reviews, the condition register, contracts or ADRs change.
 - `proposals/` — proposals submitted to the ARB
 - `advice/` — advice and impact analyses for the CIO; each keeps the architects' raw input under `advice/inputs/`
+- `organisation.json` — the organisation's name, web addresses and fixed timeline dates, read by the generators
+- `tools/new_company.py` — removes the decision trail for `/new-company`; never run `reset --yes` in the original template
 - `tools/impact.py` — impact finder: `python tools/impact.py "<term>" ...` lists every record that mentions a term; start every impact analysis with it, then let the architects judge
 - `reviews/` — Architecture Review Board (ARB) outcomes
 - `templates/` — ADR, ARB review, Architecture Contract, Request for Architecture Work and architecture brief templates
@@ -84,5 +86,6 @@ Before answering, read the context that's relevant to the question:
 
 ## Commands
 
+- `/new-company` — start the workspace over for another fictional organisation, in a copy of the template
 - `/arb <proposal or file>` — convene the Architecture Review Board: every relevant architect reviews
   the proposal in parallel, and the governance lead produces one verdict.

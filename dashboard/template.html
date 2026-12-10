@@ -92,7 +92,7 @@ footer code{font-size:12.5px;overflow-wrap:anywhere}
 </head>
 <body>
 <header class="strip"><div class="wrap">
-<div class="top"><span>Kestrel Home &amp; Living · CIO office, Enterprise Architecture · board status as of {{AS_OF}} · fictional demo</span><nav class="links" aria-label="Site"><a href="{{HOME}}">About this demo</a><a href="{{HOME}}#start-here-a-ten-minute-tour">Ten-minute tour</a><a href="{{PAGES}}board-pack.html">Board pack</a><a href="{{REPO}}GLOSSARY.md">Glossary</a></nav></div>
+<div class="top"><span>{{ORG}} · CIO office, Enterprise Architecture · board status as of {{AS_OF}} · fictional demo</span><nav class="links" aria-label="Site"><a href="{{HOME}}">About this demo</a><a href="{{HOME}}#start-here-a-ten-minute-tour">Ten-minute tour</a><a href="{{PAGES}}board-pack.html">Board pack</a><a href="{{REPO}}GLOSSARY.md">Glossary</a></nav></div>
 <h1>{{FINDING}}</h1>
 <p>{{SUB}}</p>
 <div class="kpis">{{KPIS}}</div>
@@ -114,7 +114,7 @@ footer code{font-size:12.5px;overflow-wrap:anywhere}
 <div class="panel" id="decisions"><h2>Decisions and dispensations</h2><ul>{{ADRS}}</ul><h3>Dispensations in force</h3><ul>{{DISP}}</ul></div>
 <div class="panel" id="portfolio"><h2>Application portfolio</h2><p class="lede">{{APPS}} applications by TIME classification</p>{{TIME}}<p class="lede" style="margin-top:12px">To eliminate: {{ELIM}}.</p></div>
 </section>
-<footer>Generated from the <a href="{{HOME}}">architecture repository</a> by <code>python dashboard/generate.py</code>: reviews, the condition register, contracts, ADRs, the Standards Information Base and the application landscape. Kestrel Home &amp; Living is a fictional company; all data is demo data. {{NOTE}}</footer>
+<footer>Generated from the <a href="{{HOME}}">architecture repository</a> by <code>python dashboard/generate.py</code>: reviews, the condition register, contracts, ADRs, the Standards Information Base and the application landscape. {{ORG}} is a fictional organisation; all data is demo data. {{NOTE}}</footer>
 </main>
 <script id="data" type="application/json">{{DATA}}</script>
 <script>

@@ -1,9 +1,10 @@
 """Generate the Mermaid views and the Archi exchange file from model.py.
 
 Usage:  python archimate/generate.py
-Writes: archimate/views/NN-*.md and archimate/kestrel.archimate.xml
+Writes: archimate/views/NN-*.md and archimate/<slug>.archimate.xml (slug from organisation.json)
 Uses only the Python standard library.
 """
+import json
 import os
 import sys
 from xml.etree import ElementTree as ET
@@ -12,6 +13,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from model import E, R, VIEWS  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+with open(os.path.join(os.path.dirname(HERE), "organisation.json"), encoding="utf-8") as _fh:
+    ORG = json.load(_fh)
+XML_FILE = f"{ORG['slug']}.archimate.xml"
 NS = "http://www.opengroup.org/xsd/archimate/3.0/"
 XSI = "http://www.w3.org/2001/XMLSchema-instance"
 
@@ -230,7 +234,7 @@ def write_markdown(view, placed):
         f"# {view['name']}",
         "",
         "> Generated from [`archimate/model.py`](../model.py) by `generate.py`. Edit the model, not this file. "
-        "Fictional demo (Kestrel Home & Living).",
+        f"Fictional demo ({ORG['name']}).",
         "",
         view["doc"],
         "",
@@ -246,7 +250,7 @@ def write_markdown(view, placed):
         body += ["", "**TIME.** Tolerate, Invest, Migrate, Eliminate (see the "
                      "[application landscape](../../landscape/application-landscape.md))."]
     body += ["", f"*{len([p for p in placed if not p[0].startswith('#')])} elements, {len(rels)} relationships "
-                 f"in this view. Open [kestrel.archimate.xml](../kestrel.archimate.xml) in Archi for the "
+                 f"in this view. Open [{XML_FILE}](../{XML_FILE}) in Archi for the "
                  f"full model.*", ""]
     with open(os.path.join(HERE, "views", view["file"] + ".md"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(body))
@@ -279,10 +283,10 @@ def write_xml(layouts):
     ET.register_namespace("", NS)
     ET.register_namespace("xsi", XSI)
     model = ET.Element(q("model"), {
-        "identifier": "id-kestrel-model",
+        "identifier": f"id-{ORG['slug']}-model",
         f"{{{XSI}}}schemaLocation": f"{NS} http://www.opengroup.org/xsd/archimate/3.1/archimate3_Diagram.xsd",
     })
-    lang_text(model, "name", "Kestrel Home & Living (fictional demo)")
+    lang_text(model, "name", f"{ORG['name']} (fictional demo)")
     lang_text(model, "documentation", "Generated from archimate/model.py. Fictional organisation; "
                                       "any resemblance with a real company is incidental.")
     prop_names = sorted({k for _t, _n, p in E.values() for k in p})
@@ -341,7 +345,7 @@ def write_xml(layouts):
                 "source": xml_nodes[s].get("identifier"), "target": xml_nodes[t].get("identifier")})
 
     ET.indent(model)
-    ET.ElementTree(model).write(os.path.join(HERE, "kestrel.archimate.xml"), encoding="UTF-8",
+    ET.ElementTree(model).write(os.path.join(HERE, XML_FILE), encoding="UTF-8",
                                 xml_declaration=True)
 
 

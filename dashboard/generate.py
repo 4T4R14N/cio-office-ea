@@ -22,21 +22,18 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "dashboard", "cio-dashboard.html")
 TEMPLATE = os.path.join(ROOT, "dashboard", "template.html")
 SOON_DAYS = 30
-# Links open the source files on GitHub, so they work wherever the page is opened.
-HOME = "https://github.com/4T4R14N/cio-office-ea"
+# Name, web addresses and fixed timeline dates come from organisation.json, so a copy of this
+# repository for another (fictional) organisation changes one file, not the code.
+with open(os.path.join(ROOT, "organisation.json"), encoding="utf-8") as _fh:
+    ORG = json.load(_fh)
+HOME = ORG["repository"].rstrip("/")  # links open the source files on GitHub, wherever the page is opened
 REPO = HOME + "/blob/main/"
-# Where the pages are published (see .github/workflows/pages.yml).
-PAGES = "https://4t4r14n.github.io/cio-office-ea/"
+PAGES = ORG["pages"]  # where the pages are published (see .github/workflows/pages.yml)
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 # Fixed events drawn on the timeline. Each is checked against the file it comes from,
 # so the dashboard fails to generate if that source no longer says so.
-EVENTS = [
-    {"kind": "band", "from": "2027-11-01", "to": "2028-01-06", "label": "Peak and change freeze",
-     "source": "reviews/2027-01-21-genai-customer-assistant-checkpoint.md", "text": "1 Nov to 6 Jan"},
-    {"kind": "line", "at": "2027-12-31", "label": "WMS v9 support ends",
-     "source": "landscape/application-landscape.md", "text": "Vendor support ends Dec 2027"},
-]
+EVENTS = ORG.get("timeline_events", [])
 
 
 def read(rel):
@@ -143,7 +140,8 @@ def build(as_of=None, today=False):
     """Collect everything both pages show. as_of defaults to the latest board date in reviews/;
     with today=True it is today's date, but never earlier than that latest board date."""
     reviews = load_reviews()
-    latest = max(r["date"] for r in reviews)
+    # A new organisation has no reviews yet: the as-of date is then its start date.
+    latest = max((r["date"] for r in reviews), default=dt.date.fromisoformat(ORG["start_date"]))
     if today:
         as_of = max(dt.date.today(), latest)
         note = "The as-of date is today, or the latest board date if that is later."
@@ -151,7 +149,7 @@ def build(as_of=None, today=False):
         note = "The as-of date was chosen when the page was generated."
     else:
         as_of, note = latest, "The as-of date is the latest board date in the repository."
-    if as_of < min(r["date"] for r in reviews):
+    if reviews and as_of < min(r["date"] for r in reviews):
         raise SystemExit(f"no board review on or before {as_of}")
     if as_of < latest:
         note += (" Reviews and condition statuses are shown as they stood on that date; ADRs, contracts' text,"
@@ -224,6 +222,8 @@ def render(d):
     late = len(d["overdue"])
     finding = (f"{signed} of {n} endorsed initiatives under an Architecture Contract, "
                + (f"{late} condition{'s' if late != 1 else ''} overdue" if late else "no condition overdue"))
+    if not ini:
+        finding = "No initiative has been to the Architecture Review Board yet"
     sub = ""
     if d["next"]:
         sub = (f"Next board moment: {d['next_i']['title']}, {day(d['next'])}"
@@ -291,7 +291,7 @@ def render(d):
         "AS_OF": esc(day(d["as_of"])), "FINDING": esc(finding), "SUB": esc(sub), "KPIS": kpi_html,
         "ROWS": "".join(rows), "SOON": cond_rows(d["soon"]), "OVERDUE": cond_rows(d["overdue"]),
         "OVERDUE_N": str(late), "SOON_N": str(len(d["soon"])), "SOON_DAYS": str(SOON_DAYS),
-        "NOTE": esc(d["note"]), "PAGES": esc(PAGES), "HOME": esc(HOME), "REPO": esc(REPO), "ADRS": adr_html, "DISP": disp_html, "TIME": time_html, "APPS": str(tot), "ELIM": esc(", ".join(d["time_names"].get("E", [])) or "none"), "DATA": data,
+        "NOTE": esc(d["note"]), "ORG": esc(ORG["name"]), "PAGES": esc(PAGES), "HOME": esc(HOME), "REPO": esc(REPO), "ADRS": adr_html, "DISP": disp_html, "TIME": time_html, "APPS": str(tot), "ELIM": esc(", ".join(d["time_names"].get("E", [])) or "none"), "DATA": data,
     }.items():
         page = page.replace("{{" + key + "}}", val)
     left = re.findall(r"\{\{[A-Z_]+\}\}", page)

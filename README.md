@@ -186,6 +186,8 @@ CLAUDE.md                 Team charter: roles, routing, way of working
 GLOSSARY.md               Abbreviations and professional terms, checked on every push
 .claude/agents/           The nine architect subagents
 .claude/skills/arb/       The /arb review skill
+.claude/skills/new-company/  The /new-company skill: start over for another fictional organisation
+organisation.json         The organisation's name, web addresses and fixed timeline dates
 framework/                Tailored TOGAF framework and alignment review
 principles/               Architecture principles (TOGAF format)
 standards/                Standards Information Base
@@ -199,7 +201,7 @@ reviews/                  ARB outcomes (YYYY-MM-DD-title.md)
   working-papers/         each architect's own review, before the chair combined them
 decisions/                Architecture Decision Records (ADR-NNNN-title.md)
 templates/                ADR, ARB review and architecture brief templates
-tools/                    Impact finder: every record that mentions a technology or decision
+tools/                    Impact finder, and the reset used by /new-company
 checks/                   Repository checks and the condition report, run by GitHub Actions
 governance/               Condition register: status of every ARB condition
 ```
@@ -212,7 +214,7 @@ governance/               Condition register: status of every ARB condition
 - **New decision:** copy [templates/adr.md](templates/adr.md) to `decisions/ADR-NNNN-title.md` with the next number.
 - **Track conditions:** the [condition register](governance/condition-register.csv) holds the status of every ARB condition. A weekly workflow reports what is overdue and keeps a GitHub issue up to date ([how it works](governance/README.md)).
 - **Before you commit:** run `python checks/check_repo.py`. GitHub runs the same [checks](checks/README.md) on every push and pull request: every ADR must cite and link the principles, every review needs a date when the proposal comes back to the board, and links, the README, the ArchiMate views, the CIO dashboard and the board pack must be up to date, and every abbreviation must be in the [glossary](GLOSSARY.md).
-- **Another organisation:** replace the files in `landscape/` and `roadmaps/`, and update the organisation section in [CLAUDE.md](CLAUDE.md). The architects and the ARB process don't depend on Kestrel. Keep it fictional.
+- **Another organisation:** make your own copy (**Use this template** on GitHub, then clone it), open it in Claude Code and type `/new-company`. The [skill](.claude/skills/new-company/SKILL.md) asks about your invented organisation (sector, size, strategy, pain points, name), removes Kestrel's decision trail with [`tools/new_company.py`](tools/new_company.py), rewrites the landscape, roadmap, standards, ArchiMate model and README, writes two first proposals and opens a pull request for you to merge. Then run `/arb` on the first proposal. The architects, the gates and the checks stay as they are. Fictional organisations only: the skill refuses real company data, and the reset refuses to run in the original template.
 
 ## Licence
 

@@ -5,7 +5,7 @@ The Kestrel architecture is one ArchiMate model, written in Python in [`model.py
 | Output | For | How to open |
 |---|---|---|
 | [`views/`](views/) | Reading on GitHub | Mermaid diagrams that GitHub renders on the page |
-| [`kestrel.archimate.xml`](kestrel.archimate.xml) | Editing in Archi or another ArchiMate tool | In [Archi](https://www.archimatetool.com/): *File → Import → Open Exchange XML Model* |
+| [`kestrel.archimate.xml`](kestrel.archimate.xml) (named after the `slug` in [`organisation.json`](../organisation.json)) | Editing in Archi or another ArchiMate tool | In [Archi](https://www.archimatetool.com/): *File → Import → Open Exchange XML Model* |
 
 > Fictional demo. Kestrel Home & Living is a made-up company.
 

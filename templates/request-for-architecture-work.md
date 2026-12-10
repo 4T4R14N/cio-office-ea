@@ -9,7 +9,7 @@
 - **Stakeholders affected:** <from the [stakeholder map](../landscape/stakeholder-map.md)>
 
 ## Problem and business goals
-The problem, the capability it concerns (see the [capability map](../landscape/capability-map.md)) and the One Kestrel goal or KPI it moves.
+The problem, the capability it concerns (see the [capability map](../landscape/capability-map.md)) and the strategic goal or KPI it moves (see the [organisation profile](../landscape/organisation-profile.md)).
 
 ## Proposed change
 What is proposed, at the level of detail the sponsor has. A product may be named, but the board reviews the need first.

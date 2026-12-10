@@ -315,13 +315,13 @@ def check_archimate():
     gen = os.path.join(ROOT, "archimate", "generate.py")
     if not os.path.exists(gen):
         return
-    outputs = files("archimate/views") + ["archimate/kestrel.archimate.xml"]
+    outputs = files("archimate/views") + [f"archimate/{n}" for n in os.listdir(os.path.join(ROOT, "archimate")) if n.endswith(".archimate.xml")]
     before = {p: read(p) for p in outputs if os.path.exists(os.path.join(ROOT, p))}
     result = subprocess.run([sys.executable, gen], capture_output=True, text=True)
     if result.returncode:
         fail("archimate/model.py", "generate.py failed: " + (result.stderr or result.stdout).strip())
         return
-    after = files("archimate/views") + ["archimate/kestrel.archimate.xml"]
+    after = files("archimate/views") + [f"archimate/{n}" for n in os.listdir(os.path.join(ROOT, "archimate")) if n.endswith(".archimate.xml")]
     changed = [p for p in after if before.get(p) != read(p)]
     if changed:
         fail("archimate/model.py", "generated files were out of date and have been regenerated; commit: "

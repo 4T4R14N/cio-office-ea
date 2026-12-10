@@ -1,0 +1,15 @@
+{
+  "_about": "The one place for the organisation's name, the repository's web addresses and the fixed dates the dashboard draws. Read by dashboard/ and archimate/generate.py. Fictional organisations only.",
+  "name": "Kestrel Home & Living",
+  "short_name": "Kestrel",
+  "slug": "kestrel",
+  "repository": "https://github.com/4T4R14N/cio-office-ea",
+  "pages": "https://4t4r14n.github.io/cio-office-ea/",
+  "start_date": "2026-12-10",
+  "timeline_events": [
+    {"kind": "band", "from": "2027-11-01", "to": "2028-01-06", "label": "Peak and change freeze",
+     "source": "reviews/2027-01-21-genai-customer-assistant-checkpoint.md", "text": "1 Nov to 6 Jan"},
+    {"kind": "line", "at": "2027-12-31", "label": "WMS v9 support ends",
+     "source": "landscape/application-landscape.md", "text": "Vendor support ends Dec 2027"}
+  ]
+}
