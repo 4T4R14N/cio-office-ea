@@ -11,7 +11,7 @@ flowchart TB
   as_self_service(["Customer self-service chat (orders, invoices)"])
   app_m365["SharePoint / M365"]
   app_llm["LLM + RAG index (Kestrel Azure tenant)"]
-  app_genai["GenAI customer assistant (vendor layer, stateless)"]
+  app_genai["Kestrel customer assistant (Azure AI Foundry orchestration)"]
   app_entra_ext["Entra External ID"]
   subgraph app_apim["API Management"]
     direction TB

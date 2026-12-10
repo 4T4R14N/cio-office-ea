@@ -1,6 +1,6 @@
 # ADR-0001: AI assistants access core systems only through managed, customer-scoped APIs
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-10
 - **Architecture domain:** Application, Security
 - **Deciders:** Architecture Review Board
@@ -27,6 +27,7 @@ Every AI assistant or agent, internal or vendor-hosted, reaches core systems **o
 - The first AI use case pays for the API foundation; later use cases reuse it.
 - Vendors consume our contracts, so switching vendor changes only the consumer.
 - Small extra latency, which the chat response budget must allow for.
+- Accepted at the [ARB return checkpoint of 21 January 2027](../reviews/2027-01-21-genai-customer-assistant-checkpoint.md): the pattern is built and proven for `getOrderStatus` and `getInvoice`; least privilege per operation behind API Management follows in condition B12.
 
 ## Principles
 Assessed against the [architecture principles](../principles/architecture-principles.md).

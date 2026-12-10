@@ -22,6 +22,26 @@ Input: `$ARGUMENTS` — a proposal in text, or a path to a file describing it.
    Every review needs a `Back at the ARB` date (YYYY-MM-DD, after the review date) with the reason.
    If the board made a significant architecture decision, also draft an ADR in `decisions/`; its
    Principles section links to the principles and cites them as P1, P2, ...
+   Add every new condition to `governance/condition-register.csv` (status Open).
    Add the proposal to the README table with the same return date, then run
    `python checks/check_repo.py` and fix anything it reports before committing.
 6. **Report.** In chat: the verdict in one line, the key conditions, notable dissent, and the file link.
+
+## Return checkpoint (Phase G)
+
+When the input is a checkpoint submission (`proposals/checkpoints/...`) for a reviewed initiative:
+
+1. Read the submission, the earlier review(s) and the initiative's rows in `governance/condition-register.csv`.
+2. Select the architects who own the open A-conditions (and any condition the submission changes).
+   Each assesses every condition in their area as Met, Not met, Not applicable or Superseded, with evidence.
+3. The `governance-lead` chairs: one verdict per condition, the compliance level now and with the
+   remaining conditions met, any restated or new conditions, and whether the Architecture Contract can
+   be signed (only when every A-condition is Met, Not applicable or Superseded).
+4. Record:
+   - a new review `reviews/YYYY-MM-DD-<title>-checkpoint.md` (ADM phase: Phase G), with only the new or
+     restated conditions in its Conditions section, and the next `Back at the ARB` date;
+   - the status, date and evidence of each assessed condition in the register, plus the new conditions;
+   - if signed, the contract in `contracts/YYYY-MM-DD-<title>.md` from `templates/architecture-contract.md`;
+   - any ADR the checkpoint decides, and status changes of existing ADRs;
+   - the README row: link the checkpoint review and show the next return date.
+5. Run `python checks/check_repo.py`, fix what it reports, and report in chat as above.

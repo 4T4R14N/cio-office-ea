@@ -20,9 +20,9 @@
 | **D. Technology Architecture** | Hosting, platforms, technology standards | [Application landscape (technology)](../landscape/application-landscape.md), [ArchiMate view 3](../archimate/views/03-technology-and-hosting.md), [Standards Information Base](../standards/standards-information-base.md) |
 | **E. Opportunities and Solutions** | Options analyses, build/buy/reuse, the first cut of work packages | Options conditions in [`reviews/`](../reviews/), [ADRs](../decisions/) |
 | **F. Migration Planning** | Transition Architectures and the Architecture Roadmap | [Roadmap](../roadmaps/strategic-it-roadmap-2027-2029.md), [ArchiMate view 7](../archimate/views/07-roadmap-plateaus.md) |
-| **G. Implementation Governance** | Architecture Compliance Reviews, Architecture Contracts, return checkpoints | [`reviews/`](../reviews/) (`Back at the ARB`), [contract template](../templates/architecture-contract.md) |
+| **G. Implementation Governance** | Architecture Compliance Reviews, Architecture Contracts, return checkpoints | [`reviews/`](../reviews/) (`Back at the ARB`), [`contracts/`](../contracts/), [checkpoint submissions](../proposals/checkpoints/), [contract template](../templates/architecture-contract.md) |
 | **H. Architecture Change Management** | Change requests to principles, standards and decisions; ADR lifecycle (Proposed → Accepted → Superseded) | [`decisions/`](../decisions/), [standards](../standards/standards-information-base.md) |
-| **Requirements Management** | Every board condition is an architecture requirement with an owner and a due date | Condition tables (A/B/C) in [`reviews/`](../reviews/) |
+| **Requirements Management** | Every board condition is an architecture requirement with an owner, a due date and a tracked status | Condition tables (A/B/C) in [`reviews/`](../reviews/), the [condition register](../governance/condition-register.csv) and its [weekly report](../governance/README.md) |
 
 ## 3. Architecture Board: terms of reference
 
@@ -80,7 +80,7 @@ The repository follows TOGAF's Architecture Repository structure:
 | Architecture Landscape | [`landscape/`](../landscape/), [`archimate/`](../archimate/), [`roadmaps/`](../roadmaps/) |
 | Standards Information Base | [`standards/`](../standards/), [`principles/`](../principles/) |
 | Reference Library | [`templates/`](../templates/) |
-| Governance Log | [`decisions/`](../decisions/) (decision log), [`reviews/`](../reviews/) (compliance assessments, dispensations, contracts) |
+| Governance Log | [`decisions/`](../decisions/) (decision log), [`reviews/`](../reviews/) (compliance assessments, dispensations), [`contracts/`](../contracts/) (Architecture Contracts), [`governance/`](../governance/) (condition status) |
 | Architecture Requirements Repository | [`proposals/`](../proposals/) and the condition tables in [`reviews/`](../reviews/) |
 | Solutions Landscape | Not kept here: solution building blocks belong to the delivery teams |
 

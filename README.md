@@ -88,19 +88,20 @@ The architecture is also an [ArchiMate model as code](archimate/). One Python fi
 
 | Proposal | Verdict | Decision | Back at the ARB |
 |---|---|---|---|
-| [GenAI customer assistant](proposals/genai-customer-assistant.md) | [Endorse with conditions](reviews/2026-12-10-genai-customer-assistant.md): the use case, not yet the vendor | [ADR-0001](decisions/ADR-0001-ai-access-to-core-systems-via-managed-apis.md) | 21 Jan 2027 |
+| [GenAI customer assistant](proposals/genai-customer-assistant.md) | [Endorse with conditions](reviews/2026-12-10-genai-customer-assistant.md): the use case, not yet the vendor. [Checkpoint 21 Jan 2027](reviews/2027-01-21-genai-customer-assistant-checkpoint.md): own assistant on Azure AI Foundry endorsed; [contract](contracts/2027-01-21-genai-customer-assistant.md) to be signed 29 Jan once six A-conditions close | [ADR-0001](decisions/ADR-0001-ai-access-to-core-systems-via-managed-apis.md) (Accepted), [ADR-0004](decisions/ADR-0004-azure-ai-foundry-for-customer-facing-genai-assistants.md) | 8 Apr 2027 (pilot gate) |
 | [Replace the WMS at the Tilburg DC](proposals/wms-tilburg-replacement.md) | [Endorse with conditions](reviews/2026-12-10-wms-tilburg-replacement.md): the replacement, not the proposed product | [ADR-0002](decisions/ADR-0002-one-wms-standard-for-distribution-centres.md) | 26 Feb 2027 |
 | [Customer Data Platform](proposals/customer-data-platform.md) | [Endorse with conditions](reviews/2026-12-10-customer-data-platform.md): the capability, not a CDP as master record | [ADR-0003](decisions/ADR-0003-enterprise-customer-master-and-consent.md) | 12 Mar 2027 |
 
 ## Decisions
 
-All three ADRs have the status *Proposed*. Together they set one line: reach core systems only through managed interfaces, use one standard platform per capability, and give core data one owner for the whole company.
+ADR-0001 was accepted at the GenAI checkpoint on 21 January 2027; the others are *Proposed*. Together they set one line: reach core systems only through managed interfaces, use one standard platform per capability, and give core data one owner for the whole company.
 
 | ADR | Decision |
 |---|---|
 | [ADR-0001](decisions/ADR-0001-ai-access-to-core-systems-via-managed-apis.md) | AI assistants reach core systems only through managed, customer-scoped APIs |
 | [ADR-0002](decisions/ADR-0002-one-wms-standard-for-distribution-centres.md) | One WMS standard for all distribution centres, integrated through Azure Integration Services |
 | [ADR-0003](decisions/ADR-0003-enterprise-customer-master-and-consent.md) | Customer master, identity resolution and consent are enterprise capabilities; any CDP is only an activation layer |
+| [ADR-0004](decisions/ADR-0004-azure-ai-foundry-for-customer-facing-genai-assistants.md) | Customer-facing GenAI assistants run on Azure AI Foundry in Kestrel's tenant (Proposed; accepted when A6 of the GenAI checkpoint closes) |
 
 ## Principles
 
@@ -133,7 +134,8 @@ proposals/                Proposals waiting for the ARB
 reviews/                  ARB outcomes (YYYY-MM-DD-title.md)
 decisions/                Architecture Decision Records (ADR-NNNN-title.md)
 templates/                ADR, ARB review and architecture brief templates
-checks/                   Repository checks, run by GitHub Actions on every change
+checks/                   Repository checks and the condition report, run by GitHub Actions
+governance/               Condition register: status of every ARB condition
 ```
 
 ## Extending the demo
@@ -141,5 +143,6 @@ checks/                   Repository checks, run by GitHub Actions on every chan
 - **New proposal:** copy [templates/request-for-architecture-work.md](templates/request-for-architecture-work.md) to [`proposals/`](proposals/), fill it in, then run `/arb` on it.
 - **Change the architecture model:** edit [archimate/model.py](archimate/model.py) and run `python archimate/generate.py` (see [archimate/README.md](archimate/README.md)).
 - **New decision:** copy [templates/adr.md](templates/adr.md) to `decisions/ADR-NNNN-title.md` with the next number.
+- **Track conditions:** the [condition register](governance/condition-register.csv) holds the status of every ARB condition. A weekly workflow reports what is overdue and keeps a GitHub issue up to date ([how it works](governance/README.md)).
 - **Before you commit:** run `python checks/check_repo.py`. GitHub runs the same [checks](checks/README.md) on every push and pull request: every ADR must cite and link the principles, every review needs a date when the proposal comes back to the board, and links, the README and the ArchiMate views must be up to date.
 - **Another organisation:** replace the files in `landscape/` and `roadmaps/`, and update the organisation section in [CLAUDE.md](CLAUDE.md). The architects and the ARB process don't depend on Kestrel. Keep it fictional.

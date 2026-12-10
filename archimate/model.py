@@ -116,8 +116,8 @@ el("do-customer", "DataObject", "Customer profile (4 separate copies)", State="c
 rel("Realization", "do-customer", "bo-customer")
 
 # --- Applications (target, from the ADRs) -----------------------------------
-el("app-genai", "ApplicationComponent", "GenAI customer assistant (vendor layer, stateless)",
-   State="target", Note="ADR-0001; vendor not yet chosen")
+el("app-genai", "ApplicationComponent", "Kestrel customer assistant (Azure AI Foundry orchestration)",
+   State="target", Note="ADR-0001 (Accepted), ADR-0004 (Proposed): own front end, stateless orchestration")
 el("app-llm", "ApplicationComponent", "LLM + RAG index (Kestrel Azure tenant)", Hosting="Azure",
    State="target", Note="Azure OpenAI and AI Search, EU Data Zone")
 el("as-customer-apis", "ApplicationService", "Customer-scoped APIs", State="target",

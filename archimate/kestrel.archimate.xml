@@ -904,13 +904,13 @@
       </properties>
     </element>
     <element identifier="id-app-genai" xsi:type="ApplicationComponent">
-      <name xml:lang="en">GenAI customer assistant (vendor layer, stateless)</name>
+      <name xml:lang="en">Kestrel customer assistant (Azure AI Foundry orchestration)</name>
       <properties>
         <property propertyDefinitionRef="pd-state">
           <value xml:lang="en">target</value>
         </property>
         <property propertyDefinitionRef="pd-note">
-          <value xml:lang="en">ADR-0001; vendor not yet chosen</value>
+          <value xml:lang="en">ADR-0001 (Accepted), ADR-0004 (Proposed): own front end, stateless orchestration</value>
         </property>
       </properties>
     </element>

@@ -65,6 +65,8 @@ Before answering, read the context that's relevant to the question:
 - `reviews/` — Architecture Review Board (ARB) outcomes
 - `templates/` — ADR, ARB review, Architecture Contract, Request for Architecture Work and architecture brief templates
 - `checks/` — repository checks, run by `.github/workflows/architecture-checks.yml`
+- `governance/` — the condition register (status of every ARB condition); only the board changes a status
+- `proposals/checkpoints/` — project submissions for ARB return checkpoints
 
 ## Commands
 

@@ -28,9 +28,12 @@ It needs Python 3.9 or later and no extra packages.
 | | **`Compliance level` gives a TOGAF level as submitted and with the conditions met**; a principle marked ❌ means *Non-conformant* as submitted; an endorsed initiative cannot stay *Non-conformant* | TOGAF Architecture Compliance Review |
 | | `Requested by` links to the proposal in `proposals/` | Every review traces to what was reviewed |
 | | It has the sections Summary, Conditions and Principle compliance | Same structure as [templates/arb-review.md](../templates/arb-review.md) |
+| **Condition register** | Every condition in a review is in [governance/condition-register.csv](../governance/condition-register.csv) and the other way round; every row has an owner, a valid status (Open, Met, Not applicable, Superseded) and, when closed, a status date and evidence | Conditions are tracked, not forgotten |
 | **Links** | Every relative link in a markdown file points to a file that exists (templates excepted) | No dead links after a rename |
-| **README** | Every proposal is in the proposals table, every review is linked there, and the table shows the same return date as the review | The overview matches the records |
+| **README** | Every proposal is in the proposals table, every review is linked there, and the table shows the return date of the newest review per proposal | The overview matches the records |
 | **ArchiMate** | The views and the Archi file match [`archimate/model.py`](../archimate/model.py) | The generated diagrams are never out of date |
+
+The weekly [condition report](../governance/README.md#weekly-report) is separate: it never blocks a commit.
 
 When the ArchiMate check fails, it has already regenerated the files: commit them.
 

@@ -62,7 +62,7 @@
 |---|---|---|
 | Entra ID for employees | Standard | Landscape |
 | Entra External ID for customers | Standard | Roadmap |
-| Azure AD B2C | Retire (move to Entra External ID) | Landscape |
+| Azure AD B2C | Retire (move to Entra External ID); dispensation D1 for the GenAI assistant's APIs until the cutover, at the latest 31 Dec 2027 | Landscape, [GenAI checkpoint](../reviews/2027-01-21-genai-customer-assistant-checkpoint.md) |
 | Microsoft Defender and Sentinel, managed SOC | Standard | Landscape |
 | Privileged access management (product open) | Standard (2027) | Roadmap (NIS2) |
 | Azure OpenAI and AI Search in Kestrel's tenant, EU Data Zone | Standard for GenAI | ADR-0001 |

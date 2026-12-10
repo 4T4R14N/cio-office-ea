@@ -1,0 +1,44 @@
+name: ARB condition tracking
+
+# Every Monday: report overdue and upcoming ARB conditions. Keeps one GitHub issue,
+# "Overdue ARB conditions", open and up to date while anything is overdue, and closes it
+# when nothing is.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the condition report
+        id: report
+        run: |
+          python checks/condition_report.py --out report.md | tail -1 >> "$GITHUB_OUTPUT"
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Update the overdue-conditions issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OVERDUE: ${{ steps.report.outputs.OVERDUE }}
+        run: |
+          title="Overdue ARB conditions"
+          number=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          if [ "$OVERDUE" -gt 0 ]; then
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file report.md
+              gh issue comment "$number" --body "Weekly update: $OVERDUE condition(s) overdue."
+            else
+              gh issue create --title "$title" --body-file report.md
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --comment "No ARB conditions are overdue any more."
+          fi

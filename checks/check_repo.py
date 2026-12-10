@@ -5,6 +5,7 @@
 Exits with 1 and lists every problem when a check fails. Standard library only.
 The rules are described in checks/README.md.
 """
+import csv
 import datetime as dt
 import os
 import re
@@ -13,6 +14,10 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PRINCIPLES_FILE = "principles/architecture-principles.md"
+REGISTER = "governance/condition-register.csv"
+REGISTER_COLUMNS = ["review", "id", "group", "title", "owner", "due_text", "due_date", "status", "status_date",
+                    "evidence"]
+STATUSES = ("Open", "Met", "Not applicable", "Superseded")
 VERDICTS = ("Endorse with conditions", "Do not endorse", "Endorse")
 ADR_SECTIONS = ("Context", "Decision", "Options considered", "Consequences", "Principles")
 REVIEW_SECTIONS = ("Summary", "Conditions", "Principle compliance")
@@ -231,14 +236,70 @@ def check_readme():
     for path in files("proposals"):
         if f"({path})" not in readme:
             fail("README.md", f"{path} is not listed in the proposals table")
+    latest = {}  # proposal -> newest review; only the newest review's return date must be in the README
+    for path in files("reviews", r"^\d.*\.md$"):
+        m = re.search(r"\(\.\./(proposals/[^)]+\.md)\)", field(read(path), "Requested by") or "")
+        if m:
+            latest[m.group(1)] = max(latest.get(m.group(1), path), path)
     for path in files("reviews", r"^\d.*\.md$"):
         back_date = iso_date(field(read(path), "Back at the ARB"))
         row = next((r for r in readme.splitlines() if f"({path})" in r), None)
         if row is None:
             fail("README.md", f"{path} is not linked from the proposals table")
-        elif back_date and f"{back_date.day} {back_date:%b %Y}" not in row:
+        elif path in latest.values() and back_date and f"{back_date.day} {back_date:%b %Y}" not in row:
             fail("README.md", f"the row for {path} must show its return date {back_date.day} {back_date:%b %Y}",
                  line_of(readme, f"({path})"))
+
+
+def review_conditions(path):
+    """Condition ids (A1, B2, ...) in the Conditions section of a review."""
+    body = section(read(path), "Conditions") or ""
+    return re.findall(r"^\| ([A-Z]\d+) \|", body, re.M)
+
+
+def check_conditions():
+    """The condition register tracks exactly the conditions in the reviews, with a valid status."""
+    if not os.path.exists(os.path.join(ROOT, REGISTER)):
+        fail(REGISTER, "the condition register is missing")
+        return
+    with open(os.path.join(ROOT, REGISTER), encoding="utf-8", newline="") as fh:
+        reader = csv.DictReader(fh)
+        if reader.fieldnames != REGISTER_COLUMNS:
+            fail(REGISTER, f"columns must be: {','.join(REGISTER_COLUMNS)}")
+            return
+        rows = list(reader)
+    in_reviews = {}
+    for path in files("reviews", r"^\d.*\.md$"):
+        stem = os.path.basename(path)[:-3]
+        for cid in review_conditions(path):
+            if (stem, cid) in in_reviews:
+                fail(path, f"condition {cid} appears twice")
+            in_reviews[(stem, cid)] = path
+    seen = set()
+    for n, r in enumerate(rows, 2):
+        key = (r["review"], r["id"])
+        where = f"{r['review']} {r['id']}"
+        if key in seen:
+            fail(REGISTER, f"{where} is listed twice", n)
+        seen.add(key)
+        if key not in in_reviews:
+            fail(REGISTER, f"{where} is not a condition in reviews/{r['review']}.md", n)
+        if r["group"] != r["id"][:1]:
+            fail(REGISTER, f"{where}: group must be {r['id'][:1]}", n)
+        if not r["owner"].strip():
+            fail(REGISTER, f"{where} has no owner", n)
+        if r["due_date"] and not iso_date(r["due_date"]):
+            fail(REGISTER, f"{where}: due_date must be YYYY-MM-DD or empty", n)
+        if r["status"] not in STATUSES:
+            fail(REGISTER, f"{where}: status must be one of {', '.join(STATUSES)}", n)
+        elif r["status"] != "Open":
+            if not iso_date(r["status_date"]):
+                fail(REGISTER, f"{where}: a {r['status']} condition needs a status_date (YYYY-MM-DD)", n)
+            if not r["evidence"].strip():
+                fail(REGISTER, f"{where}: a {r['status']} condition needs evidence (a link or a short note)", n)
+    for key, path in in_reviews.items():
+        if key not in seen:
+            fail(REGISTER, f"{key[0]} {key[1]} from {path} is missing from the register")
 
 
 def check_archimate():
@@ -261,7 +322,7 @@ def check_archimate():
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    for check in (check_principles, check_adrs, check_reviews, check_links, check_readme, check_archimate):
+    for check in (check_principles, check_adrs, check_reviews, check_links, check_readme, check_conditions, check_archimate):
         check()
     if not problems:
         print("All architecture checks passed.")
