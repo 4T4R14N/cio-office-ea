@@ -88,6 +88,10 @@ The architecture is also an [ArchiMate model as code](archimate/). One Python fi
 
 [`dashboard/generate.py`](dashboard/generate.py) builds a one-page CIO dashboard, [`dashboard/cio-dashboard.html`](dashboard/cio-dashboard.html), from the repository itself: the reviews, the condition register, contracts, ADRs, the Standards Information Base and the application landscape. It shows which initiatives have an Architecture Contract, every open condition on a timeline against the next board dates and the change freeze, what falls due in the next 30 days, decisions, dispensations and the application portfolio by TIME. The as-of date is the latest board date in `reviews/`; use `--date` for another day. GitHub shows HTML as source, so download the file and open it in a browser. A [published copy](https://claude.ai/artifact/2KVYt5ufxWkGgNWMQVdL4W) exists for the repository owner; it is private.
 
+[`dashboard/board_pack.py`](dashboard/board_pack.py) turns the same data into a six-slide **board pack**, [`dashboard/board-pack.html`](dashboard/board-pack.html): the overall status, where each initiative stands, what must close before each next board meeting, the next 30 days, who owns the open conditions, and decisions, dispensations and fixed dates. Each slide's title is its finding, worked out from the data. Page with the arrow keys; print it from a browser for a PDF with one slide per page.
+
+**Every Monday** the [condition-tracking workflow](.github/workflows/condition-tracking.yml) builds both pages as of that day (never earlier than the latest board date) and attaches them to the run as the artifact `cio-pack-YYYY-MM-DD`. The copies in the repository stay as of the latest board date, so the checks do not change with the calendar.
+
 ## Proposals and ARB outcomes
 
 | Proposal | Verdict | Decision | Back at the ARB |
@@ -134,7 +138,7 @@ standards/                Standards Information Base
 landscape/                Kestrel: organisation, capabilities, applications
 roadmaps/                 Strategic IT roadmap
 archimate/                ArchiMate model as code: model.py, generated views and Archi file
-dashboard/                One-page CIO dashboard, generated from the repository
+dashboard/                CIO dashboard and board pack, generated from the repository
 proposals/                Proposals waiting for the ARB
 reviews/                  ARB outcomes (YYYY-MM-DD-title.md)
 decisions/                Architecture Decision Records (ADR-NNNN-title.md)
@@ -149,5 +153,5 @@ governance/               Condition register: status of every ARB condition
 - **Change the architecture model:** edit [archimate/model.py](archimate/model.py) and run `python archimate/generate.py` (see [archimate/README.md](archimate/README.md)).
 - **New decision:** copy [templates/adr.md](templates/adr.md) to `decisions/ADR-NNNN-title.md` with the next number.
 - **Track conditions:** the [condition register](governance/condition-register.csv) holds the status of every ARB condition. A weekly workflow reports what is overdue and keeps a GitHub issue up to date ([how it works](governance/README.md)).
-- **Before you commit:** run `python checks/check_repo.py`. GitHub runs the same [checks](checks/README.md) on every push and pull request: every ADR must cite and link the principles, every review needs a date when the proposal comes back to the board, and links, the README, the ArchiMate views and the CIO dashboard must be up to date.
+- **Before you commit:** run `python checks/check_repo.py`. GitHub runs the same [checks](checks/README.md) on every push and pull request: every ADR must cite and link the principles, every review needs a date when the proposal comes back to the board, and links, the README, the ArchiMate views, the CIO dashboard and the board pack must be up to date.
 - **Another organisation:** replace the files in `landscape/` and `roadmaps/`, and update the organisation section in [CLAUDE.md](CLAUDE.md). The architects and the ARB process don't depend on Kestrel. Keep it fictional.

@@ -2,6 +2,7 @@
 
     python dashboard/generate.py                   # as of the latest board date in reviews/
     python dashboard/generate.py --date 2027-02-15 # as of another date (not committed)
+    python dashboard/generate.py --today           # as of today, never before the latest board date
 
 Reads reviews/, governance/condition-register.csv, contracts/, decisions/, standards/ and
 landscape/application-landscape.md, and writes dashboard/cio-dashboard.html: one self-contained
@@ -133,9 +134,23 @@ def load_time():
     return counts, names
 
 
-def build(as_of=None):
+def build(as_of=None, today=False):
+    """Collect everything both pages show. as_of defaults to the latest board date in reviews/;
+    with today=True it is today's date, but never earlier than that latest board date."""
     reviews = load_reviews()
-    as_of = as_of or max(r["date"] for r in reviews)
+    latest = max(r["date"] for r in reviews)
+    if today:
+        as_of = max(dt.date.today(), latest)
+        note = "The as-of date is today, or the latest board date if that is later."
+    elif as_of:
+        note = "The as-of date was chosen when the page was generated."
+    else:
+        as_of, note = latest, "The as-of date is the latest board date in the repository."
+    if as_of < min(r["date"] for r in reviews):
+        raise SystemExit(f"no board review on or before {as_of}")
+    if as_of < latest:
+        note += (" Reviews and condition statuses are shown as they stood on that date; ADRs, contracts' text,"
+                 " dispensations and the landscape as they stand in the repository now.")
     reviews = [r for r in reviews if r["date"] <= as_of]
     with open(os.path.join(ROOT, "governance", "condition-register.csv"), encoding="utf-8", newline="") as fh:
         register = [r for r in csv.DictReader(fh) if r["review"] in {x["name"] for x in reviews}]
@@ -176,7 +191,7 @@ def build(as_of=None):
     return {
         "as_of": as_of, "initiatives": initiatives, "register": register, "open": open_all,
         "overdue": overdue, "soon": soon, "adrs": adrs, "disp": load_dispensations(), "time": load_time()[0], "time_names": load_time()[1],
-        "next": nxt, "next_i": nxt_i,
+        "next": nxt, "next_i": nxt_i, "note": note,
     }
 
 
@@ -267,7 +282,7 @@ def render(d):
         "AS_OF": esc(day(d["as_of"])), "FINDING": esc(finding), "SUB": esc(sub), "KPIS": kpi_html,
         "ROWS": "".join(rows), "SOON": cond_rows(d["soon"]), "OVERDUE": cond_rows(d["overdue"]),
         "OVERDUE_N": str(late), "SOON_N": str(len(d["soon"])), "SOON_DAYS": str(SOON_DAYS),
-        "ADRS": adr_html, "DISP": disp_html, "TIME": time_html, "APPS": str(tot), "ELIM": esc(", ".join(d["time_names"].get("E", [])) or "none"), "DATA": data,
+        "NOTE": esc(d["note"]), "ADRS": adr_html, "DISP": disp_html, "TIME": time_html, "APPS": str(tot), "ELIM": esc(", ".join(d["time_names"].get("E", [])) or "none"), "DATA": data,
     }.items():
         page = page.replace("{{" + key + "}}", val)
     left = re.findall(r"\{\{[A-Z_]+\}\}", page)
@@ -279,9 +294,10 @@ def render(d):
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--date", help="as-of date, YYYY-MM-DD (default: the latest review date)")
+    p.add_argument("--today", action="store_true", help="as of today, never before the latest board date")
     p.add_argument("--out", default=OUT, help="output file")
     a = p.parse_args()
-    d = build(dt.date.fromisoformat(a.date) if a.date else None)
+    d = build(dt.date.fromisoformat(a.date) if a.date else None, a.today)
     with open(a.out, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(render(d))
     print(f"Dashboard as of {d['as_of']}: {len(d['initiatives'])} initiatives, {len(d['open'])} open conditions "

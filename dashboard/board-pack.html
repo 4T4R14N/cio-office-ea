@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!-- Template for dashboard/board_pack.py. Edit this file, then run: python dashboard/board_pack.py -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIO board pack</title>
+<meta name="claude:search" content="A short slide deck for the CIO of a fictional retailer, generated from an architecture repository: board status, what must close before each architecture board meeting, conditions due in the next 30 days, who owns them, and decisions and dispensations. Sixteen-by-nine slides in an engineering-datasheet style with a cobalt band, paged with arrow keys or buttons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* VOICE work: a board pack the CIO reads in five minutes, one finding per slide
+   IDEA the same engineering datasheet as the dashboard, cut into 16:9 sheets
+   PICTURE each slide's evidence drawn large: big figures, initiative cards, gates, owner bars
+   COLOUR white sheets on a cobalt desk, black ink, cobalt #1240e0 leads, pale #eef2ff zones, red only for overdue
+   TYPE Space Grotesk 600 for titles and figures + Inter for text
+   LAYOUT one slide fills the window at 16:9, sized in container units; under 700px slides stack as plain cards */
+:root{color-scheme:light dark;--desk:light-dark(#dfe5fb,#05070f);--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0f1a,#e8ecff);--mute:light-dark(#4a5470,#a3acc8);--line:light-dark(#d5dbef,#262d48);--zone:light-dark(#eef2ff,#121833);--co:light-dark(#1240e0,#5b7cff);--b2:light-dark(#9db0f5,#3a55c9);--bad:light-dark(#d1202a,#ff5a60)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--desk);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.deck{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:16px}
+.slide{width:min(100%,calc((100svh - 96px) * 16 / 9));aspect-ratio:16/9;background:var(--bg);container-type:inline-size;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding:2.6cqi 3.6cqi 1.6cqi;border-top:1cqi solid var(--co);box-shadow:0 1px 2px rgba(0,0,0,.15);overflow:hidden}
+.slide header,.slide footer{display:flex;justify-content:space-between;gap:16px;font-size:max(12px,1.15cqi);color:var(--mute)}
+.slide footer span:last-child{white-space:nowrap}
+.slide footer{border-top:1px solid var(--line);padding-top:.8cqi;margin-top:1.2cqi}
+h2,h3,.figs b,.big b,.when b,.bar b{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600}
+h2{font-size:3.3cqi;line-height:1.08;letter-spacing:-.02em;margin:1.4cqi 0 2cqi;text-wrap:balance;max-width:30ch}
+h3{font-size:max(14px,1.6cqi);margin:0 0 .6cqi;line-height:1.2}
+.body{font-size:max(13px,1.45cqi);min-height:0}
+.cover{background:#1240e0;color:#fff;border-top-color:#fff}
+.cover header,.cover footer{color:#d3dcff}.cover footer{border-color:#4d6fee}
+.cover h2{font-size:5cqi;max-width:22ch;margin-top:5cqi}
+.lead{font-size:max(15px,1.9cqi);margin:0 0 4cqi;color:#e4e9ff}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #4d6fee}
+.figs div{padding:1.6cqi 1.6cqi 0 0;display:grid}
+.figs div+div{padding-left:1.6cqi;border-left:1px solid #4d6fee}
+.figs b{font-size:6cqi;line-height:1}
+.figs span{font-size:max(13px,1.5cqi);font-weight:600}
+.figs .bad b{background:#d1202a;justify-self:start;padding:0 1cqi;border-radius:3px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:1.6cqi;height:100%}
+.card{background:var(--zone);border:1px solid var(--line);padding:1.6cqi;display:flex;flex-direction:column}
+.lvl{display:inline-block;align-self:flex-start;font-weight:600;font-size:max(12px,1.2cqi);padding:.1cqi .8cqi;border:1px solid currentColor;border-radius:3px;margin:0 0 1cqi}
+.lvl.non-conformant{color:var(--bad)}.lvl.compliant,.lvl.conformant{color:var(--co)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.3cqi 1cqi;margin:0;font-size:max(12.5px,1.3cqi)}
+dt{color:var(--mute)}dd{margin:0}
+.big{margin-top:auto;padding-top:1cqi;display:flex;align-items:baseline;gap:1cqi}
+.big b{font-size:5cqi;line-height:1;color:var(--co)}
+.gates{display:grid;gap:1.4cqi}
+.gate{display:grid;grid-template-columns:11cqi minmax(0,1fr);gap:2cqi;border-top:1px solid var(--line);padding-top:1.2cqi}
+.gate:first-child{border-top:0;padding-top:0}
+.when b{display:block;font-size:3cqi;line-height:1;color:var(--co)}
+.when span{color:var(--mute);font-size:max(12px,1.2cqi)}
+.why{margin:0 0 .4cqi;color:var(--mute)}
+ul{margin:0;padding:0;list-style:none}
+.gate li{display:inline}.gate li+li::before{content:" · ";color:var(--mute)}
+.more{color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:max(12.5px,1.3cqi)}
+th{text-align:left;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink);padding:.5cqi .8cqi}
+td{border-bottom:1px solid var(--line);padding:.55cqi .8cqi;vertical-align:top}
+.nw{white-space:nowrap;font-weight:600;color:var(--co)}
+tr.late .nw{color:var(--bad)}
+.bars{display:grid;gap:1cqi;max-width:80cqi}
+.bar{display:grid;grid-template-columns:24cqi minmax(0,1fr) 4cqi;align-items:center;gap:1.4cqi}
+.bar div{height:2.2cqi}.bar i{display:block;height:100%;background:var(--co);border-radius:2px}
+.bar b{font-size:2cqi;text-align:right}
+.three{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.4cqi}
+.three li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1cqi;padding:.6cqi 0;border-top:1px solid var(--line);font-size:max(12.5px,1.3cqi)}
+.three li:first-child{border-top:0}
+.st{font-size:max(11.5px,1.1cqi);font-weight:600;padding:0 .7cqi;border:1px solid var(--line);border-radius:3px;height:fit-content;white-space:nowrap}
+.st.accepted{background:var(--co);border-color:var(--co);color:#fff}.st.disp{border-color:var(--co);color:var(--co)}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;padding:6px 16px 12px;font-size:14px;color:var(--mute)}
+nav button{font:600 15px Inter,sans-serif;min-width:44px;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
+nav button:hover{border-color:var(--co)}nav button:focus-visible{outline:2px solid var(--co);outline-offset:2px}
+nav button:disabled{opacity:.4;cursor:default}
+nav small{flex-basis:100%;text-align:center;font-size:13px}
+nav span{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:700px),(max-height:420px){html,body{height:auto}body{overflow:visible;display:block}.deck{display:block;overflow:visible}.page{padding:12px}.slide{width:100%;aspect-ratio:auto;padding:16px;border-top-width:6px;display:block}.slide footer{margin-top:16px}h2,.cover h2{font-size:24px;margin:10px 0 14px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs b{font-size:34px}.figs div:nth-child(3){padding-left:0;border-left:0}.cards,.three{grid-template-columns:minmax(0,1fr);height:auto}.big b{font-size:32px}.gate{grid-template-columns:72px minmax(0,1fr)}.when b{font-size:20px}.bar{grid-template-columns:8.5em minmax(0,1fr) 2em}.bar div{height:12px}.bar b{font-size:16px}.lead{font-size:16px}table{display:block;overflow-x:auto}nav{display:none}}
+@media print{@page{size:13.333in 7.5in;margin:0}body{display:block;height:auto;overflow:visible;background:#fff}.deck{display:block;overflow:visible}.page{padding:0;break-after:page;height:7.5in}.slide{width:13.333in;box-shadow:none}nav{display:none}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck" tabindex="-1"><section class="slide cover" id="s1" aria-label="Slide 1 of 6"><header><span>Kestrel · Architecture board pack</span><span>As of 29 Jan 2027</span></header><h2>1 of 3 initiatives under an Architecture Contract; no condition overdue</h2><div class="body"><p class="lead">Next board moment: Replace the WMS at the Tilburg distribution centre, 26 Feb 2027.</p><div class="figs"><div class=""><b>1/3</b><span>contracts signed</span></div><div class=""><b>74</b><span>conditions open</span></div><div class=""><b>0</b><span>overdue</span></div><div class=""><b>18</b><span>due in 30 days</span></div></div></div><footer><span>Source: condition register, contracts, reviews</span><span>1 / 6</span></footer></section><section class="slide " id="s2" aria-label="Slide 2 of 6"><header><span>Kestrel · Architecture board pack</span><span>As of 29 Jan 2027</span></header><h2>GenAI assistant under contract; CDP (11) and WMS Tilburg (10) still have A-conditions open</h2><div class="body"><div class="cards"><article class="card"><h3>Customer Data Platform (CDP) for personalisation</h3><p class="lvl non-conformant">Non-conformant</p><dl><dt>Stage</dt><dd>Phase E, endorse with conditions</dd><dt>Contract</dt><dd>Not yet drafted</dd><dt>Conditions</dt><dd>25 open, 0 met</dd><dt>Next board</dt><dd>12 Mar 2027</dd></dl><div class="big"><b>11</b><span>A-conditions open</span></div></article><article class="card"><h3>GenAI customer service assistant</h3><p class="lvl compliant">Compliant</p><dl><dt>Stage</dt><dd>Phase G, endorse with conditions</dd><dt>Contract</dt><dd>Signed 29 Jan 2027</dd><dt>Conditions</dt><dd>29 open, 10 met</dd><dt>Next board</dt><dd>8 Apr 2027</dd></dl><div class="big"><b>0</b><span>A-conditions open</span></div></article><article class="card"><h3>Replace the WMS at the Tilburg distribution centre</h3><p class="lvl non-conformant">Non-conformant</p><dl><dt>Stage</dt><dd>Phase E, endorse with conditions</dd><dt>Contract</dt><dd>Not yet drafted</dd><dt>Conditions</dt><dd>20 open, 0 met</dd><dt>Next board</dt><dd>26 Feb 2027</dd></dl><div class="big"><b>10</b><span>A-conditions open</span></div></article></div></div><footer><span>Source: latest review per initiative, contracts/</span><span>2 / 6</span></footer></section><section class="slide " id="s3" aria-label="Slide 3 of 6"><header><span>Kestrel · Architecture board pack</span><span>As of 29 Jan 2027</span></header><h2>WMS Tilburg returns in 28 days with 10 conditions to close first</h2><div class="body"><div class="gates"><div class="gate"><div class="when"><b>26 Feb</b><span>in 28 days</span></div><div><h3>Replace the WMS at the Tilburg distribution centre</h3><p class="why">contract checkpoint: 10 conditions due by then, 10 of them A</p><ul><li><b>A1</b> Options analysis with fit-gap, recorded in ADR-0002</li><li><b>A2</b> 5-year TCO</li><li><b>A3</b> Rebuilt business case</li><li><b>A6</b> Integration design, signed off by the Integration architect</li><li class="more">and 6 more</li></ul></div></div><div class="gate"><div class="when"><b>12 Mar</b><span>in 42 days</span></div><div><h3>Customer Data Platform (CDP) for personalisation</h3><p class="why">contract checkpoint: 11 conditions due by then, 11 of them A</p><ul><li><b>A1</b> Options analysis, recorded in ADR-0003 before any vendor is chosen</li><li><b>A3</b> TIME decision for marketing automation and loyalty</li><li><b>A4</b> Business case in euros</li><li><b>A9</b> Phased delivery plan and capacity check</li><li class="more">and 7 more</li></ul></div></div><div class="gate"><div class="when"><b>8 Apr</b><span>in 69 days</span></div><div><h3>GenAI customer service assistant</h3><p class="why">pilot-gate review: 10 conditions due by then, 0 of them A</p><ul><li><b>B21</b> Partner access enforced and looked back on</li><li><b>B20</b> Run cost corrected</li><li><b>B12</b> Least privilege behind API Management</li><li><b>B17</b> Own the skills and the run</li><li class="more">and 6 more</li></ul></div></div></div></div><footer><span>Source: &#x27;Back at the ARB&#x27; in the latest reviews, condition register</span><span>3 / 6</span></footer></section><section class="slide " id="s4" aria-label="Slide 4 of 6"><header><span>Kestrel · Architecture board pack</span><span>As of 29 Jan 2027</span></header><h2>18 conditions fall due by 28 Feb 2027; none overdue</h2><div class="body"><table><thead><tr><th>Due</th><th>#</th><th>Condition</th><th>Initiative</th><th>Owner</th></tr></thead><tbody><tr class=""><td class="nw">29 Jan</td><td><b>A1</b></td><td>Options analysis with fit-gap, recorded in ADR-0002</td><td>WMS Tilburg</td><td>Application architect</td></tr><tr class=""><td class="nw">29 Jan</td><td><b>A2</b></td><td>5-year TCO</td><td>WMS Tilburg</td><td>FinOps</td></tr><tr class=""><td class="nw">12 Feb</td><td><b>A1</b></td><td>Options analysis, recorded in ADR-0003 before any vendor is chosen</td><td>CDP</td><td>Application architect</td></tr><tr class=""><td class="nw">12 Feb</td><td><b>A3</b></td><td>TIME decision for marketing automation and loyalty</td><td>CDP</td><td>Application architect</td></tr><tr class=""><td class="nw">12 Feb</td><td><b>B21</b></td><td>Partner access enforced and looked back on</td><td>GenAI assistant</td><td>CISO</td></tr><tr class=""><td class="nw">12 Feb</td><td><b>A3</b></td><td>Rebuilt business case</td><td>WMS Tilburg</td><td>Supply Chain Director</td></tr><tr class=""><td class="nw">12 Feb</td><td><b>A6</b></td><td>Integration design, signed off by the Integration architect</td><td>WMS Tilburg</td><td>Integration lead</td></tr><tr class=""><td class="nw">26 Feb</td><td><b>A10</b></td><td>Operating model (RACI)</td><td>CDP</td><td>CIO</td></tr><tr class=""><td class="nw">26 Feb</td><td><b>A11</b></td><td>Customer domain first in the 2027 data governance programme</td><td>CDP</td><td>Data governance lead</td></tr></tbody></table><p class="more">and 9 more in the condition register</p></div><footer><span>Source: condition register</span><span>4 / 6</span></footer></section><section class="slide " id="s5" aria-label="Slide 5 of 6"><header><span>Kestrel · Architecture board pack</span><span>As of 29 Jan 2027</span></header><h2>Integration lead owns the most open conditions: 10 of 74</h2><div class="body"><div class="bars"><div class="bar"><span>Integration lead</span><div><i style="width:100%"></i></div><b>10</b></div><div class="bar"><span>Platform team</span><div><i style="width:90%"></i></div><b>9</b></div><div class="bar"><span>Application architect</span><div><i style="width:60%"></i></div><b>6</b></div><div class="bar"><span>CISO</span><div><i style="width:60%"></i></div><b>6</b></div><div class="bar"><span>Supply Chain Director</span><div><i style="width:60%"></i></div><b>6</b></div><div class="bar"><span>CMO</span><div><i style="width:50%"></i></div><b>5</b></div><div class="bar"><span>DPO</span><div><i style="width:40%"></i></div><b>4</b></div><div class="bar"><span>Head of Customer Service</span><div><i style="width:40%"></i></div><b>4</b></div></div><p class="more">24 other conditions sit with 19 other owners.</p></div><footer><span>Source: condition register, first owner named per condition</span><span>5 / 6</span></footer></section><section class="slide " id="s6" aria-label="Slide 6 of 6"><header><span>Kestrel · Architecture board pack</span><span>As of 29 Jan 2027</span></header><h2>2 of 4 decisions accepted, 1 dispensation in force</h2><div class="body"><div class="three"><div><h3>Decisions (ADRs)</h3><ul><li><span class="st accepted">Accepted</span><span><b>ADR-0001</b> AI assistants access core systems only through managed, customer-scoped APIs</span></li><li><span class="st proposed">Proposed</span><span><b>ADR-0002</b> One WMS standard for all distribution centres, integrated through AIS</span></li><li><span class="st proposed">Proposed</span><span><b>ADR-0003</b> Customer master, identity resolution and consent are enterprise capabilities; any CDP is an activation layer</span></li><li><span class="st accepted">Accepted</span><span><b>ADR-0004</b> Azure AI Foundry in Kestrel&#x27;s tenant is the platform for customer-facing GenAI assistants</span></li></ul></div><div><h3>Dispensations</h3><ul><li><span class="st disp">D1</span><span><b>Azure AD B2C</b>: for the GenAI assistant&#x27;s APIs until the cutover, at the latest 31 Dec 2027</span></li></ul></div><div><h3>Fixed dates</h3><ul><li><span class="st">1 Nov 2027 – 6 Jan 2028</span><span>Peak and change freeze</span></li><li><span class="st">31 Dec 2027</span><span>WMS v9 support ends</span></li></ul></div></div></div><footer><span>Source: decisions/, Standards Information Base, landscape, reviews</span><span>6 / 6</span></footer></section></main>
+<nav aria-label="Slides"><button id="prev" type="button" aria-label="Previous slide">←</button><span id="count">1 / 6</span><button id="next" type="button" aria-label="Next slide">→</button><small>Generated from the <a href="https://github.com/4T4R14N/cio-office-ea/blob/main/">architecture repository</a> by python dashboard/board_pack.py. The as-of date is the latest board date in the repository. Fictional demo data.</small></nav>
+<script>
+{
+const deck = document.getElementById('deck'), count = document.getElementById('count');
+const prev = document.getElementById('prev'), next = document.getElementById('next');
+for (const s of [...deck.querySelectorAll('.slide')]) { const p = document.createElement('div'); p.className = 'page'; s.replaceWith(p); p.appendChild(s); }
+const pages = [...deck.querySelectorAll('.page')];
+let cur = 0;
+const go = i => { cur = Math.max(0, Math.min(pages.length - 1, i)); pages[cur].scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest', inline: 'center'}); };
+const update = () => {
+  const w = deck.clientWidth || 1;
+  cur = Math.round(deck.scrollLeft / w);
+  count.textContent = (cur + 1) + ' / ' + pages.length;
+  prev.disabled = cur === 0; next.disabled = cur === pages.length - 1;
+  const id = pages[cur].firstElementChild.id;
+  try { if (id && location.hash !== '#' + id) history.replaceState(null, '', '#' + id); } catch (e) {}
+};
+prev.addEventListener('click', () => go(cur - 1));
+next.addEventListener('click', () => go(cur + 1));
+deck.addEventListener('scroll', () => { clearTimeout(deck._t); deck._t = setTimeout(update, 80); });
+document.addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input,textarea,button,a')) { if (e.key === ' ' || e.key === 'Enter') return; }
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  if (e.key === 'Home') go(0);
+  if (e.key === 'End') go(pages.length - 1);
+});
+addEventListener('hashchange', () => { const i = pages.findIndex(p => '#' + p.firstElementChild.id === location.hash); if (i >= 0 && i !== cur) go(i); });
+const start = pages.findIndex(p => '#' + p.firstElementChild.id === location.hash);
+if (start > 0) requestAnimationFrame(() => { deck.scrollLeft = start * deck.clientWidth; update(); });
+else update();
+}
+</script>
+</body>
+</html>

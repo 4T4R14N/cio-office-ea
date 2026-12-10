@@ -32,7 +32,7 @@ It needs Python 3.9 or later and no extra packages.
 | **Links** | Every relative link in a markdown file points to a file that exists (templates excepted) | No dead links after a rename |
 | **README** | Every proposal is in the proposals table, every review is linked there, and the table shows the return date of the newest review per proposal | The overview matches the records |
 | **ArchiMate** | The views and the Archi file match [`archimate/model.py`](../archimate/model.py) | The generated diagrams are never out of date |
-| **Dashboard** | [`dashboard/cio-dashboard.html`](../dashboard/cio-dashboard.html) matches what [`dashboard/generate.py`](../dashboard/generate.py) builds from the repository | The CIO never sees an outdated board status |
+| **Dashboard** | [`dashboard/cio-dashboard.html`](../dashboard/cio-dashboard.html) and [`dashboard/board-pack.html`](../dashboard/board-pack.html) match what [`generate.py`](../dashboard/generate.py) and [`board_pack.py`](../dashboard/board_pack.py) build from the repository | The CIO never sees an outdated board status |
 
 The weekly [condition report](../governance/README.md#weekly-report) is separate: it never blocks a commit.
 

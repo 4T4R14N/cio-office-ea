@@ -2,7 +2,9 @@ name: ARB condition tracking
 
 # Every Monday: report overdue and upcoming ARB conditions. Keeps one GitHub issue,
 # "Overdue ARB conditions", open and up to date while anything is overdue, and closes it
-# when nothing is.
+# when nothing is. Also builds the CIO dashboard and the board pack as of today and attaches
+# them to the run as a downloadable artifact (the committed copies stay as of the latest
+# board date, so the repository checks do not change with the calendar).
 on:
   schedule:
     - cron: "0 6 * * 1"
@@ -25,6 +27,19 @@ jobs:
         run: |
           python checks/condition_report.py --out report.md | tail -1 >> "$GITHUB_OUTPUT"
           cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Build the CIO dashboard and board pack as of today
+        run: |
+          mkdir -p weekly
+          python dashboard/generate.py --today --out weekly/cio-dashboard.html
+          python dashboard/board_pack.py --today --out weekly/board-pack.html
+          echo "date=$(date -u +%F)" >> "$GITHUB_ENV"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "The CIO dashboard and board pack as of today are attached to this run as the artifact **cio-pack-$(date -u +%F)**." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cio-pack-${{ env.date }}
+          path: weekly/
+          retention-days: 90
       - name: Update the overdue-conditions issue
         env:
           GH_TOKEN: ${{ github.token }}

@@ -321,17 +321,19 @@ def check_archimate():
 
 
 def check_dashboard():
-    """The committed CIO dashboard matches what the repository generates."""
-    gen = os.path.join(ROOT, "dashboard", "generate.py")
-    out = os.path.join(ROOT, "dashboard", "cio-dashboard.html")
-    if not os.path.exists(gen):
-        return
-    before = read("dashboard/cio-dashboard.html") if os.path.exists(out) else None
-    result = subprocess.run([sys.executable, gen], capture_output=True, text=True)
-    if result.returncode:
-        fail("dashboard/generate.py", "generate.py failed: " + (result.stderr or result.stdout).strip())
-    elif before != read("dashboard/cio-dashboard.html"):
-        fail("dashboard/cio-dashboard.html", "the dashboard was out of date and has been regenerated; commit it")
+    """The committed CIO dashboard and board pack match what the repository generates."""
+    for script, output, what in (("generate.py", "cio-dashboard.html", "the dashboard"),
+                                 ("board_pack.py", "board-pack.html", "the board pack")):
+        gen = os.path.join(ROOT, "dashboard", script)
+        if not os.path.exists(gen):
+            continue
+        out = f"dashboard/{output}"
+        before = read(out) if os.path.exists(os.path.join(ROOT, out)) else None
+        result = subprocess.run([sys.executable, gen], capture_output=True, text=True)
+        if result.returncode:
+            fail(f"dashboard/{script}", f"{script} failed: " + (result.stderr or result.stdout).strip())
+        elif before != read(out):
+            fail(out, f"{what} was out of date and has been regenerated; commit it")
 
 
 def main():
