@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<!-- Template for dashboard/generate.py. Edit this file, then run: python dashboard/generate.py -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIO architecture dashboard</title>
+<meta name="claude:search" content="A one-page CIO dashboard of the enterprise architecture board for a fictional retailer, generated from an architecture repository. It shows which initiatives have an Architecture Contract, open and overdue board conditions on a timeline, decisions, dispensations and the application portfolio. Styled like an engineering datasheet with a cobalt title strip.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* VOICE work: a board pack page for the CIO, dense and exact
+   IDEA an engineering datasheet: one cobalt title strip, then a grid of exact panels
+   PICTURE the condition timeline: one lane per initiative, every open condition a mark at its due date, board dates and the freeze on the same axis
+   COLOUR white ground, black ink, cobalt #1240e0 leads, pale #eef2ff zones, red only for overdue; night #0a0d18
+   TYPE Space Grotesk 600 for figures and headings + Inter for text
+   LAYOUT strip with finding and KPIs; timeline full width; initiative table; three panels below. Phone: everything stacks, table becomes cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0f1a,#e8ecff);--mute:light-dark(#4a5470,#a3acc8);--line:light-dark(#d5dbef,#262d48);--zone:light-dark(#eef2ff,#121833);--co:light-dark(#1240e0,#5b7cff);--strip:#1240e0;--bad:light-dark(#d1202a,#ff5a60);--b2:light-dark(#9db0f5,#3a55c9);--grey:light-dark(#8a93ab,#6b7493)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--b2);text-underline-offset:2px}
+a:hover{color:var(--co)}
+h1,h2,.kpi b,.fig text.l{font-family:"Space Grotesk",Inter,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
+.strip{background:var(--strip);color:#fff;padding:22px 0 0}
+.strip .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:13.5px;color:#d3dcff}
+.strip h1{font-size:clamp(28px,3.6vw,44px);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:10px 0 6px;text-wrap:balance;max-width:24ch}
+.strip p{margin:0 0 20px;color:#e4e9ff;font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid #4d6fee}
+.kpi{padding:14px 16px 16px 0;display:grid;gap:1px}
+.kpi+.kpi{padding-left:16px;border-left:1px solid #4d6fee}
+.kpi b{font-size:clamp(28px,3vw,38px);font-weight:600;line-height:1.05;white-space:nowrap}
+.kpi span{font-weight:600;font-size:14px}
+.kpi small{font-size:13px;color:#c9d3ff}
+.kpi.bad b{color:#fff;background:#d1202a;justify-self:start;padding:0 8px;border-radius:3px}
+section{padding:26px 0 0}
+h2{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:0 0 2px}
+.lede{margin:0 0 12px;color:var(--mute);font-size:14px}
+.panel{background:var(--zone);border:1px solid var(--line);border-radius:4px;padding:14px 16px}
+.fig{position:relative;min-height:220px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--zone);stroke-width:4px}
+.fig text.m{fill:var(--mute)}
+.fig text.l{font-weight:600;font-size:14px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin-top:8px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:7px 9px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s}
+.tip b{display:block}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mute);padding:8px 10px;border-bottom:2px solid var(--ink);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td small,li small{display:block;color:var(--mute);font-size:13px}
+td.num{font-family:"Space Grotesk",sans-serif;font-size:20px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+th.num{text-align:right}
+.nw{white-space:nowrap}
+.lvl{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:3px;border:1px solid currentColor;white-space:nowrap}
+.lvl.non-conformant{color:var(--bad)}
+.lvl.compliant,.lvl.conformant{color:var(--co)}
+.prog{display:flex;height:8px;background:var(--line);border-radius:2px;overflow:hidden;min-width:110px;margin:6px 0 4px}
+.prog i{background:var(--co)}.prog i.x{background:var(--b2)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+li:first-child{border-top:0}
+li.empty,li.more{display:block;color:var(--mute)}
+summary{cursor:pointer;font-weight:600;color:var(--co);padding:6px 0;min-height:32px}
+summary:focus-visible,circle:focus-visible,a:focus-visible{outline:2px solid var(--co);outline-offset:2px}
+li.more li{color:var(--ink)}
+.due{font-family:"Space Grotesk",sans-serif;font-weight:600;white-space:nowrap;color:var(--co);min-width:4.2em}
+.due.late{color:var(--bad)}
+.st{font-size:12.5px;font-weight:600;padding:1px 7px;border-radius:3px;height:fit-content;white-space:nowrap;background:var(--bg);border:1px solid var(--line)}
+.st.accepted{background:var(--co);color:#fff;border-color:var(--co)}
+.st.disp{border-color:var(--co);color:var(--co)}
+h3{font-size:14px;font-weight:600;margin:16px 0 4px}
+h3:first-child{margin-top:0}
+.trow{display:grid;grid-template-columns:6.5em minmax(0,1fr) 2em;align-items:center;gap:10px;font-size:14px;padding:4px 0}
+.tbar{height:14px}.tbar i{display:block;height:100%;border-radius:2px}
+.tI{background:var(--co)}.tM{background:var(--b2)}.tT{background:var(--grey)}.tE{background:var(--bad)}
+.trow b{font-family:"Space Grotesk",sans-serif;text-align:right}
+footer{margin:28px 0 0;padding:16px 0 28px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+footer code{font-size:12.5px;overflow-wrap:anywhere}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0 3px 104px;display:flow-root}.stack td::before{content:attr(data-l);float:left;width:96px;margin-left:-104px;color:var(--mute);font-size:12.5px;font-family:Inter,sans-serif;font-weight:400}.stack td.num{text-align:left;font-size:16px}.fig text.l{font-size:13px}.kpi+.kpi{padding-left:0;border-left:0}.kpi{border-top:1px solid #4d6fee;padding-left:0}}
+@media(prefers-reduced-motion:reduce){.tip{transition:none}}
+</style>
+</head>
+<body>
+<header class="strip"><div class="wrap">
+<div class="top"><span>Kestrel Home &amp; Living · CIO office, Enterprise Architecture</span><span>Board status as of {{AS_OF}} · fictional demo</span></div>
+<h1>{{FINDING}}</h1>
+<p>{{SUB}}</p>
+<div class="kpis">{{KPIS}}</div>
+</div></header>
+<main class="wrap">
+<section id="timeline">
+<h2>When the open conditions fall due</h2>
+<p class="lede">Every open board condition with a date, one lane per initiative. Point at a mark for the condition and its owner.</p>
+<div class="panel"><div class="fig" id="fig"><svg id="chart" role="img" aria-label="Timeline of open conditions per initiative"></svg><div class="tip" id="tip"></div></div>
+<div class="key"><span><i style="background:var(--co)"></i>A: before contract or build</span><span><i style="border:2.5px solid var(--co)"></i>B: before pilot or go-live</span><span><i style="border:2.5px solid var(--grey)"></i>C: later</span><span><i style="background:var(--bad)"></i>overdue</span><span>◆ next board date</span></div></div>
+</section>
+<section id="initiatives">
+<h2>Initiatives under architecture governance</h2>
+<p class="lede">Latest board outcome per initiative. Compliance levels follow TOGAF; a contract is signed once every A-condition is closed.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Initiative</th><th>Stage and verdict</th><th>Compliance</th><th>Contract</th><th class="num">A open</th><th>Conditions</th><th>Next board</th></tr></thead><tbody>{{ROWS}}</tbody></table></div>
+</section>
+<section class="cols">
+<div class="panel" id="due"><h2>Due in {{SOON_DAYS}} days ({{SOON_N}})</h2><ul>{{SOON}}</ul><h3>Overdue ({{OVERDUE_N}})</h3><ul>{{OVERDUE}}</ul></div>
+<div class="panel" id="decisions"><h2>Decisions and dispensations</h2><ul>{{ADRS}}</ul><h3>Dispensations in force</h3><ul>{{DISP}}</ul></div>
+<div class="panel" id="portfolio"><h2>Application portfolio</h2><p class="lede">{{APPS}} applications by TIME classification</p>{{TIME}}<p class="lede" style="margin-top:12px">To eliminate: {{ELIM}}.</p></div>
+</section>
+<footer>Generated from the architecture repository by <code>python dashboard/generate.py</code>: reviews, the condition register, contracts, ADRs, the Standards Information Base and the application landscape. Kestrel Home &amp; Living is a fictional company; all data is demo data. The as-of date is the latest board date in the repository.</footer>
+</main>
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const fig = document.getElementById('fig'), s = document.getElementById('chart'), tip = document.getElementById('tip');
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const t = iso => { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = iso => { const d = new Date(t(iso)); return d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
+const asOf = t(D.asOf);
+const all = [asOf, ...D.dots.map(d => t(d.due)), ...D.lanes.filter(l => l.board).map(l => t(l.board))];
+const start = Math.min(...all) - 7 * 864e5;
+const endRaw = Math.max(...all) + 14 * 864e5;
+const end = Date.UTC(new Date(endRaw).getUTCFullYear(), new Date(endRaw).getUTCMonth() + 1, 1);
+let lastW = 0;
+const draw = () => {
+  const W = fig.clientWidth;
+  if (!W || W === lastW) return;
+  lastW = W;
+  const narrow = W < 560, L = narrow ? 0 : 190, R = 12, top = 34, r = narrow ? 5 : 6, gap = r * 2 + 3;
+  const x = v => L + (v - start) / (end - start) * (W - L - R);
+  let y = top, out = [], lanes = [];
+  for (const lane of D.lanes) {
+    const dots = D.dots.filter(d => d.lane === lane.slug).sort((a, b) => t(a.due) - t(b.due) || a.g.localeCompare(b.g));
+    // conditions due on the same day form a small grid; grids that would touch move down
+    const byDay = new Map();
+    for (const d of dots) { if (!byDay.has(d.due)) byDay.set(d.due, []); byDay.get(d.due).push(d); }
+    const boxes = [];
+    for (const [due, ds] of byDay) {
+      const cols = Math.ceil(Math.sqrt(ds.length)), nrows = Math.ceil(ds.length / cols);
+      const cx = x(t(due)), w = cols * gap, bh = nrows * gap;
+      const x0 = cx - w / 2, x1 = cx + w / 2;
+      let oy = 0;
+      for (let moved = true; moved;) {
+        moved = false;
+        for (const b of boxes) if (x0 < b.x1 + 2 && x1 > b.x0 - 2 && oy < b.y1 && oy + bh > b.y0) { oy = b.y1; moved = true; }
+      }
+      boxes.push({x0, x1, y0: oy, y1: oy + bh});
+      ds.forEach((d, j) => { d.px = x0 + gap / 2 + (j % cols) * gap; d.oy = oy + Math.floor(j / cols) * gap; });
+    }
+    const depth = Math.max(0, ...boxes.map(b => b.y1));
+    const head = narrow ? 22 : 0;
+    const h = Math.max(depth, narrow ? gap : 3 * 17) + 26 + head;
+    lanes.push({lane, dots, y, h, head});
+    y += h;
+  }
+  const H = y + 40;
+  fig.style.height = H + 'px';
+  const ax = x(asOf);
+  // month grid and labels
+  for (let d = new Date(start); d.getTime() <= end; d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1))) {
+    const m = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1);
+    if (m < start) continue;
+    const px = x(m), jan = d.getUTCMonth() === 0;
+    out.push(`<line x1="${px}" x2="${px}" y1="${top - 8}" y2="${H}" stroke="var(--line)" stroke-width="${jan ? 1.5 : 1}"/>`);
+    const span = (W - L - R) / ((end - start) / (30.4 * 864e5)), every = span < 22 ? 3 : span < 40 ? 2 : 1;
+    if (d.getUTCMonth() % every === 0 && px - ax > 26) out.push(`<text class="m" x="${px + 3}" y="${top - 12}">${jan ? d.getUTCFullYear() : MON[d.getUTCMonth()]}</text>`);
+  }
+  for (const e of D.events) {
+    if (e.kind === 'band') {
+      const a = Math.max(x(t(e.from)), L), b = Math.min(x(t(e.to)), W - R);
+      if (b > a) out.push(`<rect x="${a}" y="${top - 6}" width="${b - a}" height="${H - top + 6}" fill="var(--b2)" opacity=".22"/><text class="m" x="${a + 4}" y="${H - 22}">${esc(narrow ? 'Freeze' : e.label)}</text>`);
+    } else {
+      const px = x(t(e.at));
+      if (px > L && px < W - R) out.push(`<line x1="${px}" x2="${px}" y1="${top - 6}" y2="${H - 16}" stroke="var(--ink)" stroke-dasharray="4 3"/><text class="m" x="${px - 4}" y="${H - 6}" text-anchor="end">${esc(narrow ? 'WMS v9 ends' : e.label)}</text>`);
+    }
+  }
+  out.push(`<line x1="${ax}" x2="${ax}" y1="${top - 8}" y2="${H}" stroke="var(--co)" stroke-width="2"/><text x="${ax + 4}" y="${top - 24}" style="font-weight:600;fill:var(--co)">${narrow ? '' : 'As of '}${esc(fmt(D.asOf).slice(0, -5))}</text>`);
+  for (const {lane, dots, y: ly, h, head} of lanes) {
+    out.push(`<line x1="0" x2="${W}" y1="${ly + h}" y2="${ly + h}" stroke="var(--line)"/>`);
+    const words = lane.title.split(' '), lines = [];
+    for (const w of words) { const l = lines.length - 1; if (l >= 0 && (lines[l] + ' ' + w).length <= 22) lines[l] += ' ' + w; else lines.push(w); }
+    if (narrow) out.push(`<text class="l" x="0" y="${ly + 18}">${esc(lane.title)}</text>`);
+    else lines.slice(0, 3).forEach((ln, i) => out.push(`<text class="l" x="0" y="${ly + 20 + i * 17}">${esc(ln)}</text>`));
+    if (lane.board) {
+      const bx = x(t(lane.board)), by = ly + head + 10;
+      out.push(`<path d="M${bx} ${by - 7}l7 7-7 7-7-7z" fill="var(--ink)" data-i="b:${esc(lane.slug)}"/>`);
+    }
+    dots.forEach((d, i) => {
+      const cy = ly + head + 22 + d.oy + r;
+      const col = d.late ? 'var(--bad)' : d.g === 'C' ? 'var(--grey)' : 'var(--co)';
+      const fill = d.late || d.g === 'A' ? col : 'var(--zone)';
+      out.push(`<circle cx="${d.px}" cy="${cy}" r="${r}" fill="${fill}" stroke="${col}" stroke-width="2.5" data-i="${esc(lane.slug)}:${i}" tabindex="0"/>`);
+    });
+  }
+  s.innerHTML = out.join('');
+  fig._lanes = lanes;
+};
+const show = (ev, el) => {
+  const id = el.getAttribute('data-i'); if (!id) return;
+  let html;
+  if (id.startsWith('b:')) { const l = D.lanes.find(l => l.slug === id.slice(2)); html = `<b>Next board: ${esc(fmt(l.board))}</b>${esc(l.boardWhy)}`; }
+  else { const [slug, i] = id.split(':'); const d = fig._lanes.find(x => x.lane.slug === slug).dots[+i];
+    html = `<b>${esc(d.id)} · due ${esc(fmt(d.due))}${d.late ? ' · overdue' : ''}</b>${esc(d.t)}<br><span style="opacity:.75">${esc(d.o)}</span>`; }
+  tip.innerHTML = html;
+  const fr = fig.getBoundingClientRect(), er = el.getBoundingClientRect();
+  const left = Math.min(Math.max(er.left - fr.left - 20, 0), fr.width - tip.offsetWidth);
+  const above = er.top - fr.top - tip.offsetHeight - 10;
+  tip.style.left = left + 'px'; tip.style.top = (above > 0 ? above : er.bottom - fr.top + 10) + 'px'; tip.style.opacity = 1;
+};
+const hide = () => { tip.style.opacity = 0; };
+s.addEventListener('pointerover', e => show(e, e.target));
+s.addEventListener('pointerout', hide);
+s.addEventListener('focusin', e => show(e, e.target));
+s.addEventListener('focusout', hide);
+const figObserver = new ResizeObserver(draw);
+figObserver.observe(fig);
+draw();
+const labelObserver = new MutationObserver(() => {
+  for (const c of document.querySelectorAll('.stack td:not([data-l])')) { let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan; c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || ''; }
+});
+labelObserver.observe(document.body, {childList: true, subtree: true});
+for (const c of document.querySelectorAll('.stack td')) { let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan; c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || ''; }
+}
+</script>
+</body>
+</html>

@@ -320,9 +320,23 @@ def check_archimate():
              + ", ".join(changed))
 
 
+def check_dashboard():
+    """The committed CIO dashboard matches what the repository generates."""
+    gen = os.path.join(ROOT, "dashboard", "generate.py")
+    out = os.path.join(ROOT, "dashboard", "cio-dashboard.html")
+    if not os.path.exists(gen):
+        return
+    before = read("dashboard/cio-dashboard.html") if os.path.exists(out) else None
+    result = subprocess.run([sys.executable, gen], capture_output=True, text=True)
+    if result.returncode:
+        fail("dashboard/generate.py", "generate.py failed: " + (result.stderr or result.stdout).strip())
+    elif before != read("dashboard/cio-dashboard.html"):
+        fail("dashboard/cio-dashboard.html", "the dashboard was out of date and has been regenerated; commit it")
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    for check in (check_principles, check_adrs, check_reviews, check_links, check_readme, check_conditions, check_archimate):
+    for check in (check_principles, check_adrs, check_reviews, check_links, check_readme, check_conditions, check_archimate, check_dashboard):
         check()
     if not problems:
         print("All architecture checks passed.")

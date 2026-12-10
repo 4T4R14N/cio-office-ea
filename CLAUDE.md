@@ -61,6 +61,9 @@ Before answering, read the context that's relevant to the question:
 - `archimate/` — ArchiMate model as code: edit `model.py`, then run `python archimate/generate.py`;
   never edit `views/` or `kestrel.archimate.xml` by hand. When an ADR changes the target state,
   update the model and its target view in the same change.
+- `dashboard/` — the one-page CIO dashboard: edit `template.html` or `generate.py`, then run
+  `python dashboard/generate.py`; never edit `cio-dashboard.html` by hand. Regenerate it whenever
+  reviews, the condition register, contracts or ADRs change.
 - `proposals/` — proposals submitted to the ARB
 - `reviews/` — Architecture Review Board (ARB) outcomes
 - `templates/` — ADR, ARB review, Architecture Contract, Request for Architecture Work and architecture brief templates
