@@ -1,30 +1,123 @@
 # CIO Office: Enterprise Architecture team
 
-A Claude Code workspace that works as the EA team of a CIO office. I created this to see how GenAI could support me in my work as an Enterprise Architect. Everything in this repository is fictional and any resemblance with a real company is incidental.
+A [Claude Code](https://claude.com/claude-code) workspace that works as the Enterprise Architecture (EA) team of a CIO office. Claude acts as the **Chief Enterprise Architect**. It sends each question to the specialist architects it needs (each one is a subagent) and combines their input into one answer a CIO can decide on. The architects can also sit together as an **Architecture Review Board (ARB)** to review a proposal.
 
-Each architect is a subagent, and they review proposals together as an Architecture Review Board.
+I created this to see how GenAI could support me in my work as an Enterprise Architect.
 
-- **Team and way of working:** [CLAUDE.md](CLAUDE.md)
-- **Architects:** [.claude/agents/](.claude/agents/), nine specialist roles
-- **Architecture Review Board:** run `/arb <proposal or file>` ([skill](.claude/skills/arb/SKILL.md))
-- **Principles:** [principles/](principles/)
-- **Decisions (ADRs):** [decisions/](decisions/)
-- **ARB outcomes:** [reviews/](reviews/)
-- **Templates:** [templates/](templates/)
+> **Demo only.** Everything in this repository is fictional and any resemblance with a real company is incidental. The team works for *Kestrel Home & Living*, a made-up retailer; its people, figures, systems and proposals are all invented. Do not add real company data to this repository.
 
-## Demo organisation: Kestrel Home & Living (fictional)
-The team works for a fictional omnichannel retailer of home furnishings (NL/BE/DE, €1.1bn revenue). It has a strategy, a capability map, an application landscape and a roadmap:
-- [Organisation profile and strategy](landscape/organisation-profile.md)
-- [Capability map](landscape/capability-map.md)
-- [Application landscape](landscape/application-landscape.md)
-- [IT roadmap 2027–2029](roadmaps/strategic-it-roadmap-2027-2029.md)
+## Quick start
 
-## Proposals for the ARB
-| Proposal | Status |
+1. Install [Claude Code](https://claude.com/claude-code) and clone this repository.
+2. Open the folder in Claude Code. [CLAUDE.md](CLAUDE.md) loads by itself and sets up the team.
+3. Ask an architecture question, or run a review:
+
+```text
+/arb proposals/customer-data-platform.md
+```
+
+Example questions:
+
+- *"Should we move the Duisburg DC onto the same WMS as Tilburg? What does that mean for the roadmap?"*
+- *"Which capabilities in the capability map are the biggest risk for the One Kestrel strategy?"*
+- *"Draft an ADR for event-driven stock updates between the OMS and the stores."*
+- *"Ask the security and AI architects whether we can use a public LLM for product descriptions."*
+
+## The team
+
+| Architect | Ask them about |
 |---|---|
-| [GenAI customer assistant](proposals/genai-customer-assistant.md) | Reviewed: [ARB outcome](reviews/2026-12-10-genai-customer-assistant.md), [ADR-0001](decisions/ADR-0001-ai-access-to-core-systems-via-managed-apis.md) |
-| [Replace the WMS at the Tilburg DC](proposals/wms-tilburg-replacement.md) | Reviewed: [ARB outcome](reviews/2026-12-10-wms-tilburg-replacement.md), [ADR-0002](decisions/ADR-0002-one-wms-standard-for-distribution-centres.md); back at the ARB on 26 Feb 2027 |
-| [Customer Data Platform](proposals/customer-data-platform.md) | Reviewed: [ARB outcome](reviews/2026-12-10-customer-data-platform.md), [ADR-0003](decisions/ADR-0003-enterprise-customer-master-and-consent.md); back at the ARB on 12 Mar 2027 |
+| [Business](.claude/agents/business-architect.md) | Capabilities, value streams, operating model, business cases |
+| [Information & Data](.claude/agents/data-architect.md) | Data ownership, master data, data quality, analytics, GDPR by design |
+| [Application](.claude/agents/application-architect.md) | Application landscape, rationalisation, build/buy/reuse, vendor choice |
+| [Integration](.claude/agents/integration-architect.md) | APIs, events, integration patterns, partner data exchange |
+| [Technology & Cloud](.claude/agents/technology-architect.md) | Hosting, cloud, platforms, resilience, run cost |
+| [Security](.claude/agents/security-architect.md) | Security by design, IAM, zero trust, NIS2, DORA, ISO 27001 |
+| [AI & Innovation](.claude/agents/ai-architect.md) | AI and GenAI use cases, EU AI Act, emerging technology |
+| [Solution](.claude/agents/solution-architect.md) | Turning enterprise direction into a design a project can deliver |
+| [Governance Lead](.claude/agents/governance-lead.md) | Principles, standards, the ARB process, roadmaps; chairs every ARB |
 
-## Usage
-Open this folder in Claude Code and ask an architecture question, or run `/arb` on a proposal.
+Every architect answers in the same shape: assessment, recommendation, risks and trade-offs, open questions, and a verdict (*Endorse*, *Endorse with conditions* or *Do not endorse*).
+
+## How an ARB review works
+
+The [`/arb` skill](.claude/skills/arb/SKILL.md) runs these steps:
+
+1. **Intake.** Read the proposal, the principles and the relevant Kestrel context.
+2. **Select reviewers.** Pick only the architects the proposal touches, usually 3 to 6.
+3. **Review in parallel.** Each architect reviews on their own and gives a verdict.
+4. **Chair.** The Governance Lead settles disagreements and gives one board verdict.
+5. **Record.** The outcome goes to [`reviews/`](reviews/) and any decision becomes an ADR in [`decisions/`](decisions/).
+
+**How to read an outcome.** Each review starts with the verdict and the reasons for it. Then come the conditions, grouped by when they must be met:
+
+| Group | Must be met |
+|---|---|
+| **A** | Before a contract is signed or the work starts |
+| **B** | Before go-live |
+| **C** | Later, for example before a next phase |
+
+Each review also has a check against every principle and a date when the proposal comes back to the board.
+
+## Demo organisation: Kestrel Home & Living
+
+Kestrel is a fictional omnichannel home-furnishings retailer in the Netherlands, Belgium and Germany: 68 stores, two distribution centres, €1.1bn revenue. Its strategy for 2027–2029 is called *One Kestrel*.
+
+- [Organisation profile and strategy](landscape/organisation-profile.md): KPIs, IT organisation, constraints
+- [Capability map](landscape/capability-map.md): capabilities and where the gaps are
+- [Application landscape](landscape/application-landscape.md): applications, integration, technology
+- [IT roadmap 2027–2029](roadmaps/strategic-it-roadmap-2027-2029.md): roadmap and hard deadlines
+
+## Proposals and ARB outcomes
+
+| Proposal | Verdict | Decision | Back at the ARB |
+|---|---|---|---|
+| [GenAI customer assistant](proposals/genai-customer-assistant.md) | [Endorse with conditions](reviews/2026-12-10-genai-customer-assistant.md): the use case, not yet the vendor | [ADR-0001](decisions/ADR-0001-ai-access-to-core-systems-via-managed-apis.md) | — |
+| [Replace the WMS at the Tilburg DC](proposals/wms-tilburg-replacement.md) | [Endorse with conditions](reviews/2026-12-10-wms-tilburg-replacement.md): the replacement, not the proposed product | [ADR-0002](decisions/ADR-0002-one-wms-standard-for-distribution-centres.md) | 26 Feb 2027 |
+| [Customer Data Platform](proposals/customer-data-platform.md) | [Endorse with conditions](reviews/2026-12-10-customer-data-platform.md): the capability, not a CDP as master record | [ADR-0003](decisions/ADR-0003-enterprise-customer-master-and-consent.md) | 12 Mar 2027 |
+
+## Decisions
+
+All three ADRs have the status *Proposed*. Together they set one line: reach core systems only through managed interfaces, use one standard platform per capability, and give core data one owner for the whole company.
+
+| ADR | Decision |
+|---|---|
+| [ADR-0001](decisions/ADR-0001-ai-access-to-core-systems-via-managed-apis.md) | AI assistants reach core systems only through managed, customer-scoped APIs |
+| [ADR-0002](decisions/ADR-0002-one-wms-standard-for-distribution-centres.md) | One WMS standard for all distribution centres, integrated through Azure Integration Services |
+| [ADR-0003](decisions/ADR-0003-enterprise-customer-master-and-consent.md) | Customer master, identity resolution and consent are enterprise capabilities; any CDP is only an activation layer |
+
+## Principles
+
+The team's baseline is ten [architecture principles](principles/architecture-principles.md):
+
+1. Business value first
+2. Reuse before buy before build
+3. Data is an owned asset
+4. Secure and private by design
+5. Loosely coupled via standard interfaces
+6. Cloud-smart, with an exit
+7. Standardise the platform
+8. Responsible AI
+9. Design for operations
+10. Decisions are recorded
+
+## Repository layout
+
+```text
+CLAUDE.md                 Team charter: roles, routing, way of working
+.claude/agents/           The nine architect subagents
+.claude/skills/arb/       The /arb review skill
+principles/               Architecture principles
+landscape/                Kestrel: organisation, capabilities, applications
+roadmaps/                 Strategic IT roadmap
+proposals/                Proposals waiting for the ARB
+reviews/                  ARB outcomes (YYYY-MM-DD-title.md)
+decisions/                Architecture Decision Records (ADR-NNNN-title.md)
+templates/                ADR, ARB review and architecture brief templates
+```
+
+## Extending the demo
+
+- **New proposal:** add a markdown file to [`proposals/`](proposals/). Use [templates/architecture-brief.md](templates/architecture-brief.md) as a starting point, then run `/arb` on it.
+- **New decision:** copy [templates/adr.md](templates/adr.md) to `decisions/ADR-NNNN-title.md` with the next number.
+- **Another organisation:** replace the files in `landscape/` and `roadmaps/`, and update the organisation section in [CLAUDE.md](CLAUDE.md). The architects and the ARB process don't depend on Kestrel. Keep it fictional.
