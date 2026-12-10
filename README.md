@@ -1,6 +1,8 @@
 # CIO Office: Enterprise Architecture team
 
-A Claude Code workspace that works as the EA team of a CIO office. Each architect is a subagent, and they review proposals together as an Architecture Review Board.
+A Claude Code workspace that works as the EA team of a CIO office. I created this to see how GenAI could support me in my work as an Enterprise Architect. Everything in this repository is fictional and any resemblance with a real company is incidental.
+
+Each architect is a subagent, and they review proposals together as an Architecture Review Board.
 
 - **Team and way of working:** [CLAUDE.md](CLAUDE.md)
 - **Architects:** [.claude/agents/](.claude/agents/), nine specialist roles
