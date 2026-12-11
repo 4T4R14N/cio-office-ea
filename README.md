@@ -22,6 +22,8 @@ flowchart TD
 
 *How it works: a question goes to the Chief Enterprise Architect, who asks the specialist architects it needs at the same time. A question gets one combined answer; a proposal goes to the Architecture Review Board, whose verdict, conditions and contract end up in the condition register and from there in the [CIO dashboard](https://4t4r14n.github.io/cio-office-ea/). A person, the Head of Enterprise Architecture, decides at three gates: who reviews, how each disagreement between the architects is settled, and whether the outcome is approved. Automatic checks keep it all consistent and refuse a decision that names no person.*
 
+> **See a person in charge.** A project said it met all ten conditions and [asked the board to sign that day](proposals/checkpoints/wms-tilburg-2027-02-26.md). Seven AI architects [independently advised against it](reviews/working-papers/2027-02-26-wms-tilburg-checkpoint/README.md), and a person [made the decision](reviews/2027-02-26-wms-tilburg-replacement-checkpoint.md), then [merged it](https://github.com/4T4R14N/cio-office-ea/pull/1).
+
 > **Demo only.** Everything in this repository is fictional and any resemblance with a real company is incidental. The team works for *Kestrel Home & Living*, a made-up retailer; its people, figures, systems and proposals are all invented. Do not add real company data to this repository.
 
 <details>
@@ -29,7 +31,7 @@ flowchart TD
 
 You don't need an account. GitHub is a website where people keep files and every change to them. This page is the front page of one such collection, a *repository*. Click a link below to open a document; it opens as a formatted page you can read like any web page. Use your browser's **Back** button to return here. The list of folders and files above this text is the whole repository; you can ignore it for the tour.
 
-Every document in this tour was written by AI agents in Claude Code, each in the role of an architect. The tour follows **one of the four initiatives in this repository** from idea to signed agreement: a **GenAI assistant** that answers customers' questions about orders and invoices. The others are listed under [Proposals and ARB outcomes](#proposals-and-arb-outcomes).
+Every document in this tour was written by AI agents in Claude Code, each in the role of an architect. The tour mainly follows **one of the four initiatives in this repository** from idea to signed agreement: a **GenAI assistant** that answers customers' questions about orders and invoices. The others are listed under [Proposals and ARB outcomes](#proposals-and-arb-outcomes).
 
 1. **The idea.** Customer Service asks for an AI assistant bought from a vendor. [Read the proposal](proposals/genai-customer-assistant.md) (2 minutes).
 2. **The board's first review.** Seven architects review the proposal at the same time; the chair turns their views into one verdict: *yes to the idea, not yet to the vendor*, with conditions. [Read the review of 10 December 2026](reviews/2026-12-10-genai-customer-assistant.md). Look for the *Dissent and trade-offs* section, where the architects disagree, the chair proposes a ruling and the Head of Enterprise Architecture decides.
@@ -37,6 +39,7 @@ Every document in this tour was written by AI agents in Claude Code, each in the
 4. **The decision is recorded.** Why Kestrel builds on Microsoft's AI platform in its own cloud, and why the cheaper option lost. [Read ADR-0004](decisions/ADR-0004-azure-ai-foundry-for-customer-facing-genai-assistants.md), an *Architecture Decision Record*.
 5. **The agreement is signed.** The architects check the project's evidence; the chair signs the *Architecture Contract*, the agreement on what will be built and which conditions remain. [Read the written procedure of 29 January 2027](reviews/2027-01-29-genai-customer-assistant-written-procedure.md), then [the signed contract](contracts/2027-01-21-genai-customer-assistant.md).
 6. **The CIO's view.** All of this rolls up into a [one-page CIO dashboard](https://4t4r14n.github.io/cio-office-ea/) and a [six-slide board pack](https://4t4r14n.github.io/cio-office-ea/board-pack.html), generated from the files you just read. Both open as normal web pages; in the board pack, use the arrow keys or the buttons to move between slides.
+7. **A person decides.** The last stop follows another initiative: a new warehouse system. It is the first review in which a person decided at every step. See [what the architects advised and what was decided](reviews/working-papers/2027-02-26-wms-tilburg-checkpoint/README.md), then [the board's outcome of 26 February 2027](reviews/2027-02-26-wms-tilburg-replacement-checkpoint.md).
 
 **Along the way:**
 
@@ -92,7 +95,7 @@ The [`/arb` skill](.claude/skills/arb/SKILL.md) runs these steps. **Agents prepa
 6. **Record, as a draft.** The review, conditions, any ADR and the dashboard update go to a branch and a pull request, with `Decided by: pending`.
 7. 🧑 **Gate 3: sign-off.** You read the pull request and approve or send it back. Your approval fills in `Decided by`; **you merge, Claude never does.** Only then does the outcome count and show on the dashboard.
 
-The checks refuse a review, accepted ADR or signed contract on `main` that names no person as decider, or names an agent. Decisions recorded before these gates existed say they were approved as drafted. The rules are in [section 9 of the tailored framework](framework/tailored-architecture-framework.md#9-human-decision-gates).
+The checks refuse a review, accepted ADR or signed contract on `main` that names no person as decider, or names an agent. The [warehouse checkpoint of 26 February 2027](reviews/2027-02-26-wms-tilburg-replacement-checkpoint.md) is the first review that went through all three gates ([its pull request](https://github.com/4T4R14N/cio-office-ea/pull/1)). Decisions recorded before these gates existed say they were approved as drafted. The rules are in [section 9 of the tailored framework](framework/tailored-architecture-framework.md#9-human-decision-gates).
 
 **How to read an outcome.** Each review starts with the verdict and the reasons for it. Then come the conditions, grouped by when they must be met:
 
