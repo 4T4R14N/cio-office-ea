@@ -17,6 +17,8 @@ The [README](README.md) explains what this is. This page is for whoever maintain
 
 Make your own copy (**Use this template** on GitHub, then clone it), open it in Claude Code and type `/new-company`. The [skill](.claude/skills/new-company/SKILL.md) asks about your invented organisation (sector, size, strategy, pain points, name), removes Kestrel's decision trail with [`tools/new_company.py`](tools/new_company.py), rewrites the landscape, roadmap, standards, ArchiMate model and README, writes two first proposals and opens a pull request for you to merge. Then run `/arb` on the first proposal. The architects, the gates and the checks stay as they are. Fictional organisations only: the skill refuses real company data, and the reset refuses to run in the original template.
 
+**A red *Publish dashboard* mark in your copy** is expected until you enable GitHub Pages; the dashboard links do not work until then. In your repository, go to **Settings → Pages** and set **Source** to **GitHub Actions**. Then go to **Actions → Publish dashboard** and click **Run workflow**. In a private repository, Pages may need a paid GitHub plan, and the published pages can be visible to anyone. Without Pages, open `dashboard/cio-dashboard.html` from your own copy on your computer.
+
 ## Repository layout
 
 ```text

@@ -73,7 +73,7 @@ organisation, on its GitHub front page too, until they merge that pull request t
      under "See the results", the warehouse highlight at the top and the example questions.
      Replace the steps of the 10-minute tour with a short walk through the organisation profile,
      the capability map and the first proposal, until the new organisation has its own decision trail.
-     Keep the team, the gates and the licence sections. Also rewrite `CONTRIBUTING.md` (links and layout)
+     Keep the team, the gates and the licence sections. Also rewrite `CONTRIBUTING.md` (links and layout; keep the GitHub Pages note)
      and the introduction of `decisions/README.md`.
    - `.github/ISSUE_TEMPLATE/request-for-architecture-work.yml` and the old organisation's name anywhere
      else.
@@ -96,4 +96,5 @@ organisation, on its GitHub front page too, until they merge that pull request t
    (the same sign-off rule as gate 3). In chat: the organisation in three lines, what was removed and
    rewritten, and the next steps, in this order: (1) merge the pull request (give the link and the clicks:
    **Merge pull request**, then **Confirm merge**), because `main` shows the old organisation until then;
-   (2) `/arb proposals/<first proposal>.md`.
+   (2) `/arb proposals/<first proposal>.md`. Also say that a red *Publish dashboard* mark is normal until GitHub
+   Pages is enabled, and point to `CONTRIBUTING.md` for how; never enable it yourself.
