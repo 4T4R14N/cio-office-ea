@@ -23,6 +23,10 @@ everything about the old organisation is removed or rewritten.
 
 ## Steps
 
+Before step 1, tell the user in two or three sentences what will happen: you ask some questions, rewrite the
+workspace on a branch, and open a pull request at the end. Say plainly that **the copy keeps showing the old
+organisation, on its GitHub front page too, until they merge that pull request themselves**.
+
 1. **Check the copy.** As above. Also check the working tree is clean (`git status`); if not, ask the
    user to commit or discard first.
 2. **Interview.** Use `AskUserQuestion` (up to four questions per call; your suggestion first). Ask:
@@ -90,4 +94,6 @@ everything about the old organisation is removed or rewritten.
    `python checks/check_repo.py` and fix what it reports.
 8. **Hand over.** Commit on a branch, push, and open a pull request for the user to review and merge
    (the same sign-off rule as gate 3). In chat: the organisation in three lines, what was removed and
-   rewritten, and the next step: `/arb proposals/<first proposal>.md`.
+   rewritten, and the next steps, in this order: (1) merge the pull request (give the link and the clicks:
+   **Merge pull request**, then **Confirm merge**), because `main` shows the old organisation until then;
+   (2) `/arb proposals/<first proposal>.md`.

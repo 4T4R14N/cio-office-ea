@@ -118,7 +118,7 @@ Questions to try:
 - *"What does the move to January 2028 for the Tilburg warehouse mean for the roadmap?"*
 - *"Draft an ADR for event-driven stock updates between the order system and the stores."*
 
-**Want your own invented company?** Click **Use this template** at the top of this page, clone your copy, and type `/new-company` in Claude Code. It asks about your company, rewrites Kestrel's context and prepares two first proposals. The architects and the gates stay the same.
+**Want your own invented company?** Click **Use this template** at the top of this page, clone your copy, and type `/new-company` in Claude Code. It asks about your company, rewrites Kestrel's context and prepares two first proposals. It ends with a pull request: **your copy keeps showing Kestrel until you merge it** (open the pull request on GitHub, click **Merge pull request**, then **Confirm merge**). The architects and the gates stay the same.
 
 **Want to change or extend it?** See [CONTRIBUTING.md](CONTRIBUTING.md).
 
