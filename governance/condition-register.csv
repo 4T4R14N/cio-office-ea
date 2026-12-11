@@ -49,20 +49,20 @@ review,id,group,title,owner,due_text,due_date,status,status_date,evidence
 2026-12-10-genai-customer-assistant,C2,C,Explicit customer confirmation,Integration lead,Before Phase 2,,Open,,
 2026-12-10-genai-customer-assistant,C3,C,Reference architecture for the enterprise AI-assistant capability,AI architect,Before Phase 2,,Superseded,2027-01-21,Restated as C3 in reviews/2027-01-21-genai-customer-assistant-checkpoint.md
 2026-12-10-genai-customer-assistant,C4,C,Exit test,Platform team,Before Phase 2,,Superseded,2027-01-21,Restated as C4 in reviews/2027-01-21-genai-customer-assistant-checkpoint.md
-2026-12-10-wms-tilburg-replacement,A1,A,"Options analysis with fit-gap, recorded in ADR-0002",Application architect + Supply Chain Director,Criteria 18 Dec 2026; fit-gap 29 Jan 2027,2027-01-29,Open,,
-2026-12-10-wms-tilburg-replacement,A2,A,5-year TCO,FinOps,29 Jan 2027,2027-01-29,Open,,
-2026-12-10-wms-tilburg-replacement,A3,A,Rebuilt business case,Supply Chain Director,12 Feb 2027,2027-02-12,Open,,
-2026-12-10-wms-tilburg-replacement,A4,A,Extended WMS v9 support to at least Q2 2028,Vendor management,26 Feb 2027,2027-02-26,Open,,
-2026-12-10-wms-tilburg-replacement,A5,A,Delivery plan and assurance,Supply Chain Director (programme sponsor),26 Feb 2027,2027-02-26,Open,,
-2026-12-10-wms-tilburg-replacement,A6,A,"Integration design, signed off by the Integration architect",Integration lead,12 Feb 2027,2027-02-12,Open,,
-2026-12-10-wms-tilburg-replacement,A7,A,Tender and contract terms,Procurement,26 Feb 2027,2027-02-26,Open,,
-2026-12-10-wms-tilburg-replacement,A8,A,NIS2 supplier security assessment,CISO,26 Feb 2027,2027-02-26,Open,,
-2026-12-10-wms-tilburg-replacement,A9,A,Connectivity,Platform team,26 Feb 2027,2027-02-26,Open,,
-2026-12-10-wms-tilburg-replacement,A10,A,Works council engagement plan,Supply Chain Director + HR,26 Feb 2027,2027-02-26,Open,,
-2026-12-10-wms-tilburg-replacement,B1,B,Knowledge and people ready,Supply Chain Director,Before pilot (30 Jun 2027),2027-06-30,Open,,
+2026-12-10-wms-tilburg-replacement,A1,A,"Options analysis with fit-gap, recorded in ADR-0002",Application architect + Supply Chain Director,Criteria 18 Dec 2026; fit-gap 29 Jan 2027,2027-01-29,Superseded,2027-02-26,Restated as A1 in reviews/2027-02-26-wms-tilburg-replacement-checkpoint.md
+2026-12-10-wms-tilburg-replacement,A2,A,5-year TCO,FinOps,29 Jan 2027,2027-01-29,Superseded,2027-02-26,Restated as A2 in reviews/2027-02-26-wms-tilburg-replacement-checkpoint.md
+2026-12-10-wms-tilburg-replacement,A3,A,Rebuilt business case,Supply Chain Director,12 Feb 2027,2027-02-12,Superseded,2027-02-26,Restated as A3 in reviews/2027-02-26-wms-tilburg-replacement-checkpoint.md
+2026-12-10-wms-tilburg-replacement,A4,A,Extended WMS v9 support to at least Q2 2028,Vendor management,26 Feb 2027,2027-02-26,Superseded,2027-02-26,Restated as A4 in reviews/2027-02-26-wms-tilburg-replacement-checkpoint.md
+2026-12-10-wms-tilburg-replacement,A5,A,Delivery plan and assurance,Supply Chain Director (programme sponsor),26 Feb 2027,2027-02-26,Superseded,2027-02-26,Restated as A5 in reviews/2027-02-26-wms-tilburg-replacement-checkpoint.md
+2026-12-10-wms-tilburg-replacement,A6,A,"Integration design, signed off by the Integration architect",Integration lead,12 Feb 2027,2027-02-12,Superseded,2027-02-26,Restated as A6 in reviews/2027-02-26-wms-tilburg-replacement-checkpoint.md
+2026-12-10-wms-tilburg-replacement,A7,A,Tender and contract terms,Procurement,26 Feb 2027,2027-02-26,Superseded,2027-02-26,Restated as A7 in reviews/2027-02-26-wms-tilburg-replacement-checkpoint.md
+2026-12-10-wms-tilburg-replacement,A8,A,NIS2 supplier security assessment,CISO,26 Feb 2027,2027-02-26,Superseded,2027-02-26,Restated as A8 in reviews/2027-02-26-wms-tilburg-replacement-checkpoint.md
+2026-12-10-wms-tilburg-replacement,A9,A,Connectivity,Platform team,26 Feb 2027,2027-02-26,Superseded,2027-02-26,Restated as A9 in reviews/2027-02-26-wms-tilburg-replacement-checkpoint.md
+2026-12-10-wms-tilburg-replacement,A10,A,Works council engagement plan,Supply Chain Director + HR,26 Feb 2027,2027-02-26,Met,2027-02-26,Engagement plan agreed on 11 February 2027
+2026-12-10-wms-tilburg-replacement,B1,B,Knowledge and people ready,Supply Chain Director,Before pilot (30 Jun 2027),2027-06-30,Superseded,2027-02-26,Restated as B1 in reviews/2027-02-26-wms-tilburg-replacement-checkpoint.md
 2026-12-10-wms-tilburg-replacement,B2,B,Integrations built as designed (A6),Integration lead,Before pilot,2027-06-30,Open,,
 2026-12-10-wms-tilburg-replacement,B3,B,Cutover,Delivery lead,Before each phase,2027-06-30,Open,,
-2026-12-10-wms-tilburg-replacement,B4,B,Go-live window,Steering committee,Go/no-go 15 Aug 2027,2027-08-15,Open,,
+2026-12-10-wms-tilburg-replacement,B4,B,Go-live window,Steering committee,Go/no-go 15 Aug 2027,2027-08-15,Superseded,2027-02-26,Restated as B4 in reviews/2027-02-26-wms-tilburg-replacement-checkpoint.md
 2026-12-10-wms-tilburg-replacement,B5,B,Resilience,Platform team,Before full cutover,2027-09-15,Open,,
 2026-12-10-wms-tilburg-replacement,B6,B,Observability,Platform team,Before pilot,2027-06-30,Open,,
 2026-12-10-wms-tilburg-replacement,C1,C,Robotics as a separate phase,Supply Chain Director + Solution architect,Business case Q1 2028,2028-03-31,Open,,
@@ -126,3 +126,17 @@ review,id,group,title,owner,due_text,due_date,status,status_date,evidence
 2027-02-04-ai-email-drafting-tool,C1,C,Approved AI tool catalogue and recurring scans,CISO,30 Jun 2027 (catalogue); quarterly after that,2027-06-30,Open,,
 2027-02-04-ai-email-drafting-tool,C2,C,Agent-assist in the enterprise reference architecture,AI architect,12 Apr 2027 (input to the C3 draft); 30 Nov 2027 (final),2027-04-12,Open,,
 2027-02-04-ai-email-drafting-tool,C3,C,Benefits review,Head of Customer Service,"31 Dec 2027, or 6 months after go-live if later",2027-12-31,Open,,
+2027-02-26-wms-tilburg-replacement-checkpoint,A1,A,Fit-gap recorded in ADR-0002 (restated),Application architect + Supply Chain Director,16 Apr 2027,2027-04-16,Open,,
+2027-02-26-wms-tilburg-replacement-checkpoint,A2,A,5-year cost (restated),FinOps,9 Apr 2027,2027-04-09,Open,,
+2027-02-26-wms-tilburg-replacement-checkpoint,A3,A,Business case (restated),Supply Chain Director,16 Apr 2027,2027-04-16,Open,,
+2027-02-26-wms-tilburg-replacement-checkpoint,A4,A,Extended v9 support signed (restated),Vendor management,19 Mar 2027,2027-03-19,Open,,
+2027-02-26-wms-tilburg-replacement-checkpoint,A5,A,Delivery plan for January 2028 (restated),Supply Chain Director,16 Apr 2027,2027-04-16,Open,,
+2027-02-26-wms-tilburg-replacement-checkpoint,A6,A,Integration design without the carrier hub (restated),Integration lead,9 Apr 2027,2027-04-09,Open,,
+2027-02-26-wms-tilburg-replacement-checkpoint,A7,A,Contract terms (restated),Procurement + CISO,16 Apr 2027,2027-04-16,Open,,
+2027-02-26-wms-tilburg-replacement-checkpoint,A8,A,Supplier assessment (restated),CISO,9 Apr 2027,2027-04-09,Open,,
+2027-02-26-wms-tilburg-replacement-checkpoint,A9,A,Separate network route (restated),Platform team,16 Apr 2027,2027-04-16,Open,,
+2027-02-26-wms-tilburg-replacement-checkpoint,A11,A,Works council and privacy,"Supply Chain Director + HR, with Legal",16 Apr 2027,2027-04-16,Open,,
+2027-02-26-wms-tilburg-replacement-checkpoint,B1,B,Knowledge and people ready (restated),Supply Chain Director,14 May 2027 (capture); rest before pilot,2027-05-14,Open,,
+2027-02-26-wms-tilburg-replacement-checkpoint,B4,B,Go-live window (restated),Steering committee,23 Apr 2027 (date agreed),2027-04-23,Open,,
+2027-02-26-wms-tilburg-replacement-checkpoint,B7,B,Non-EU support access proven blocked,CISO,15 Jun 2027,2027-06-15,Open,,
+2027-02-26-wms-tilburg-replacement-checkpoint,C5,C,Duisburg off the vendor carrier hub,Integration lead,31 Mar 2028,2028-03-31,Open,,
