@@ -5,7 +5,7 @@
 - **Reviewers:** Business, Application, Integration, Technology & Cloud, Security, Solution, and Information & Data architects
 - **Chair:** Architecture Governance Lead (the `governance-lead` agent drafts the verdict)
 - **Prepared by:** AI architecture team: the seven reviewing architect agents, with the governance-lead agent drafting the verdict and rulings
-- **Decided by:** pending
+- **Decided by:** Head of Enterprise Architecture, 2027-02-26 (gates 1, 2 and 3)
 - **Verdict:** **Endorse with conditions.** The board endorses the Duisburg SaaS WMS as the direction for Tilburg. It does **not sign the vendor contract or the Architecture Contract today**: nine of the ten A-conditions are not met. Full cutover moves to the **second half of January 2028**.
 - **Back at the ARB:** 2027-04-23 (contract checkpoint)
 - **ADM phase:** Phase G, Implementation Governance (return checkpoint)
