@@ -288,7 +288,7 @@ def render(d):
     page = read("dashboard/template.html")
     data = json.dumps(chart_data(d), ensure_ascii=False).replace("</", "<\\/")
     for key, val in {
-        "AS_OF": esc(day(d["as_of"])), "FINDING": esc(finding), "SUB": esc(sub), "KPIS": kpi_html,
+        "AS_OF": esc(day(d["as_of"])), "FINDING": "<span>" + esc(finding).replace(", ", ",</span> <span>") + "</span>", "SUB": esc(sub), "KPIS": kpi_html,
         "ROWS": "".join(rows), "SOON": cond_rows(d["soon"]), "OVERDUE": cond_rows(d["overdue"]),
         "OVERDUE_N": str(late), "SOON_N": str(len(d["soon"])), "SOON_DAYS": str(SOON_DAYS),
         "NOTE": esc(d["note"]), "ORG": esc(ORG["name"]), "PAGES": esc(PAGES), "HOME": esc(HOME), "REPO": esc(REPO), "ADRS": adr_html, "DISP": disp_html, "TIME": time_html, "APPS": str(tot), "ELIM": esc(", ".join(d["time_names"].get("E", [])) or "none"), "DATA": data,

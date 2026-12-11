@@ -29,10 +29,11 @@ h1,h2,.kpi b,.fig text.l{font-family:"Space Grotesk",Inter,sans-serif}
 .links a{color:#fff;font-weight:600;text-decoration-color:#9db0f5}
 .links a:hover{color:#fff;text-decoration-color:#fff}
 .strip .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:13.5px;color:#d3dcff}
-.strip h1{font-size:clamp(28px,3.6vw,44px);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:10px 0 6px;text-wrap:balance;max-width:24ch}
+.strip h1{font-size:clamp(26px,3.2vw,36px);line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:10px 0 6px;text-wrap:balance}
+.strip h1 span{display:inline-block}
 .strip p{margin:0 0 20px;color:#e4e9ff;font-size:16px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid #4d6fee}
-.kpi{padding:14px 16px 16px 0;display:grid;gap:1px}
+.kpi{padding:14px 16px 16px 0;display:grid;gap:1px;align-content:start}
 .kpi+.kpi{padding-left:16px;border-left:1px solid #4d6fee}
 .kpi b{font-size:clamp(28px,3vw,38px);font-weight:600;line-height:1.05;white-space:nowrap}
 .kpi span{font-weight:600;font-size:14px}
@@ -93,7 +94,7 @@ footer code{font-size:12.5px;overflow-wrap:anywhere}
 <body>
 <header class="strip"><div class="wrap">
 <div class="top"><span>Kestrel Home &amp; Living · CIO office, Enterprise Architecture · board status as of 4 Feb 2027 · fictional demo</span><nav class="links" aria-label="Site"><a href="https://github.com/4T4R14N/cio-office-ea">About this demo</a><a href="https://github.com/4T4R14N/cio-office-ea#never-used-github-before-click-here-for-a-10-minute-tour">Never used GitHub? 10-minute tour</a><a href="https://4t4r14n.github.io/cio-office-ea/board-pack.html">Board pack</a><a href="https://github.com/4T4R14N/cio-office-ea/blob/main/GLOSSARY.md">Glossary</a></nav></div>
-<h1>1 of 3 endorsed initiatives under an Architecture Contract, 2 conditions overdue</h1>
+<h1><span>1 of 3 endorsed initiatives under an Architecture Contract,</span> <span>2 conditions overdue</span></h1>
 <p>Next board moment: Replace the WMS at the Tilburg distribution centre, 26 Feb 2027 (22 days).</p>
 <div class="kpis"><div class="kpi "><b>1/3</b><span>contracts signed</span><small>of endorsed initiatives; 1 not endorsed</small></div><div class="kpi "><b>97</b><span>conditions open</span><small>10 met; 8 tied to a milestone, not a date</small></div><div class="kpi bad"><b>2</b><span>overdue</span><small>open and past their due date</small></div><div class="kpi "><b>25</b><span>due in 30 days</span><small>to 6 Mar 2027</small></div><div class="kpi "><b>2/4</b><span>ADRs accepted</span><small>the rest are Proposed</small></div><div class="kpi "><b>1</b><span>dispensation</span><small>in force, from the SIB</small></div></div>
 </div></header>
