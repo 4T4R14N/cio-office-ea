@@ -28,7 +28,12 @@ workspace on a branch, and open a pull request at the end. Say plainly that **th
 organisation, on its GitHub front page too, until they merge that pull request themselves**.
 
 1. **Check the copy.** As above. Also check the working tree is clean (`git status`); if not, ask the
-   user to commit or discard first.
+   user to commit or discard first. Then check the Git author (`git config user.name` and `git config
+   user.email`). If either is missing, or the e-mail is not a GitHub no-reply address, set both for this copy
+   only (`git config --local`): the name is their GitHub account, the e-mail is
+   `<id>+<account>@users.noreply.github.com` (from `gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"'`).
+   Say in one sentence that you did. Never ask for their real e-mail address: commits show it to everyone
+   who can see the repository.
 2. **Interview.** Use `AskUserQuestion` (up to four questions per call; your suggestion first). Ask:
    - the **sector and what the organisation does** (for example a regional hospital group, a water
      utility, a mid-sized insurer, a municipality, a logistics company);
@@ -96,5 +101,5 @@ organisation, on its GitHub front page too, until they merge that pull request t
    (the same sign-off rule as gate 3). In chat: the organisation in three lines, what was removed and
    rewritten, and the next steps, in this order: (1) merge the pull request (give the link and the clicks:
    **Merge pull request**, then **Confirm merge**), because `main` shows the old organisation until then;
-   (2) `/arb proposals/<first proposal>.md`. Also say that a red *Publish dashboard* mark is normal until GitHub
-   Pages is enabled, and point to `CONTRIBUTING.md` for how; never enable it yourself.
+   (2) `/arb proposals/<first proposal>.md`. Also say that the dashboard is not on the web until
+   GitHub Pages is enabled, and point to `CONTRIBUTING.md` for how; never enable it yourself.

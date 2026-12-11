@@ -25,6 +25,8 @@ concurrency:
 
 jobs:
   deploy:
+    # A new copy of the template has no Pages yet: skip instead of failing (see CONTRIBUTING.md).
+    if: github.event.repository.has_pages
     runs-on: ubuntu-latest
     environment:
       name: github-pages
