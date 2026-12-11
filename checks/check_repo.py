@@ -26,7 +26,7 @@ DOMAINS = {"Business", "Data", "Application", "Technology", "Security"}
 LEVELS = ("Fully conformant", "Non-conformant", "Irrelevant", "Consistent", "Compliant", "Conformant")
 GLOSSARY = "GLOSSARY.md"
 # Upper-case words that are not abbreviations: document labels and placeholders.
-NOT_ABBREVIATIONS = {"CASE", "CLAUDE", "DD", "DEMO", "III", "MM", "NNNN", "README", "SIGNED", "TEST", "YYYY"}
+NOT_ABBREVIATIONS = {"CASE", "CLAUDE", "CONTRIBUTING", "DD", "DEMO", "III", "MM", "NNNN", "README", "SIGNED", "TEST", "YYYY"}
 PHASE = re.compile(r"^(Preliminary phase|Requirements Management|Phase [A-H])\b")
 
 problems = []  # (file, line, message)

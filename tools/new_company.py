@@ -81,7 +81,7 @@ def reset(yes):
         paths = [p for p, k in items if k == kind]
         print(f"  {len(paths):3} {kind}: {', '.join(paths[:3])}{' ...' if len(paths) > 3 else ''}")
     print(f"  {max(len(rows) - 1, 0):3} rows of {register} (the header stays)")
-    print("  the data rows of the README proposals table and of advice/README.md")
+    print("  the data rows of the tables in README.md, advice/README.md and decisions/README.md")
     print("  the timeline events in organisation.json")
     if not yes:
         print("\nDry run: nothing changed. Run again with --yes to remove them.")
@@ -95,7 +95,8 @@ def reset(yes):
         os.makedirs(rel(folder), exist_ok=True)
         if not os.listdir(rel(folder)):
             open(rel(folder, ".gitkeep"), "w").close()
-    for path, header in (("README.md", "| Proposal |"), ("advice/README.md", "| Date |")):
+    for path, header in (("README.md", "| Proposal |"), ("advice/README.md", "| Date |"),
+                         ("decisions/README.md", "| ADR |")):
         if os.path.exists(rel(path)):
             with open(rel(path), encoding="utf-8") as fh:
                 text = fh.read()

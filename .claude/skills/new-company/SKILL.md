@@ -65,10 +65,12 @@ everything about the old organisation is removed or rewritten.
    - `GLOSSARY.md`: replace the section of the old organisation's names with the new one's, and add any
      new abbreviation.
    - `CLAUDE.md`: the organisation section and the context list.
-   - `README.md`: the introduction, the demo note, the organisation section and the example questions.
-     Replace the ten-minute tour with a short "Start here" that walks through the organisation profile,
+   - `README.md`: the introduction, the demo note, the "fictional company" section, the links
+     under "See the results", the warehouse highlight at the top and the example questions.
+     Replace the steps of the 10-minute tour with a short walk through the organisation profile,
      the capability map and the first proposal, until the new organisation has its own decision trail.
-     Empty the Decisions section text; keep the gates, the framework and the checks sections.
+     Keep the team, the gates and the licence sections. Also rewrite `CONTRIBUTING.md` (links and layout)
+     and the introduction of `decisions/README.md`.
    - `.github/ISSUE_TEMPLATE/request-for-architecture-work.yml` and the old organisation's name anywhere
      else.
    - **Licences: keep the original credit.** The copy is based on the template, and both licences

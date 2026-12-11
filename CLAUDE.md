@@ -61,6 +61,8 @@ Before answering, read the context that's relevant to the question:
 
 ## Repository layout
 
+`README.md` is for readers: keep it short, and put maintenance details in `CONTRIBUTING.md` or a folder's own README.
+
 - `framework/` — the tailored TOGAF framework and the TOGAF alignment review
 - `principles/` — architecture principles in TOGAF format (the team's baseline)
 - `standards/` — the Standards Information Base
