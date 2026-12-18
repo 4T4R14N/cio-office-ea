@@ -85,7 +85,7 @@ organisation, on its GitHub front page too, until they merge that pull request t
    - **Licences: keep the original credit.** The copy is based on the template, and both licences
      require keeping its notice. Never edit `LICENSE` or `CITATION.cff`. In `LICENSE-docs`, keep the
      existing copyright line and add one below it: `Changes and additions (c) <year> <the user's GitHub
-     account, unless they name another>, based on cio-office-ea by 4T4R14N
+     account, unless they name another>, based on cio-office-ea by Bas Bartelink (4T4R14N)
      (https://github.com/4T4R14N/cio-office-ea)`. Change only the sentence that names the fictional
      organisation. In the README's Licence section, keep the credit to the original template.
 6. **First proposals.** Write two proposals in `proposals/` from `templates/request-for-architecture-work.md`,

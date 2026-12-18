@@ -7,7 +7,9 @@ abstract: >-
   a condition register and a CIO dashboard, for the fictional company Kestrel Home & Living.
 type: software
 authors:
-  - alias: 4T4R14N
+  - given-names: Bas
+    family-names: Bartelink
+    alias: 4T4R14N
 repository-code: "https://github.com/4T4R14N/cio-office-ea"
 url: "https://4t4r14n.github.io/cio-office-ea/"
 license:
